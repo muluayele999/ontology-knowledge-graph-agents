@@ -1,0 +1,1 @@
+Data quality rule DQ-009 Visit date is not in the future (timeliness) applies to CLINICAL_DB.CURATED.VISIT.VISIT_DATE.

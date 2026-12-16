@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Enrolled Subject. Definition: A subject who has signed informed consent and has been randomized to a treatment arm. Synonyms: none. Steward: Dana Whitfield. Physical columns: CLINICAL_DB.CURATED.SUBJECT.ENROLLMENT_FLAG.

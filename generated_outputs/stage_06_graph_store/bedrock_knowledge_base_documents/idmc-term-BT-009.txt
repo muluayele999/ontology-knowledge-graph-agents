@@ -1,0 +1,1 @@
+IDMC business term Compound Code (Research). Term: Compound Code. Definition: Internal code that identifies a drug substance across research and development. Linked columns: RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE, CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE, RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.COMPOUND_CODE, SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.COMPOUND_CODE.

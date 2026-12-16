@@ -1,0 +1,3 @@
+LABEL_A,LABEL_B,DECISION,DECIDED_BY,RATIONALE
+Enrolment Count,Enrolled Subject Count,accept,P01,Same measure. Clinical page uses British spelling and a shortened name.
+Enrolled Subject,Enrolled Subject Count,reject,P01,A subject status and a count of subjects are different concepts.

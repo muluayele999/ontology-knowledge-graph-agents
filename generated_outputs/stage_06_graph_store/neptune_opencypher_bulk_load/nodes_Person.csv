@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/person/amara.tesfaye%40example-pharma.com,Person,https://data.example.org/okga/person/amara.tesfaye%40example-pharma.com,Amara Tesfaye
+https://data.example.org/okga/person/dana.whitfield%40example-pharma.com,Person,https://data.example.org/okga/person/dana.whitfield%40example-pharma.com,Dana Whitfield
+https://data.example.org/okga/person/jonas.becker%40example-pharma.com,Person,https://data.example.org/okga/person/jonas.becker%40example-pharma.com,Jonas Becker
+https://data.example.org/okga/person/laura.kim%40example-pharma.com,Person,https://data.example.org/okga/person/laura.kim%40example-pharma.com,Laura Kim
+https://data.example.org/okga/person/meilin.chen%40example-pharma.com,Person,https://data.example.org/okga/person/meilin.chen%40example-pharma.com,Mei Lin Chen
+https://data.example.org/okga/person/priya.natarajan%40example-pharma.com,Person,https://data.example.org/okga/person/priya.natarajan%40example-pharma.com,Priya Natarajan
+https://data.example.org/okga/person/rafael.ortega%40example-pharma.com,Person,https://data.example.org/okga/person/rafael.ortega%40example-pharma.com,Rafael Ortega
+https://data.example.org/okga/person/samuel.okafor%40example-pharma.com,Person,https://data.example.org/okga/person/samuel.okafor%40example-pharma.com,Samuel Okafor

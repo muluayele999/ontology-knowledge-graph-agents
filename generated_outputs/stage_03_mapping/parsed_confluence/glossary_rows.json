@@ -1,0 +1,290 @@
+[
+  {
+    "source_term_key": "confluence:1001:Subject ID",
+    "term_slug": "subject-id",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Subject ID",
+    "definition": "Unique identifier assigned to a trial participant within a study.",
+    "synonyms": [
+      "Subject Identifier",
+      "SUBJID"
+    ],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:Study ID",
+    "term_slug": "study-id",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Study ID",
+    "definition": "Sponsor assigned code that uniquely identifies a clinical study protocol.",
+    "synonyms": [
+      "Study Identifier",
+      "Protocol Number"
+    ],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.STUDY.STUDY_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:DOB",
+    "term_slug": "dob",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "DOB",
+    "definition": "Calendar date on which the participant was born.",
+    "synonyms": [
+      "Date of Birth",
+      "Birth Date"
+    ],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:Randomisation Date",
+    "term_slug": "randomisation-date",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Randomisation Date",
+    "definition": "Date the subject was randomized to a treatment arm.",
+    "synonyms": [],
+    "steward_email": "rafael.ortega@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:Enrolled Subject",
+    "term_slug": "enrolled-subject",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Enrolled Subject",
+    "definition": "A subject who has signed informed consent and has been randomized to a treatment arm.",
+    "synonyms": [],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.SUBJECT.ENROLLMENT_FLAG"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:Enrolment Count",
+    "term_slug": "enrolment-count",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Enrolment Count",
+    "definition": "Number of enrolled subjects for a study, optionally broken down by site.",
+    "synonyms": [],
+    "steward_email": "rafael.ortega@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:Study Phase",
+    "term_slug": "study-phase",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Study Phase",
+    "definition": "Stage of clinical development of a study, expressed as phase 1 to phase 4.",
+    "synonyms": [
+      "Trial Phase"
+    ],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001:PI",
+    "term_slug": "pi",
+    "page_id": "1001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "PI",
+    "definition": "Physician responsible for the conduct of a study at an investigator site.",
+    "synonyms": [
+      "Principal Investigator",
+      "Site Investigator"
+    ],
+    "steward_email": "rafael.ortega@example-pharma.com",
+    "physical_columns": [
+      "CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1001v2:Subject ID",
+    "term_slug": "subject-id",
+    "page_id": "1001",
+    "page_version": 2,
+    "page_status": "historical",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Subject ID",
+    "definition": "Identifier of a patient in the EDC system.",
+    "synonyms": [],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:1001v2:Enrolled Subject",
+    "term_slug": "enrolled-subject",
+    "page_id": "1001",
+    "page_version": 2,
+    "page_status": "historical",
+    "page_title": "Clinical Data Glossary",
+    "glossary_domain": "Clinical",
+    "term": "Enrolled Subject",
+    "definition": "A subject who has completed screening.",
+    "synonyms": [],
+    "steward_email": "dana.whitfield@example-pharma.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:1002:Adverse Event",
+    "term_slug": "adverse-event",
+    "page_id": "1002",
+    "page_version": 5,
+    "page_status": "current",
+    "page_title": "Safety Data Glossary",
+    "glossary_domain": "Safety",
+    "term": "Adverse Event",
+    "definition": "Any untoward medical occurrence in a participant administered a study treatment, whether or not related to treatment.",
+    "synonyms": [
+      "AE"
+    ],
+    "steward_email": "meilin.chen@example-pharma.com",
+    "physical_columns": [
+      "SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1002:SAE",
+    "term_slug": "sae",
+    "page_id": "1002",
+    "page_version": 5,
+    "page_status": "current",
+    "page_title": "Safety Data Glossary",
+    "glossary_domain": "Safety",
+    "term": "SAE",
+    "definition": "An adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability.",
+    "synonyms": [
+      "Serious Adverse Event"
+    ],
+    "steward_email": "meilin.chen@example-pharma.com",
+    "physical_columns": [
+      "SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1002:Enrolled Subject",
+    "term_slug": "enrolled-subject",
+    "page_id": "1002",
+    "page_version": 5,
+    "page_status": "current",
+    "page_title": "Safety Data Glossary",
+    "glossary_domain": "Safety",
+    "term": "Enrolled Subject",
+    "definition": "A subject who has signed informed consent.",
+    "synonyms": [],
+    "steward_email": "amara.tesfaye@example-pharma.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:1002:Subject Identifier",
+    "term_slug": "subject-identifier",
+    "page_id": "1002",
+    "page_version": 5,
+    "page_status": "current",
+    "page_title": "Safety Data Glossary",
+    "glossary_domain": "Safety",
+    "term": "Subject Identifier",
+    "definition": "Unique identifier assigned to a trial participant within a study.",
+    "synonyms": [],
+    "steward_email": "meilin.chen@example-pharma.com",
+    "physical_columns": [
+      "SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1003:Compound Code",
+    "term_slug": "compound-code",
+    "page_id": "1003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Research Data Glossary",
+    "glossary_domain": "Research",
+    "term": "Compound Code",
+    "definition": "Internal code that identifies a drug substance across research and development.",
+    "synonyms": [
+      "Compound ID"
+    ],
+    "steward_email": "samuel.okafor@example-pharma.com",
+    "physical_columns": [
+      "RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1003:IC50",
+    "term_slug": "ic50",
+    "page_id": "1003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Research Data Glossary",
+    "glossary_domain": "Research",
+    "term": "IC50",
+    "definition": "Concentration of a compound that reduces a measured biological activity by half.",
+    "synonyms": [
+      "Half Maximal Inhibitory Concentration"
+    ],
+    "steward_email": "samuel.okafor@example-pharma.com",
+    "physical_columns": [
+      "RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM"
+    ]
+  },
+  {
+    "source_term_key": "confluence:1003:Preclinical Study ID",
+    "term_slug": "preclinical-study-id",
+    "page_id": "1003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Research Data Glossary",
+    "glossary_domain": "Research",
+    "term": "Preclinical Study ID",
+    "definition": "Identifier of a nonclinical study registered by research informatics.",
+    "synonyms": [],
+    "steward_email": "samuel.okafor@example-pharma.com",
+    "physical_columns": [
+      "RESEARCH_DB.CURATED.STUDY.PRECLINICAL_STUDY_ID"
+    ]
+  }
+]

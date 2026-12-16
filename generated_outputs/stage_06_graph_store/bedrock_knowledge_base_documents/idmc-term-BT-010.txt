@@ -1,0 +1,1 @@
+IDMC business term Half Maximal Inhibitory Concentration (Research). Term: Half Maximal Inhibitory Concentration. Definition: Concentration of a compound that reduces a measured biological activity by half. Linked columns: RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM, RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.MEDIAN_IC50_NM.

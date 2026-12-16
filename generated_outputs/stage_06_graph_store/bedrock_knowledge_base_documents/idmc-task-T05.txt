@@ -1,0 +1,1 @@
+IDMC integration task T05 Aggregate enrollment by study and site reads CLINICAL_DB.CURATED.SUBJECT, CLINICAL_DB.CURATED.SITE and writes CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.

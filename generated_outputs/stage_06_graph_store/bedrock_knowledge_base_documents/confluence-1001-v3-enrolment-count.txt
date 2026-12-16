@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Enrolment Count. Definition: Number of enrolled subjects for a study, optionally broken down by site. Synonyms: none. Steward: Rafael Ortega. Physical columns: CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT.

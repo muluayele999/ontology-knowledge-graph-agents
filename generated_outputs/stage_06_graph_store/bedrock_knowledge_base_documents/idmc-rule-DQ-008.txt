@@ -1,0 +1,1 @@
+Data quality rule DQ-008 Compound code follows CMP pattern (validity) applies to RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE, CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE.

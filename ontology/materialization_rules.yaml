@@ -1,0 +1,50 @@
+# Materialization rules run in stage 5
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Each rule is a SPARQL CONSTRUCT over the union of all named graphs. Results go into the
+# named graph "inferred", never back into a source graph, so a source reload never mixes
+# with derived facts and every derived fact can be traced to the rule that produced it.
+# Full OWL RL closure is not run in the pipeline: it adds thousands of low value triples
+# (reflexive sameAs, owl:Thing typing) that inflate Neptune storage and evidence bundles.
+
+rules:
+  - rule_id: R01_table_lineage_from_integration_tasks
+    description: A task that reads table A and writes table B means A feeds B.
+    construct: |
+      CONSTRUCT { ?source okg:feeds ?target . }
+      WHERE { ?task a okg:IntegrationTask ; okg:readsFrom ?source ; okg:writesTo ?target . }
+
+  - rule_id: R02_inverse_of_feeds
+    description: okg:derivedFromTable is the inverse of okg:feeds.
+    construct: |
+      CONSTRUCT { ?target okg:derivedFromTable ?source . }
+      WHERE { ?task a okg:IntegrationTask ; okg:readsFrom ?source ; okg:writesTo ?target . }
+
+  - rule_id: R03_inverse_of_has_column
+    description: okg:columnOf is the inverse of okg:hasColumn.
+    construct: |
+      CONSTRUCT { ?column okg:columnOf ?table . }
+      WHERE { ?table okg:hasColumn ?column . }
+
+  - rule_id: R04_superclass_typing
+    description: Type instances with the named superclasses of their asserted classes inside the project and reused vocabularies.
+    construct: |
+      CONSTRUCT { ?instance a ?superClass . }
+      WHERE {
+        ?instance a ?assertedClass .
+        ?assertedClass rdfs:subClassOf+ ?superClass .
+        FILTER (isIRI(?superClass))
+        FILTER (?superClass != ?assertedClass)
+      }
+
+  - rule_id: R05_provenance_derivation
+    description: Lineage and definition sources are also expressed as prov:wasDerivedFrom for PROV-O consumers.
+    construct: |
+      CONSTRUCT { ?derived prov:wasDerivedFrom ?origin . }
+      WHERE {
+        { ?origin okg:feeds ?derived . }
+        UNION
+        { ?task okg:readsFrom ?origin ; okg:writesTo ?derived . }
+        UNION
+        { ?derived okg:statedIn ?origin . }
+      }

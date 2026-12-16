@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: DOB. Definition: Calendar date on which the participant was born. Synonyms: Date of Birth, Birth Date. Steward: Dana Whitfield. Physical columns: CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH.

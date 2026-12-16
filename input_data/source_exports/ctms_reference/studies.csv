@@ -1,0 +1,29 @@
+STUDY_ID,STUDY_TITLE,PHASE,STATUS,COMPOUND_CODE,INDICATION_CODE
+STUDY-1001,A phase 1 study of Alderinib in non-small cell lung cancer,1,Completed,CMP-101,IND-01
+STUDY-1002,A phase 2 study of Alderinib in non-small cell lung cancer,2,Recruiting,CMP-101,IND-01
+STUDY-1003,A phase 3 study of Alderinib in chronic obstructive pulmonary disease,3,"Active, not recruiting",CMP-101,IND-02
+STUDY-1004,A phase 1 study of Borelizumab in systemic lupus erythematosus,1,Recruiting,CMP-102,IND-03
+STUDY-1005,A phase 2 study of Borelizumab in systemic lupus erythematosus,2,"Active, not recruiting",CMP-102,IND-03
+STUDY-1006,A phase 2 study of Borelizumab in systemic lupus erythematosus,2,Planned,CMP-102,IND-03
+STUDY-1007,A phase 3 study of Borelizumab in systemic lupus erythematosus,3,Completed,CMP-102,IND-03
+STUDY-1008,A phase 1 study of Cendaprant in narcolepsy,1,"Active, not recruiting",CMP-103,IND-04
+STUDY-1009,A phase 2 study of Cendaprant in narcolepsy,2,Planned,CMP-103,IND-04
+STUDY-1010,A phase 3 study of Cendaprant in narcolepsy,3,Completed,CMP-103,IND-04
+STUDY-1011,A phase 1 study of Doxivalant in chronic obstructive pulmonary disease,1,Planned,CMP-104,IND-02
+STUDY-1012,A phase 2 study of Doxivalant in chronic obstructive pulmonary disease,2,Completed,CMP-104,IND-02
+STUDY-1013,A phase 2 study of Doxivalant in chronic obstructive pulmonary disease,2,Recruiting,CMP-104,IND-02
+STUDY-1014,A phase 3 study of Doxivalant in severe asthma,3,"Active, not recruiting",CMP-104,IND-07
+STUDY-1015,A phase 1 study of Elmarsetron in type 2 diabetes mellitus,1,Completed,CMP-105,IND-06
+STUDY-1016,A phase 2 study of Elmarsetron in type 2 diabetes mellitus,2,Recruiting,CMP-105,IND-06
+STUDY-1017,A phase 3 study of Elmarsetron in type 2 diabetes mellitus,3,"Active, not recruiting",CMP-105,IND-06
+STUDY-1018,A phase 1 study of Fenquizumab in severe asthma,1,Recruiting,CMP-106,IND-07
+STUDY-1019,A phase 2 study of Fenquizumab in severe asthma,2,"Active, not recruiting",CMP-106,IND-07
+STUDY-1020,A phase 2 study of Fenquizumab in severe asthma,2,Planned,CMP-106,IND-07
+STUDY-1021,A phase 3 study of Fenquizumab in severe asthma,3,Completed,CMP-106,IND-07
+STUDY-1022,A phase 1 study of Galantrex in relapsing multiple sclerosis,1,"Active, not recruiting",CMP-107,IND-08
+STUDY-1023,A phase 2 study of Galantrex in relapsing multiple sclerosis,2,Planned,CMP-107,IND-08
+STUDY-1024,A phase 3 study of Galantrex in systemic lupus erythematosus,3,Completed,CMP-107,IND-03
+STUDY-1025,A phase 1 study of Hiloparib in non-small cell lung cancer,1,Planned,CMP-108,IND-01
+STUDY-1026,A phase 2 study of Hiloparib in non-small cell lung cancer,2,Completed,CMP-108,IND-01
+STUDY-1027,A phase 2 study of Hiloparib in non-small cell lung cancer,2,Recruiting,CMP-108,IND-01
+STUDY-1028,A phase 3 study of Hiloparib in non-small cell lung cancer,3,"Active, not recruiting",CMP-108,IND-01

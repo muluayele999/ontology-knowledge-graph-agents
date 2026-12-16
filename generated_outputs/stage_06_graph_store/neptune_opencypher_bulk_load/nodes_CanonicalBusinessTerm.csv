@@ -1,0 +1,14 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/canonical/adverse-event,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/adverse-event,Adverse Event
+https://data.example.org/okga/term/canonical/compound-code,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/compound-code,Compound Code
+https://data.example.org/okga/term/canonical/date-of-birth,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/date-of-birth,Date of Birth
+https://data.example.org/okga/term/canonical/enrolled-subject,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/enrolled-subject,Enrolled Subject
+https://data.example.org/okga/term/canonical/enrolled-subject-count,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/enrolled-subject-count,Enrolled Subject Count
+https://data.example.org/okga/term/canonical/half-maximal-inhibitory-concentration,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/half-maximal-inhibitory-concentration,Half Maximal Inhibitory Concentration
+https://data.example.org/okga/term/canonical/preclinical-study-id,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/preclinical-study-id,Preclinical Study ID
+https://data.example.org/okga/term/canonical/principal-investigator,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/principal-investigator,Principal Investigator
+https://data.example.org/okga/term/canonical/randomization-date,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/randomization-date,Randomization Date
+https://data.example.org/okga/term/canonical/serious-adverse-event,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/serious-adverse-event,Serious Adverse Event
+https://data.example.org/okga/term/canonical/study-identifier,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/study-identifier,Study Identifier
+https://data.example.org/okga/term/canonical/study-phase,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/study-phase,Study Phase
+https://data.example.org/okga/term/canonical/subject-identifier,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/subject-identifier,Subject Identifier

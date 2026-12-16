@@ -1,0 +1,146 @@
+{
+  "space_key": "DATAGOV",
+  "users": [
+    {
+      "account_id": "acc-001",
+      "display_name": "Dana Whitfield",
+      "email": "dana.whitfield@example-pharma.com"
+    },
+    {
+      "account_id": "acc-002",
+      "display_name": "Rafael Ortega",
+      "email": "rafael.ortega@example-pharma.com"
+    },
+    {
+      "account_id": "acc-003",
+      "display_name": "Mei Lin Chen",
+      "email": "meilin.chen@example-pharma.com"
+    },
+    {
+      "account_id": "acc-004",
+      "display_name": "Samuel Okafor",
+      "email": "samuel.okafor@example-pharma.com"
+    },
+    {
+      "account_id": "acc-005",
+      "display_name": "Priya Natarajan",
+      "email": "priya.natarajan@example-pharma.com"
+    },
+    {
+      "account_id": "acc-006",
+      "display_name": "Jonas Becker",
+      "email": "jonas.becker@example-pharma.com"
+    },
+    {
+      "account_id": "acc-007",
+      "display_name": "Amara Tesfaye",
+      "email": "amara.tesfaye@example-pharma.com"
+    },
+    {
+      "account_id": "acc-008",
+      "display_name": "Laura Kim",
+      "email": "laura.kim@example-pharma.com"
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "1001",
+      "version": 3,
+      "status": "current",
+      "title": "Clinical Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Clinical",
+      "last_modified": "2026-11-02T14:10:00Z",
+      "file_name": "page_1001_v3.xml"
+    },
+    {
+      "page_id": "1001",
+      "version": 2,
+      "status": "historical",
+      "title": "Clinical Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Clinical",
+      "last_modified": "2025-03-18T09:00:00Z",
+      "file_name": "page_1001_v2.xml"
+    },
+    {
+      "page_id": "1002",
+      "version": 5,
+      "status": "current",
+      "title": "Safety Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Safety",
+      "last_modified": "2026-10-21T08:45:00Z",
+      "file_name": "page_1002_v5.xml"
+    },
+    {
+      "page_id": "1003",
+      "version": 1,
+      "status": "current",
+      "title": "Research Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Research",
+      "last_modified": "2026-09-05T16:30:00Z",
+      "file_name": "page_1003_v1.xml"
+    },
+    {
+      "page_id": "2001",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Study Enrollment Summary",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2001_v1.xml"
+    },
+    {
+      "page_id": "2002",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Subject Visit Timeline",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2002_v1.xml"
+    },
+    {
+      "page_id": "2003",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Adverse Event Signal Input",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2003_v1.xml"
+    },
+    {
+      "page_id": "2004",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Compound Potency Panel",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2004_v1.xml"
+    },
+    {
+      "page_id": "1999",
+      "version": 7,
+      "status": "archived",
+      "title": "Legacy Study Data Mart Notes",
+      "space_key": "DATAGOV",
+      "page_type": "notes",
+      "glossary_domain": "",
+      "last_modified": "2022-06-01T12:00:00Z",
+      "file_name": "page_1999_v7.xml"
+    }
+  ]
+}

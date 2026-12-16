@@ -1,0 +1,1 @@
+Data quality rule DQ-007 IC50 is positive (validity) applies to RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM.

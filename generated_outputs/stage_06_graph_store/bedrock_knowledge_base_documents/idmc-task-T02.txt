@@ -1,0 +1,1 @@
+IDMC integration task T02 Conform investigator sites reads CLINICAL_DB.RAW.CTMS_SITE_EXTRACT and writes CLINICAL_DB.CURATED.SITE.

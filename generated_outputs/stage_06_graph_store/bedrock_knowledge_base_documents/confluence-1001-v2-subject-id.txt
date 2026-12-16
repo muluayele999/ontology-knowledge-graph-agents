@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 2 (historical). Term: Subject ID. Definition: Identifier of a patient in the EDC system. Synonyms: none. Steward: Dana Whitfield. Physical columns: none.

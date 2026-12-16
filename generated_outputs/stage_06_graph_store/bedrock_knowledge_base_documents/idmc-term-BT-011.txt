@@ -1,0 +1,1 @@
+IDMC business term Enrolled Subject Count (Clinical). Term: Enrolled Subject Count. Definition: Number of enrolled subjects for a study, optionally broken down by site. Linked columns: CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT, CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.ENROLLED_SUBJECT_COUNT.

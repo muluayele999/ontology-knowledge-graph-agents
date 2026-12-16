@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: PI. Definition: Physician responsible for the conduct of a study at an investigator site. Synonyms: Principal Investigator, Site Investigator. Steward: Rafael Ortega. Physical columns: CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME.

@@ -1,0 +1,1 @@
+Glossary page Research Data Glossary version 1 (current). Term: Preclinical Study ID. Definition: Identifier of a nonclinical study registered by research informatics. Synonyms: none. Steward: Samuel Okafor. Physical columns: RESEARCH_DB.CURATED.STUDY.PRECLINICAL_STUDY_ID.

@@ -1,0 +1,1 @@
+IDMC integration task T03 Conform subjects reads CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT and writes CLINICAL_DB.CURATED.SUBJECT.

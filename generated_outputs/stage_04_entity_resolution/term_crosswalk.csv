@@ -1,0 +1,30 @@
+canonical_label,canonical_iri,source_term_key,source_label,source,resolution_method,is_current
+Date of Birth,https://data.example.org/okga/term/canonical/date-of-birth,confluence:1001:DOB,DOB,CONFLUENCE page 1001 version 3,rule_synonym,True
+Date of Birth,https://data.example.org/okga/term/canonical/date-of-birth,idmc:BT-003,Date of Birth,IDMC,rule_synonym,True
+Enrolled Subject,https://data.example.org/okga/term/canonical/enrolled-subject,confluence:1001:Enrolled Subject,Enrolled Subject,CONFLUENCE page 1001 version 3,rule_exact_label,True
+Enrolled Subject,https://data.example.org/okga/term/canonical/enrolled-subject,confluence:1001v2:Enrolled Subject,Enrolled Subject,CONFLUENCE page 1001 version 2,rule_exact_label,False
+Enrolled Subject,https://data.example.org/okga/term/canonical/enrolled-subject,confluence:1002:Enrolled Subject,Enrolled Subject,CONFLUENCE page 1002 version 5,rule_exact_label,True
+Enrolled Subject,https://data.example.org/okga/term/canonical/enrolled-subject,idmc:BT-005,Enrolled Subject,IDMC,rule_exact_label,True
+Enrolled Subject Count,https://data.example.org/okga/term/canonical/enrolled-subject-count,confluence:1001:Enrolment Count,Enrolment Count,CONFLUENCE page 1001 version 3,steward_decision,True
+Enrolled Subject Count,https://data.example.org/okga/term/canonical/enrolled-subject-count,idmc:BT-011,Enrolled Subject Count,IDMC,steward_decision,True
+Principal Investigator,https://data.example.org/okga/term/canonical/principal-investigator,confluence:1001:PI,PI,CONFLUENCE page 1001 version 3,rule_synonym,True
+Principal Investigator,https://data.example.org/okga/term/canonical/principal-investigator,idmc:BT-012,Principal Investigator,IDMC,rule_synonym,True
+Randomization Date,https://data.example.org/okga/term/canonical/randomization-date,confluence:1001:Randomisation Date,Randomisation Date,CONFLUENCE page 1001 version 3,rule_normalized_label,True
+Randomization Date,https://data.example.org/okga/term/canonical/randomization-date,idmc:BT-004,Randomization Date,IDMC,rule_normalized_label,True
+Study Identifier,https://data.example.org/okga/term/canonical/study-identifier,confluence:1001:Study ID,Study ID,CONFLUENCE page 1001 version 3,rule_normalized_label,True
+Study Identifier,https://data.example.org/okga/term/canonical/study-identifier,idmc:BT-002,Study Identifier,IDMC,rule_normalized_label,True
+Study Phase,https://data.example.org/okga/term/canonical/study-phase,confluence:1001:Study Phase,Study Phase,CONFLUENCE page 1001 version 3,rule_exact_label,True
+Study Phase,https://data.example.org/okga/term/canonical/study-phase,idmc:BT-008,Study Phase,IDMC,rule_exact_label,True
+Subject Identifier,https://data.example.org/okga/term/canonical/subject-identifier,confluence:1001:Subject ID,Subject ID,CONFLUENCE page 1001 version 3,rule_exact_label,True
+Subject Identifier,https://data.example.org/okga/term/canonical/subject-identifier,confluence:1001v2:Subject ID,Subject ID,CONFLUENCE page 1001 version 2,rule_exact_label,False
+Subject Identifier,https://data.example.org/okga/term/canonical/subject-identifier,confluence:1002:Subject Identifier,Subject Identifier,CONFLUENCE page 1002 version 5,rule_exact_label,True
+Subject Identifier,https://data.example.org/okga/term/canonical/subject-identifier,idmc:BT-001,Subject Identifier,IDMC,rule_exact_label,True
+Adverse Event,https://data.example.org/okga/term/canonical/adverse-event,confluence:1002:Adverse Event,Adverse Event,CONFLUENCE page 1002 version 5,rule_exact_label,True
+Adverse Event,https://data.example.org/okga/term/canonical/adverse-event,idmc:BT-006,Adverse Event,IDMC,rule_exact_label,True
+Serious Adverse Event,https://data.example.org/okga/term/canonical/serious-adverse-event,confluence:1002:SAE,SAE,CONFLUENCE page 1002 version 5,rule_synonym,True
+Serious Adverse Event,https://data.example.org/okga/term/canonical/serious-adverse-event,idmc:BT-007,Serious Adverse Event,IDMC,rule_synonym,True
+Compound Code,https://data.example.org/okga/term/canonical/compound-code,confluence:1003:Compound Code,Compound Code,CONFLUENCE page 1003 version 1,rule_exact_label,True
+Compound Code,https://data.example.org/okga/term/canonical/compound-code,idmc:BT-009,Compound Code,IDMC,rule_exact_label,True
+Half Maximal Inhibitory Concentration,https://data.example.org/okga/term/canonical/half-maximal-inhibitory-concentration,confluence:1003:IC50,IC50,CONFLUENCE page 1003 version 1,rule_synonym,True
+Half Maximal Inhibitory Concentration,https://data.example.org/okga/term/canonical/half-maximal-inhibitory-concentration,idmc:BT-010,Half Maximal Inhibitory Concentration,IDMC,rule_synonym,True
+Preclinical Study ID,https://data.example.org/okga/term/canonical/preclinical-study-id,confluence:1003:Preclinical Study ID,Preclinical Study ID,CONFLUENCE page 1003 version 1,singleton,True

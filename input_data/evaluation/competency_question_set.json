@@ -1,0 +1,536 @@
+{
+  "description": "Gold answers computed from raw source exports, independent of the graph pipeline.",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Study Enrollment Summary data product?",
+      "slots": {
+        "data_product": "Study Enrollment Summary"
+      },
+      "gold_answers": [
+        "Dana Whitfield"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q002",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Subject Visit Timeline data product?",
+      "slots": {
+        "data_product": "Subject Visit Timeline"
+      },
+      "gold_answers": [
+        "Rafael Ortega"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q003",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Adverse Event Signal Input data product?",
+      "slots": {
+        "data_product": "Adverse Event Signal Input"
+      },
+      "gold_answers": [
+        "Mei Lin Chen"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q004",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Compound Potency Panel data product?",
+      "slots": {
+        "data_product": "Compound Potency Panel"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q005",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Study Enrollment Summary data product?",
+      "slots": {
+        "target": "Study Enrollment Summary"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.SITE",
+        "CLINICAL_DB.CURATED.STUDY",
+        "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT",
+        "CLINICAL_DB.CURATED.SUBJECT",
+        "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+        "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+        "RESEARCH_DB.CURATED.COMPOUND"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q006",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Subject Visit Timeline data product?",
+      "slots": {
+        "target": "Subject Visit Timeline"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.SUBJECT",
+        "CLINICAL_DB.CURATED.VISIT",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+        "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q007",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Compound Potency Panel data product?",
+      "slots": {
+        "target": "Compound Potency Panel"
+      },
+      "gold_answers": [
+        "RESEARCH_DB.CURATED.ASSAY_RESULT",
+        "RESEARCH_DB.CURATED.COMPOUND",
+        "RESEARCH_DB.CURATED.SAMPLE",
+        "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT",
+        "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q008",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT, directly or indirectly.",
+      "slots": {
+        "target": "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.SITE",
+        "CLINICAL_DB.CURATED.SUBJECT",
+        "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q009",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into SAFETY_DB.CURATED.ADVERSE_EVENT, directly or indirectly.",
+      "slots": {
+        "target": "SAFETY_DB.CURATED.ADVERSE_EVENT"
+      },
+      "gold_answers": [
+        "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q010",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if RESEARCH_DB.CURATED.COMPOUND changes?",
+      "slots": {
+        "table": "RESEARCH_DB.CURATED.COMPOUND"
+      },
+      "gold_answers": [
+        "Adverse Event Signal Input",
+        "Compound Potency Panel",
+        "Study Enrollment Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q011",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+      },
+      "gold_answers": [
+        "Study Enrollment Summary",
+        "Subject Visit Timeline"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q012",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT changes?",
+      "slots": {
+        "table": "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+      },
+      "gold_answers": [
+        "Adverse Event Signal Input"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q013",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of CLINICAL_DB.RAW.EDC_VISIT_EXTRACT is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+      },
+      "gold_answers": [
+        "Subject Visit Timeline"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q014",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of Enrolled Subject?",
+      "slots": {
+        "term": "Enrolled Subject"
+      },
+      "gold_answers": [
+        "A subject who has signed informed consent and has been randomized to a treatment arm.",
+        "A subject who has signed informed consent."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q015",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define DOB?",
+      "slots": {
+        "term": "DOB"
+      },
+      "gold_answers": [
+        "Calendar date on which the participant was born."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q016",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of Randomization Date?",
+      "slots": {
+        "term": "Randomization Date"
+      },
+      "gold_answers": [
+        "Date of randomization as recorded in the interactive response technology system.",
+        "Date the subject was randomized to a treatment arm."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q017",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define SAE?",
+      "slots": {
+        "term": "SAE"
+      },
+      "gold_answers": [
+        "An adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q018",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Study Enrollment Summary data product hold personal data?",
+      "slots": {
+        "data_product": "Study Enrollment Summary"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q019",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Subject Visit Timeline data product.",
+      "slots": {
+        "data_product": "Subject Visit Timeline"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q020",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Adverse Event Signal Input data product hold personal data?",
+      "slots": {
+        "data_product": "Adverse Event Signal Input"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q021",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Compound Potency Panel data product.",
+      "slots": {
+        "data_product": "Compound Potency Panel"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q022",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Subject Identifier?",
+      "slots": {
+        "term": "Subject Identifier"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID",
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.SUBJECT_ID",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.SUBJID",
+        "SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q023",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is SAE stored? List the physical columns.",
+      "slots": {
+        "term": "SAE"
+      },
+      "gold_answers": [
+        "SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.SERIOUS_AE_FLAG"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q024",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Enrolment Count?",
+      "slots": {
+        "term": "Enrolment Count"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.ENROLLED_SUBJECT_COUNT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q025",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is Compound ID stored? List the physical columns.",
+      "slots": {
+        "term": "Compound ID"
+      },
+      "gold_answers": [
+        "CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE",
+        "RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE",
+        "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.COMPOUND_CODE",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.COMPOUND_CODE"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q026",
+      "competency_question_id": "CQ07",
+      "question_text": "Which phase 3 studies investigate Alderinib?",
+      "slots": {
+        "compound": "Alderinib",
+        "phase": 3
+      },
+      "gold_answers": [
+        "STUDY-1003"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q027",
+      "competency_question_id": "CQ07",
+      "question_text": "List the phase 2 studies of Borelizumab.",
+      "slots": {
+        "compound": "Borelizumab",
+        "phase": 2
+      },
+      "gold_answers": [
+        "STUDY-1005",
+        "STUDY-1006"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q028",
+      "competency_question_id": "CQ07",
+      "question_text": "Which phase 2 studies investigate Hiloparib?",
+      "slots": {
+        "compound": "Hiloparib",
+        "phase": 2
+      },
+      "gold_answers": [
+        "STUDY-1026",
+        "STUDY-1027"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q029",
+      "competency_question_id": "CQ07",
+      "question_text": "List the phase 4 studies of Doxivalant.",
+      "slots": {
+        "compound": "Doxivalant",
+        "phase": 4
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q030",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to CLINICAL_DB.CURATED.SUBJECT?",
+      "slots": {
+        "table": "CLINICAL_DB.CURATED.SUBJECT"
+      },
+      "gold_answers": [
+        "Date of birth within plausible range",
+        "Randomization follows informed consent",
+        "Subject identifier is never null"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q031",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of CLINICAL_DB.CURATED.STUDY?",
+      "slots": {
+        "table": "CLINICAL_DB.CURATED.STUDY"
+      },
+      "gold_answers": [
+        "Compound code follows CMP pattern",
+        "Study identifier is unique",
+        "Study phase in allowed set"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q032",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to SAFETY_DB.CURATED.ADVERSE_EVENT?",
+      "slots": {
+        "table": "SAFETY_DB.CURATED.ADVERSE_EVENT"
+      },
+      "gold_answers": [
+        "Seriousness flag has valid values"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q033",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of RESEARCH_DB.CURATED.STUDY?",
+      "slots": {
+        "table": "RESEARCH_DB.CURATED.STUDY"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q034",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on studies in Non-small cell lung cancer?",
+      "slots": {
+        "indication": "Non-small cell lung cancer"
+      },
+      "gold_answers": [
+        "Adverse Event Signal Input",
+        "Study Enrollment Summary",
+        "Subject Visit Timeline"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q035",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover Narcolepsy studies?",
+      "slots": {
+        "indication": "Narcolepsy"
+      },
+      "gold_answers": [
+        "Adverse Event Signal Input",
+        "Study Enrollment Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q036",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on studies in Relapsing multiple sclerosis?",
+      "slots": {
+        "indication": "Relapsing multiple sclerosis"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q037",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover Chronic obstructive pulmonary disease studies?",
+      "slots": {
+        "indication": "Chronic obstructive pulmonary disease"
+      },
+      "gold_answers": [
+        "Adverse Event Signal Input",
+        "Study Enrollment Summary",
+        "Subject Visit Timeline"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q038",
+      "competency_question_id": "CQ10",
+      "question_text": "Which business terms have conflicting definitions across sources?",
+      "slots": {},
+      "gold_answers": [
+        "Enrolled Subject",
+        "Randomization Date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q039",
+      "competency_question_id": "CQ10",
+      "question_text": "Are any glossary terms defined inconsistently between our sources?",
+      "slots": {},
+      "gold_answers": [
+        "Enrolled Subject",
+        "Randomization Date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q040",
+      "competency_question_id": "CQ11",
+      "question_text": "What was the total budget approved for STUDY-1004?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q041",
+      "competency_question_id": "CQ11",
+      "question_text": "Which vendor hosts the EDC system?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q042",
+      "competency_question_id": "CQ11",
+      "question_text": "How many subjects withdrew from STUDY-1010 because of an adverse event?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q043",
+      "competency_question_id": "CQ11",
+      "question_text": "When was the Snowflake account last audited?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Randomisation Date. Definition: Date the subject was randomized to a treatment arm. Synonyms: none. Steward: Rafael Ortega. Physical columns: CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE.

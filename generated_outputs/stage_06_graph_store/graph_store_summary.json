@@ -1,0 +1,13 @@
+{
+  "graph_store_backend": "oxigraph",
+  "assembled_quads": 3448,
+  "loaded_quads": 3448,
+  "property_graph": {
+    "node_labels": 20,
+    "nodes": 436,
+    "edges": 723
+  },
+  "parity_checks": 25,
+  "parity_matches": 25,
+  "knowledge_base_documents": 114
+}

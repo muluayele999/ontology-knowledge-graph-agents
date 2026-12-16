@@ -1,0 +1,1 @@
+<h1>Subject Visit Timeline</h1><p>Data product DP-02. Steward: <ac:link><ri:user ri:account-id="acc-002"/></ac:link>.</p><p>Visit level timeline for subjects in recruiting studies.</p><p>Output table: <code>CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE</code></p><p>Covered studies: STUDY-1002, STUDY-1004, STUDY-1013, STUDY-1016, STUDY-1018, STUDY-1027</p>

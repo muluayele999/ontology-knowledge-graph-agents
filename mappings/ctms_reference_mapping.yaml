@@ -1,0 +1,63 @@
+# CTMS reference extract to the pharma research and development module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Phase is mapped as xsd:integer. Mapping it as a plain string silently breaks numeric
+# filters (see troubleshooting case TC08).
+
+named_graph: ctms_reference
+source_system_name: CTMS
+
+mappings:
+  - mapping_name: compounds
+    source: {file: input_data/source_exports/ctms_reference/compounds.csv, format: csv}
+    rules:
+      - subject: "compound/{COMPOUND_CODE}"
+        classes: [pharma:Compound]
+        properties:
+          - {predicate: rdfs:label, literal: "{COMPOUND_NAME}"}
+          - {predicate: skos:altLabel, literal: "{COMPOUND_CODE}"}
+          - {predicate: okg:identifier, literal: "{COMPOUND_CODE}"}
+          - {predicate: pharma:modality, literal: "{MODALITY}"}
+
+  - mapping_name: indications
+    source: {file: input_data/source_exports/ctms_reference/indications.csv, format: csv}
+    rules:
+      - subject: "indication/{INDICATION_CODE}"
+        classes: [pharma:Indication]
+        properties:
+          - {predicate: rdfs:label, literal: "{INDICATION_NAME}"}
+          - {predicate: okg:identifier, literal: "{INDICATION_CODE}"}
+
+  - mapping_name: studies
+    source: {file: input_data/source_exports/ctms_reference/studies.csv, format: csv}
+    rules:
+      - subject: "study/{STUDY_ID}"
+        classes: [pharma:ClinicalStudy]
+        properties:
+          - {predicate: rdfs:label, literal: "{STUDY_ID}"}
+          - {predicate: okg:identifier, literal: "{STUDY_ID}"}
+          - {predicate: pharma:studyTitle, literal: "{STUDY_TITLE}"}
+          - {predicate: pharma:phaseNumber, literal: "{PHASE}", datatype: xsd:integer}
+          - {predicate: pharma:studyStatus, literal: "{STATUS}"}
+          - {predicate: pharma:investigatesCompound, object: "compound/{COMPOUND_CODE}"}
+          - {predicate: pharma:targetsIndication, object: "indication/{INDICATION_CODE}"}
+
+  - mapping_name: sites
+    source: {file: input_data/source_exports/ctms_reference/sites.csv, format: csv}
+    rules:
+      - subject: "site/{SITE_ID}"
+        classes: [pharma:StudySite]
+        properties:
+          - {predicate: rdfs:label, literal: "{SITE_NAME}"}
+          - {predicate: okg:identifier, literal: "{SITE_ID}"}
+          - {predicate: pharma:siteCountry, literal: "{COUNTRY_CODE}"}
+
+  - mapping_name: study_site_enrollment
+    source: {file: input_data/source_exports/ctms_reference/study_sites.csv, format: csv}
+    rules:
+      - subject: "participation/{STUDY_ID}/{SITE_ID}"
+        classes: [pharma:StudySiteParticipation]
+        properties:
+          - {predicate: pharma:participationOfStudy, object: "study/{STUDY_ID}"}
+          - {predicate: pharma:participationAtSite, object: "site/{SITE_ID}"}
+          - {predicate: pharma:enrolledSubjectCount, literal: "{ENROLLED_SUBJECTS}", datatype: xsd:integer}

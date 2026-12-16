@@ -1,0 +1,1 @@
+IDMC business term Randomization Date (Clinical). Term: Randomization Date. Definition: Date of randomization as recorded in the interactive response technology system. Linked columns: CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE, CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.RANDOMIZATION_DATE.

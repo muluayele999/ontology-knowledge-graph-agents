@@ -1,0 +1,1 @@
+Glossary page Safety Data Glossary version 5 (current). Term: SAE. Definition: An adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability. Synonyms: Serious Adverse Event. Steward: Mei Lin Chen. Physical columns: SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG.

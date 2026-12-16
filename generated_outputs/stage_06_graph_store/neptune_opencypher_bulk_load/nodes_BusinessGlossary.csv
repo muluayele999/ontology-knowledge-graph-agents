@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/glossary/confluence-1001,BusinessGlossary,https://data.example.org/okga/glossary/confluence-1001,Clinical Data Glossary
+https://data.example.org/okga/glossary/confluence-1002,BusinessGlossary,https://data.example.org/okga/glossary/confluence-1002,Safety Data Glossary
+https://data.example.org/okga/glossary/confluence-1003,BusinessGlossary,https://data.example.org/okga/glossary/confluence-1003,Research Data Glossary
+https://data.example.org/okga/glossary/idmc-business-glossary,BusinessGlossary,https://data.example.org/okga/glossary/idmc-business-glossary,IDMC business glossary

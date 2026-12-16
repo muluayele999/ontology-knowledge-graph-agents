@@ -1,0 +1,1 @@
+Glossary page Safety Data Glossary version 5 (current). Term: Adverse Event. Definition: Any untoward medical occurrence in a participant administered a study treatment, whether or not related to treatment. Synonyms: AE. Steward: Mei Lin Chen. Physical columns: SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM.

@@ -1,0 +1,1 @@
+Data quality rule DQ-001 Subject identifier is never null (completeness) applies to CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID.

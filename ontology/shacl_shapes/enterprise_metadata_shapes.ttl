@@ -1,0 +1,89 @@
+# SHACL shapes for the core enterprise metadata ontology
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# OWL describes what may be inferred under the open world assumption. These shapes state
+# what must be present in the loaded data under a closed world check.
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix okg:   <https://example.org/okga/ontology/core#> .
+@prefix okgsh: <https://example.org/okga/shapes/core#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+okgsh:core_prefixes
+    sh:declare [ sh:prefix "okg" ; sh:namespace "https://example.org/okga/ontology/core#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+okgsh:DatabaseTableShape a sh:NodeShape ;
+    sh:targetClass okg:DatabaseTable ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path okg:inSchema ; sh:minCount 1 ; sh:maxCount 1 ; sh:class okg:DatabaseSchema ;
+                  sh:message "A table must sit in exactly one schema. More than one usually means an IRI collision across databases." ] ;
+    sh:property [ sh:path okg:hasColumn ; sh:minCount 1 ] .
+
+okgsh:TableLineageCycleShape a sh:NodeShape ;
+    sh:targetClass okg:DatabaseTable ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Table lineage contains a cycle through this table." ;
+        sh:prefixes okgsh:core_prefixes ;
+        sh:select """
+            SELECT $this WHERE { $this okg:feeds+ $this . }
+        """ ] .
+
+okgsh:TableColumnShape a sh:NodeShape ;
+    sh:targetClass okg:TableColumn ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path okg:dataType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A column must carry exactly one data type. Two values usually mean schema drift between export snapshots." ] ;
+    sh:property [ sh:path okg:ordinalPosition ; sh:datatype xsd:integer ; sh:maxCount 1 ] .
+
+okgsh:DataProductShape a sh:NodeShape ;
+    sh:targetClass okg:DataProduct ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path okg:outputPortTable ; sh:minCount 1 ; sh:class okg:DatabaseTable ] ;
+    sh:property [ sh:path okg:steward ; sh:minCount 1 ; sh:maxCount 1 ; sh:class okg:Person ;
+                  sh:message "A data product must have exactly one named steward." ] .
+
+okgsh:PersonShape a sh:NodeShape ;
+    sh:targetClass okg:Person ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path okg:emailAddress ; sh:minCount 1 ; sh:pattern "^[^@]+@[^@]+$" ] .
+
+okgsh:DefinitionStatementShape a sh:NodeShape ;
+    sh:targetClass okg:DefinitionStatement ;
+    sh:property [ sh:path okg:definitionText ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 10 ] .
+
+okgsh:CanonicalBusinessTermShape a sh:NodeShape ;
+    sh:targetClass okg:CanonicalBusinessTerm ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+okgsh:ConflictingDefinitionShape a sh:NodeShape ;
+    sh:targetClass okg:CanonicalBusinessTerm ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Canonical term has more than one distinct current definition across sources. Route to the steward." ;
+        sh:prefixes okgsh:core_prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                {
+                    SELECT $this (COUNT(DISTINCT LCASE(STR(?text))) AS ?distinctDefinitions) WHERE {
+                        $this skos:exactMatch ?sourceTerm .
+                        ?sourceTerm okg:hasDefinitionStatement ?statement .
+                        ?statement okg:definitionText ?text .
+                        OPTIONAL { ?statement okg:statedIn ?page . ?page okg:pageStatus ?status . }
+                        FILTER (!BOUND(?status) || ?status = "current")
+                    } GROUP BY $this
+                }
+                FILTER (?distinctDefinitions > 1)
+            }
+        """ ] .
+
+okgsh:DataQualityRuleShape a sh:NodeShape ;
+    sh:targetClass okg:DataQualityRule ;
+    sh:property [ sh:path okg:appliesToColumn ; sh:minCount 1 ; sh:class okg:TableColumn ] ;
+    sh:property [ sh:path okg:qualityDimension ; sh:minCount 1 ;
+                  sh:in ( "completeness" "validity" "consistency" "timeliness" "uniqueness" "accuracy" ) ] .

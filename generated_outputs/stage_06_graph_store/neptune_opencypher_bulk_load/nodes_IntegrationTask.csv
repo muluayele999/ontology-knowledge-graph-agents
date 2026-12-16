@@ -1,0 +1,16 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/task/T01,IntegrationTask,https://data.example.org/okga/idmc/task/T01,Conform clinical study with compound master
+https://data.example.org/okga/idmc/task/T02,IntegrationTask,https://data.example.org/okga/idmc/task/T02,Conform investigator sites
+https://data.example.org/okga/idmc/task/T03,IntegrationTask,https://data.example.org/okga/idmc/task/T03,Conform subjects
+https://data.example.org/okga/idmc/task/T04,IntegrationTask,https://data.example.org/okga/idmc/task/T04,Conform visits
+https://data.example.org/okga/idmc/task/T05,IntegrationTask,https://data.example.org/okga/idmc/task/T05,Aggregate enrollment by study and site
+https://data.example.org/okga/idmc/task/T06,IntegrationTask,https://data.example.org/okga/idmc/task/T06,Publish study enrollment summary
+https://data.example.org/okga/idmc/task/T07,IntegrationTask,https://data.example.org/okga/idmc/task/T07,Publish subject visit timeline
+https://data.example.org/okga/idmc/task/T08,IntegrationTask,https://data.example.org/okga/idmc/task/T08,Conform safety cases
+https://data.example.org/okga/idmc/task/T09,IntegrationTask,https://data.example.org/okga/idmc/task/T09,Conform adverse events
+https://data.example.org/okga/idmc/task/T10,IntegrationTask,https://data.example.org/okga/idmc/task/T10,Publish adverse event signal input
+https://data.example.org/okga/idmc/task/T11,IntegrationTask,https://data.example.org/okga/idmc/task/T11,Conform samples
+https://data.example.org/okga/idmc/task/T12,IntegrationTask,https://data.example.org/okga/idmc/task/T12,Conform assay results
+https://data.example.org/okga/idmc/task/T13,IntegrationTask,https://data.example.org/okga/idmc/task/T13,Publish compound potency panel
+https://data.example.org/okga/idmc/task/T14,IntegrationTask,https://data.example.org/okga/idmc/task/T14,Visit backfill writeback
+https://data.example.org/okga/idmc/task/T15,IntegrationTask,https://data.example.org/okga/idmc/task/T15,Register preclinical studies

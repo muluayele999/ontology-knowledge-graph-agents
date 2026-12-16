@@ -1,0 +1,50 @@
+# Parsed Confluence pages and glossary rows to the core ontology
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Reads the flat JSON written by confluence_storage_format_parser.py. Each glossary row
+# becomes a source specific term minted per page version, with its definition held as a
+# separate DefinitionStatement node that points at the page version it came from.
+# Linking source terms to one canonical term happens later, in entity resolution.
+
+named_graph: confluence
+source_system_name: CONFLUENCE
+
+mappings:
+  - mapping_name: page_versions
+    source: {file: generated_outputs/stage_03_mapping/parsed_confluence/pages.json, format: json}
+    rules:
+      - subject: "confluence/page/{page_id}/version/{version}"
+        classes: [okg:DocumentPageVersion]
+        properties:
+          - {predicate: rdfs:label, literal: "{title} version {version}"}
+          - {predicate: okg:identifier, literal: "{page_id}"}
+          - {predicate: okg:pageVersionNumber, literal: "{version}", datatype: xsd:integer}
+          - {predicate: okg:pageStatus, literal: "{status}"}
+          - {predicate: dct:modified, literal: "{last_modified}", datatype: xsd:dateTime}
+
+  - mapping_name: glossary_rows
+    source: {file: generated_outputs/stage_03_mapping/parsed_confluence/glossary_rows.json, format: json}
+    rules:
+      - subject: "glossary/confluence-{page_id}"
+        classes: [okg:BusinessGlossary]
+        properties:
+          - {predicate: rdfs:label, literal: "{page_title}"}
+      - subject: "term/confluence/{page_id}/v{page_version}/{term_slug}"
+        classes: [okg:BusinessTerm]
+        properties:
+          - {predicate: skos:prefLabel, literal: "{term}"}
+          - {predicate: rdfs:label, literal: "{term}"}
+          - {predicate: skos:altLabel, literal: "{synonyms[*]}"}
+          - {predicate: okg:identifier, literal: "{source_term_key}"}
+          - {predicate: okg:inGlossary, object: "glossary/confluence-{page_id}"}
+          - {predicate: okg:steward, object: "person/{steward_email}"}
+          - {predicate: okg:hasDefinitionStatement, object: "definition/confluence/{page_id}/v{page_version}/{term_slug}"}
+      - subject: "definition/confluence/{page_id}/v{page_version}/{term_slug}"
+        classes: [okg:DefinitionStatement]
+        properties:
+          - {predicate: okg:definitionText, literal: "{definition}"}
+          - {predicate: okg:sourceSystemName, literal: "CONFLUENCE"}
+          - {predicate: okg:statedIn, object: "confluence/page/{page_id}/version/{page_version}"}
+      - subject: "snowflake/column/{physical_columns[*]}"
+        properties:
+          - {predicate: okg:implementsTerm, object: "term/confluence/{page_id}/v{page_version}/{term_slug}"}

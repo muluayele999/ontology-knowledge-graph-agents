@@ -1,0 +1,1 @@
+Data quality rule DQ-002 Date of birth within plausible range (validity) applies to CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH.

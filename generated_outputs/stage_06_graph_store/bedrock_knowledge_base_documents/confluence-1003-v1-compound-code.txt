@@ -1,0 +1,1 @@
+Glossary page Research Data Glossary version 1 (current). Term: Compound Code. Definition: Internal code that identifies a drug substance across research and development. Synonyms: Compound ID. Steward: Samuel Okafor. Physical columns: RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE.

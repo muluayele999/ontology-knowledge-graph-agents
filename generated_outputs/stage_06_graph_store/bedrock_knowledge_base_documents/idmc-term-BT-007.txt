@@ -1,0 +1,1 @@
+IDMC business term Serious Adverse Event (Safety). Term: Serious Adverse Event. Definition: An adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability. Linked columns: SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG, SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.SERIOUS_AE_FLAG.

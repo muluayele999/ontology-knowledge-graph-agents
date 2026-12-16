@@ -1,0 +1,77 @@
+{
+  "answers_tested": 33,
+  "unmodified_rejected": 0,
+  "fabricated_claim_rejected": 33,
+  "fabricated_mention_rejected": 33,
+  "examples": [
+    {
+      "question_id": "Q001",
+      "fabricated_text": "Steward of Study Enrollment Summary: Dana Whitfield. Also Amara Tesfaye.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-01",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/amara.tesfaye%40example-pharma.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_mentions": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q002",
+      "fabricated_text": "Steward of Subject Visit Timeline: Rafael Ortega. Also Amara Tesfaye.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-02",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/amara.tesfaye%40example-pharma.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_mentions": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q003",
+      "fabricated_text": "Steward of Adverse Event Signal Input: Mei Lin Chen. Also Amara Tesfaye.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-03",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/amara.tesfaye%40example-pharma.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_mentions": [
+          "Amara Tesfaye"
+        ],
+        "unsupported_quotations": []
+      }
+    }
+  ]
+}

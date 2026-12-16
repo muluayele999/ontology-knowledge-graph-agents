@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/compound/CMP-101,Compound,https://data.example.org/okga/compound/CMP-101,Alderinib
+https://data.example.org/okga/compound/CMP-102,Compound,https://data.example.org/okga/compound/CMP-102,Borelizumab
+https://data.example.org/okga/compound/CMP-103,Compound,https://data.example.org/okga/compound/CMP-103,Cendaprant
+https://data.example.org/okga/compound/CMP-104,Compound,https://data.example.org/okga/compound/CMP-104,Doxivalant
+https://data.example.org/okga/compound/CMP-105,Compound,https://data.example.org/okga/compound/CMP-105,Elmarsetron
+https://data.example.org/okga/compound/CMP-106,Compound,https://data.example.org/okga/compound/CMP-106,Fenquizumab
+https://data.example.org/okga/compound/CMP-107,Compound,https://data.example.org/okga/compound/CMP-107,Galantrex
+https://data.example.org/okga/compound/CMP-108,Compound,https://data.example.org/okga/compound/CMP-108,Hiloparib

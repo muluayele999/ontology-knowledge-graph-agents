@@ -1,0 +1,1 @@
+Data product Subject Visit Timeline (DP-02). Steward: Rafael Ortega. Output table: CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE. Visit level timeline for subjects in recruiting studies. Covered studies: STUDY-1002, STUDY-1004, STUDY-1013, STUDY-1016, STUDY-1018, STUDY-1027.

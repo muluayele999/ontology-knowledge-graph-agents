@@ -1,0 +1,30 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/confluence/1001/v2/enrolled-subject,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v2/enrolled-subject,Enrolled Subject
+https://data.example.org/okga/term/confluence/1001/v2/subject-id,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v2/subject-id,Subject ID
+https://data.example.org/okga/term/confluence/1001/v3/dob,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/dob,DOB
+https://data.example.org/okga/term/confluence/1001/v3/enrolled-subject,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/enrolled-subject,Enrolled Subject
+https://data.example.org/okga/term/confluence/1001/v3/enrolment-count,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/enrolment-count,Enrolment Count
+https://data.example.org/okga/term/confluence/1001/v3/pi,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/pi,PI
+https://data.example.org/okga/term/confluence/1001/v3/randomisation-date,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/randomisation-date,Randomisation Date
+https://data.example.org/okga/term/confluence/1001/v3/study-id,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/study-id,Study ID
+https://data.example.org/okga/term/confluence/1001/v3/study-phase,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/study-phase,Study Phase
+https://data.example.org/okga/term/confluence/1001/v3/subject-id,BusinessTerm,https://data.example.org/okga/term/confluence/1001/v3/subject-id,Subject ID
+https://data.example.org/okga/term/confluence/1002/v5/adverse-event,BusinessTerm,https://data.example.org/okga/term/confluence/1002/v5/adverse-event,Adverse Event
+https://data.example.org/okga/term/confluence/1002/v5/enrolled-subject,BusinessTerm,https://data.example.org/okga/term/confluence/1002/v5/enrolled-subject,Enrolled Subject
+https://data.example.org/okga/term/confluence/1002/v5/sae,BusinessTerm,https://data.example.org/okga/term/confluence/1002/v5/sae,SAE
+https://data.example.org/okga/term/confluence/1002/v5/subject-identifier,BusinessTerm,https://data.example.org/okga/term/confluence/1002/v5/subject-identifier,Subject Identifier
+https://data.example.org/okga/term/confluence/1003/v1/compound-code,BusinessTerm,https://data.example.org/okga/term/confluence/1003/v1/compound-code,Compound Code
+https://data.example.org/okga/term/confluence/1003/v1/ic50,BusinessTerm,https://data.example.org/okga/term/confluence/1003/v1/ic50,IC50
+https://data.example.org/okga/term/confluence/1003/v1/preclinical-study-id,BusinessTerm,https://data.example.org/okga/term/confluence/1003/v1/preclinical-study-id,Preclinical Study ID
+https://data.example.org/okga/term/idmc/BT-001,BusinessTerm,https://data.example.org/okga/term/idmc/BT-001,Subject Identifier
+https://data.example.org/okga/term/idmc/BT-002,BusinessTerm,https://data.example.org/okga/term/idmc/BT-002,Study Identifier
+https://data.example.org/okga/term/idmc/BT-003,BusinessTerm,https://data.example.org/okga/term/idmc/BT-003,Date of Birth
+https://data.example.org/okga/term/idmc/BT-004,BusinessTerm,https://data.example.org/okga/term/idmc/BT-004,Randomization Date
+https://data.example.org/okga/term/idmc/BT-005,BusinessTerm,https://data.example.org/okga/term/idmc/BT-005,Enrolled Subject
+https://data.example.org/okga/term/idmc/BT-006,BusinessTerm,https://data.example.org/okga/term/idmc/BT-006,Adverse Event
+https://data.example.org/okga/term/idmc/BT-007,BusinessTerm,https://data.example.org/okga/term/idmc/BT-007,Serious Adverse Event
+https://data.example.org/okga/term/idmc/BT-008,BusinessTerm,https://data.example.org/okga/term/idmc/BT-008,Study Phase
+https://data.example.org/okga/term/idmc/BT-009,BusinessTerm,https://data.example.org/okga/term/idmc/BT-009,Compound Code
+https://data.example.org/okga/term/idmc/BT-010,BusinessTerm,https://data.example.org/okga/term/idmc/BT-010,Half Maximal Inhibitory Concentration
+https://data.example.org/okga/term/idmc/BT-011,BusinessTerm,https://data.example.org/okga/term/idmc/BT-011,Enrolled Subject Count
+https://data.example.org/okga/term/idmc/BT-012,BusinessTerm,https://data.example.org/okga/term/idmc/BT-012,Principal Investigator

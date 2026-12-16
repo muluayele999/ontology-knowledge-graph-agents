@@ -1,0 +1,1 @@
+IDMC business term Principal Investigator (Clinical). Term: Principal Investigator. Definition: Physician responsible for the conduct of a study at an investigator site. Linked columns: CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME, CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME.

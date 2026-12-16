@@ -1,0 +1,1 @@
+IDMC business term Study Phase (Clinical). Term: Study Phase. Definition: Stage of clinical development of a study, expressed as phase 1 to phase 4. Linked columns: CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER, CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.PHASE_NUMBER.

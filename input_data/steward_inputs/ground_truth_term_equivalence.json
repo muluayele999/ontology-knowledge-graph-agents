@@ -1,0 +1,60 @@
+{
+  "purpose": "Used only to score entity resolution and to build gold answers. The pipeline itself never reads this file.",
+  "groups": {
+    "subject-identifier": [
+      "idmc:BT-001",
+      "confluence:1001:Subject ID",
+      "confluence:1002:Subject Identifier",
+      "confluence:1001v2:Subject ID"
+    ],
+    "study-identifier": [
+      "idmc:BT-002",
+      "confluence:1001:Study ID"
+    ],
+    "date-of-birth": [
+      "idmc:BT-003",
+      "confluence:1001:DOB"
+    ],
+    "randomization-date": [
+      "idmc:BT-004",
+      "confluence:1001:Randomisation Date"
+    ],
+    "enrolled-subject": [
+      "idmc:BT-005",
+      "confluence:1001:Enrolled Subject",
+      "confluence:1002:Enrolled Subject",
+      "confluence:1001v2:Enrolled Subject"
+    ],
+    "adverse-event": [
+      "idmc:BT-006",
+      "confluence:1002:Adverse Event"
+    ],
+    "serious-adverse-event": [
+      "idmc:BT-007",
+      "confluence:1002:SAE"
+    ],
+    "study-phase": [
+      "idmc:BT-008",
+      "confluence:1001:Study Phase"
+    ],
+    "compound-code": [
+      "idmc:BT-009",
+      "confluence:1003:Compound Code"
+    ],
+    "half-maximal-inhibitory-concentration": [
+      "idmc:BT-010",
+      "confluence:1003:IC50"
+    ],
+    "enrolled-subject-count": [
+      "idmc:BT-011",
+      "confluence:1001:Enrolment Count"
+    ],
+    "principal-investigator": [
+      "idmc:BT-012",
+      "confluence:1001:PI"
+    ],
+    "preclinical-study-identifier": [
+      "confluence:1003:Preclinical Study ID"
+    ]
+  }
+}

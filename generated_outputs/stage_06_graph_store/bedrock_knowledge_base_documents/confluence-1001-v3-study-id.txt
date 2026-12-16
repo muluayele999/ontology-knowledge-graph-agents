@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Study ID. Definition: Sponsor assigned code that uniquely identifies a clinical study protocol. Synonyms: Study Identifier, Protocol Number. Steward: Dana Whitfield. Physical columns: CLINICAL_DB.CURATED.STUDY.STUDY_ID.

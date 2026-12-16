@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/data-product/DP-01,DataProduct,https://data.example.org/okga/data-product/DP-01,Study Enrollment Summary
+https://data.example.org/okga/data-product/DP-02,DataProduct,https://data.example.org/okga/data-product/DP-02,Subject Visit Timeline
+https://data.example.org/okga/data-product/DP-03,DataProduct,https://data.example.org/okga/data-product/DP-03,Adverse Event Signal Input
+https://data.example.org/okga/data-product/DP-04,DataProduct,https://data.example.org/okga/data-product/DP-04,Compound Potency Panel

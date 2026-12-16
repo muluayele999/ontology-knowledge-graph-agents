@@ -1,0 +1,1 @@
+Confluence page Legacy Study Data Mart Notes (archived). Legacy Study Data Mart NotesThe STUDY_DM.SUBJ table holds subject identifiers and birth dates for all studies. Enrollment counts were taken from STUDY_DM.ENRL. Dana Whitfield owned the mart until its retirement.

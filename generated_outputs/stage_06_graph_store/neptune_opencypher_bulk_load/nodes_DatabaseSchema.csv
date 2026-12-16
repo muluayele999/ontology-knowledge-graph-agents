@@ -1,0 +1,10 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/snowflake/schema/CLINICAL_DB.CURATED,DatabaseSchema,https://data.example.org/okga/snowflake/schema/CLINICAL_DB.CURATED,CLINICAL_DB.CURATED
+https://data.example.org/okga/snowflake/schema/CLINICAL_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/snowflake/schema/CLINICAL_DB.PRODUCT,CLINICAL_DB.PRODUCT
+https://data.example.org/okga/snowflake/schema/CLINICAL_DB.RAW,DatabaseSchema,https://data.example.org/okga/snowflake/schema/CLINICAL_DB.RAW,CLINICAL_DB.RAW
+https://data.example.org/okga/snowflake/schema/RESEARCH_DB.CURATED,DatabaseSchema,https://data.example.org/okga/snowflake/schema/RESEARCH_DB.CURATED,RESEARCH_DB.CURATED
+https://data.example.org/okga/snowflake/schema/RESEARCH_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/snowflake/schema/RESEARCH_DB.PRODUCT,RESEARCH_DB.PRODUCT
+https://data.example.org/okga/snowflake/schema/RESEARCH_DB.RAW,DatabaseSchema,https://data.example.org/okga/snowflake/schema/RESEARCH_DB.RAW,RESEARCH_DB.RAW
+https://data.example.org/okga/snowflake/schema/SAFETY_DB.CURATED,DatabaseSchema,https://data.example.org/okga/snowflake/schema/SAFETY_DB.CURATED,SAFETY_DB.CURATED
+https://data.example.org/okga/snowflake/schema/SAFETY_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/snowflake/schema/SAFETY_DB.PRODUCT,SAFETY_DB.PRODUCT
+https://data.example.org/okga/snowflake/schema/SAFETY_DB.RAW,DatabaseSchema,https://data.example.org/okga/snowflake/schema/SAFETY_DB.RAW,SAFETY_DB.RAW

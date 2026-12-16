@@ -1,0 +1,3 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/snowflake/tag/DATA_CLASSIFICATION/CONFIDENTIAL,ClassificationTag,https://data.example.org/okga/snowflake/tag/DATA_CLASSIFICATION/CONFIDENTIAL,DATA_CLASSIFICATION=CONFIDENTIAL
+https://data.example.org/okga/snowflake/tag/DATA_CLASSIFICATION/PERSONAL_DATA,ClassificationTag,https://data.example.org/okga/snowflake/tag/DATA_CLASSIFICATION/PERSONAL_DATA,DATA_CLASSIFICATION=PERSONAL_DATA

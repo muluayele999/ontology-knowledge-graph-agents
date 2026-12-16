@@ -1,0 +1,1 @@
+Data quality rule DQ-003 Randomization follows informed consent (consistency) applies to CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE, CLINICAL_DB.CURATED.SUBJECT.INFORMED_CONSENT_DATE.

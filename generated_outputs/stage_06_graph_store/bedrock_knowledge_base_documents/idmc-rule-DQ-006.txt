@@ -1,0 +1,1 @@
+Data quality rule DQ-006 Seriousness flag has valid values (validity) applies to SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG.

@@ -1,0 +1,1 @@
+<h1>Legacy Study Data Mart Notes</h1><p>The STUDY_DM.SUBJ table holds subject identifiers and birth dates for all studies. Enrollment counts were taken from STUDY_DM.ENRL. Dana Whitfield owned the mart until its retirement.</p>

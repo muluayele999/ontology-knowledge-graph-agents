@@ -1,0 +1,1 @@
+IDMC integration task T11 Conform samples reads RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT and writes RESEARCH_DB.CURATED.SAMPLE.

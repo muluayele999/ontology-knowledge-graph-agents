@@ -1,0 +1,68 @@
+# Pharma research and development domain module (T-box)
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Imports the core ontology and adds the domain entities that data products carry data about.
+
+@prefix pharma: <https://example.org/okga/ontology/pharma#> .
+@prefix okg:    <https://example.org/okga/ontology/core#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+<https://example.org/okga/ontology/pharma>
+    a owl:Ontology ;
+    rdfs:label "Pharma research and development module" ;
+    owl:versionInfo "1.0.0" ;
+    owl:imports <https://example.org/okga/ontology/core> ;
+    dct:creator "Mulu Ayele" .
+
+pharma:Compound a owl:Class ;
+    rdfs:label "Compound" .
+
+pharma:Indication a owl:Class ;
+    rdfs:label "Indication" .
+
+pharma:ClinicalStudy a owl:Class ;
+    rdfs:label "Clinical study" .
+
+pharma:StudySite a owl:Class ;
+    rdfs:label "Study site" .
+
+pharma:StudySiteParticipation a owl:Class ;
+    rdfs:label "Study site participation" ;
+    rdfs:comment "N-ary node holding the enrolled subject count of one study at one site." .
+
+pharma:investigatesCompound a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "investigates compound" ; rdfs:domain pharma:ClinicalStudy ; rdfs:range pharma:Compound .
+
+pharma:targetsIndication a owl:ObjectProperty ;
+    rdfs:label "targets indication" ; rdfs:domain pharma:ClinicalStudy ; rdfs:range pharma:Indication .
+
+pharma:participationOfStudy a owl:ObjectProperty ;
+    rdfs:label "participation of study" ; rdfs:domain pharma:StudySiteParticipation ; rdfs:range pharma:ClinicalStudy .
+
+pharma:participationAtSite a owl:ObjectProperty ;
+    rdfs:label "participation at site" ; rdfs:domain pharma:StudySiteParticipation ; rdfs:range pharma:StudySite .
+
+pharma:containsDataOnStudy a owl:ObjectProperty ;
+    rdfs:label "contains data on study" ; rdfs:domain okg:DataProduct ; rdfs:range pharma:ClinicalStudy ;
+    rdfs:comment "Bridge between the enterprise metadata core and the domain module." .
+
+pharma:phaseNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "phase number" ; rdfs:domain pharma:ClinicalStudy ; rdfs:range xsd:integer .
+
+pharma:studyStatus a owl:DatatypeProperty ;
+    rdfs:label "study status" ; rdfs:range xsd:string .
+
+pharma:studyTitle a owl:DatatypeProperty ;
+    rdfs:label "study title" ; rdfs:range xsd:string .
+
+pharma:modality a owl:DatatypeProperty ;
+    rdfs:label "modality" ; rdfs:range xsd:string .
+
+pharma:siteCountry a owl:DatatypeProperty ;
+    rdfs:label "site country" ; rdfs:range xsd:string .
+
+pharma:enrolledSubjectCount a owl:DatatypeProperty ;
+    rdfs:label "enrolled subject count" ; rdfs:range xsd:integer .

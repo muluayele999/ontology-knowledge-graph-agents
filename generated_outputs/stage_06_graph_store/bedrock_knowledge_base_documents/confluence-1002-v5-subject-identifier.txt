@@ -1,0 +1,1 @@
+Glossary page Safety Data Glossary version 5 (current). Term: Subject Identifier. Definition: Unique identifier assigned to a trial participant within a study. Synonyms: none. Steward: Mei Lin Chen. Physical columns: SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID.

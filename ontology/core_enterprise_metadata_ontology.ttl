@@ -1,0 +1,214 @@
+# Core enterprise metadata ontology (T-box)
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Scope: systems, databases, schemas, tables, columns, data products, integration tasks,
+# lineage, classification tags, data quality rules, business glossary terms and the
+# document page versions that state their definitions.
+# Reuses DCAT, PROV-O, SKOS, Dublin Core terms and the EKGF DPROD data product class.
+# Instance data never lives in this file; it is loaded into separate named graphs.
+
+@prefix okg:   <https://example.org/okga/ontology/core#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dprod: <https://ekgf.github.io/dprod/> .
+
+<https://example.org/okga/ontology/core>
+    a owl:Ontology ;
+    rdfs:label "Core enterprise metadata ontology" ;
+    owl:versionInfo "1.0.0" ;
+    dct:creator "Mulu Ayele" ;
+    rdfs:comment "Represents enterprise data assets and their meaning so that agent answers can be grounded in graph content." .
+
+# ---------- external classes referenced, declared minimally ----------
+dcat:Dataset a owl:Class ; rdfs:label "Dataset" .
+dprod:DataProduct a owl:Class ; rdfs:label "Data product (DPROD)" .
+prov:Agent a owl:Class ; rdfs:label "Agent" .
+prov:Entity a owl:Class ; rdfs:label "Entity" .
+prov:Activity a owl:Class ; rdfs:label "Activity" .
+skos:Concept a owl:Class ; rdfs:label "Concept" .
+skos:ConceptScheme a owl:Class ; rdfs:label "Concept scheme" .
+
+# ---------- classes ----------
+okg:InformationSystem a owl:Class ;
+    rdfs:label "Information system" ;
+    rdfs:comment "A platform or application that holds or produces data, for example Snowflake, a CTMS or a safety database." .
+
+okg:Database a owl:Class ;
+    rdfs:label "Database" ;
+    rdfs:subClassOf prov:Entity .
+
+okg:DatabaseSchema a owl:Class ;
+    rdfs:label "Database schema" ;
+    rdfs:subClassOf prov:Entity .
+
+okg:DatabaseTable a owl:Class ;
+    rdfs:label "Database table" ;
+    rdfs:subClassOf dcat:Dataset ;
+    rdfs:comment "A physical table or view. IRIs are minted from the fully qualified name database.schema.table." .
+
+okg:TableColumn a owl:Class ;
+    rdfs:label "Table column" ;
+    rdfs:subClassOf prov:Entity .
+
+okg:DataProduct a owl:Class ;
+    rdfs:label "Data product" ;
+    rdfs:subClassOf dprod:DataProduct ;
+    rdfs:comment "A governed, consumable data asset with a steward and one or more output port tables." .
+
+okg:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf prov:Agent .
+
+okg:IntegrationTask a owl:Class ;
+    rdfs:label "Integration task" ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:comment "A mapping or load task, for example an IDMC mapping task, that reads tables and writes a table." .
+
+okg:ClassificationTag a owl:Class ;
+    rdfs:label "Classification tag" ;
+    rdfs:subClassOf skos:Concept .
+
+okg:DataQualityRule a owl:Class ;
+    rdfs:label "Data quality rule" .
+
+okg:BusinessGlossary a owl:Class ;
+    rdfs:label "Business glossary" ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+okg:BusinessTerm a owl:Class ;
+    rdfs:label "Business term" ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:comment "A glossary term. Source specific terms are linked to one canonical term with skos:exactMatch." .
+
+okg:CanonicalBusinessTerm a owl:Class ;
+    rdfs:label "Canonical business term" ;
+    rdfs:subClassOf okg:BusinessTerm ;
+    rdfs:comment "The resolved term that groups equivalent source terms after entity resolution." .
+
+okg:DefinitionStatement a owl:Class ;
+    rdfs:label "Definition statement" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "One definition of a term as stated by one source at one version. Kept as a node so conflicting definitions coexist with provenance." .
+
+okg:DocumentPageVersion a owl:Class ;
+    rdfs:label "Document page version" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A specific version of a Confluence page." .
+
+# ---------- object properties ----------
+okg:hostedIn a owl:ObjectProperty ;
+    rdfs:label "hosted in" ; rdfs:domain okg:Database ; rdfs:range okg:InformationSystem .
+
+okg:inDatabase a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "in database" ; rdfs:domain okg:DatabaseSchema ; rdfs:range okg:Database .
+
+okg:inSchema a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "in schema" ; rdfs:domain okg:DatabaseTable ; rdfs:range okg:DatabaseSchema .
+
+okg:hasColumn a owl:ObjectProperty ;
+    rdfs:label "has column" ; rdfs:domain okg:DatabaseTable ; rdfs:range okg:TableColumn ;
+    owl:inverseOf okg:columnOf .
+
+okg:columnOf a owl:ObjectProperty ;
+    rdfs:label "column of" .
+
+okg:readsFrom a owl:ObjectProperty ;
+    rdfs:label "reads from" ; rdfs:domain okg:IntegrationTask ; rdfs:range okg:DatabaseTable ;
+    rdfs:subPropertyOf prov:used .
+
+okg:writesTo a owl:ObjectProperty ;
+    rdfs:label "writes to" ; rdfs:domain okg:IntegrationTask ; rdfs:range okg:DatabaseTable .
+
+okg:feeds a owl:ObjectProperty ;
+    rdfs:label "feeds" ; rdfs:domain okg:DatabaseTable ; rdfs:range okg:DatabaseTable ;
+    owl:inverseOf okg:derivedFromTable ;
+    rdfs:comment "Direct table lineage. Materialized by rule from integration tasks. Deliberately not declared transitive; transitive questions use SPARQL property paths." .
+
+okg:derivedFromTable a owl:ObjectProperty ;
+    rdfs:label "derived from table" ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+okg:columnFeeds a owl:ObjectProperty ;
+    rdfs:label "column feeds" ; rdfs:domain okg:TableColumn ; rdfs:range okg:TableColumn .
+
+okg:ingestedFromSystem a owl:ObjectProperty ;
+    rdfs:label "ingested from system" ; rdfs:domain okg:DatabaseTable ; rdfs:range okg:InformationSystem .
+
+okg:outputPortTable a owl:ObjectProperty ;
+    rdfs:label "output port table" ; rdfs:domain okg:DataProduct ; rdfs:range okg:DatabaseTable .
+
+okg:steward a owl:ObjectProperty ;
+    rdfs:label "steward" ; rdfs:range okg:Person .
+
+okg:hasClassificationTag a owl:ObjectProperty ;
+    rdfs:label "has classification tag" ; rdfs:domain okg:TableColumn ; rdfs:range okg:ClassificationTag .
+
+okg:implementsTerm a owl:ObjectProperty ;
+    rdfs:label "implements term" ; rdfs:domain okg:TableColumn ; rdfs:range okg:BusinessTerm .
+
+okg:appliesToColumn a owl:ObjectProperty ;
+    rdfs:label "applies to column" ; rdfs:domain okg:DataQualityRule ; rdfs:range okg:TableColumn .
+
+okg:hasDefinitionStatement a owl:ObjectProperty ;
+    rdfs:label "has definition statement" ; rdfs:domain okg:BusinessTerm ; rdfs:range okg:DefinitionStatement .
+
+okg:statedIn a owl:ObjectProperty ;
+    rdfs:label "stated in" ; rdfs:domain okg:DefinitionStatement ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+okg:inGlossary a owl:ObjectProperty ;
+    rdfs:label "in glossary" ; rdfs:subPropertyOf skos:inScheme .
+
+# ---------- datatype properties ----------
+okg:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier" ; rdfs:subPropertyOf dct:identifier ; rdfs:range xsd:string .
+
+okg:fullyQualifiedName a owl:DatatypeProperty ;
+    rdfs:label "fully qualified name" ; rdfs:range xsd:string .
+
+okg:dataType a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "data type" ; rdfs:domain okg:TableColumn ; rdfs:range xsd:string .
+
+okg:ordinalPosition a owl:DatatypeProperty ;
+    rdfs:label "ordinal position" ; rdfs:range xsd:integer .
+
+okg:isNullable a owl:DatatypeProperty ;
+    rdfs:label "is nullable" ; rdfs:range xsd:boolean .
+
+okg:rowCount a owl:DatatypeProperty ;
+    rdfs:label "row count" ; rdfs:range xsd:integer .
+
+okg:definitionText a owl:DatatypeProperty ;
+    rdfs:label "definition text" ; rdfs:domain okg:DefinitionStatement ; rdfs:range xsd:string .
+
+okg:pageVersionNumber a owl:DatatypeProperty ;
+    rdfs:label "page version number" ; rdfs:range xsd:integer .
+
+okg:pageStatus a owl:DatatypeProperty ;
+    rdfs:label "page status" ; rdfs:range xsd:string ;
+    rdfs:comment "current, historical or archived." .
+
+okg:sourceSystemName a owl:DatatypeProperty ;
+    rdfs:label "source system name" ; rdfs:range xsd:string .
+
+okg:qualityDimension a owl:DatatypeProperty ;
+    rdfs:label "quality dimension" ; rdfs:range xsd:string .
+
+okg:ruleExpression a owl:DatatypeProperty ;
+    rdfs:label "rule expression" ; rdfs:range xsd:string .
+
+okg:emailAddress a owl:DatatypeProperty ;
+    rdfs:label "email address" ; rdfs:range xsd:string .
+
+okg:department a owl:DatatypeProperty ;
+    rdfs:label "department" ; rdfs:range xsd:string .
+
+okg:resolutionMethod a owl:DatatypeProperty ;
+    rdfs:label "resolution method" ; rdfs:range xsd:string ;
+    rdfs:comment "How a source term was linked to its canonical term: rule_exact_label, rule_normalized_label, rule_synonym or steward_decision." .

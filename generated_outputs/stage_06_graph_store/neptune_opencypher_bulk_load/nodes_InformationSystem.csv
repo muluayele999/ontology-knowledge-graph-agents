@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/system/ARGUS,InformationSystem,https://data.example.org/okga/system/ARGUS,ARGUS
+https://data.example.org/okga/system/CTMS,InformationSystem,https://data.example.org/okga/system/CTMS,CTMS
+https://data.example.org/okga/system/EDC,InformationSystem,https://data.example.org/okga/system/EDC,EDC
+https://data.example.org/okga/system/LIMS,InformationSystem,https://data.example.org/okga/system/LIMS,LIMS
+https://data.example.org/okga/system/SNOWFLAKE,InformationSystem,https://data.example.org/okga/system/SNOWFLAKE,SNOWFLAKE

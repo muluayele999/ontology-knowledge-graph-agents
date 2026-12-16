@@ -1,0 +1,704 @@
+{
+  "export_metadata": {
+    "product": "Informatica Intelligent Data Management Cloud",
+    "export_type": "catalog_and_lineage",
+    "exported_at": "2026-12-14T06:00:00Z",
+    "organization": "example-pharma"
+  },
+  "users": [
+    {
+      "email": "dana.whitfield@example-pharma.com",
+      "full_name": "Dana Whitfield",
+      "department": "Clinical Data Governance"
+    },
+    {
+      "email": "rafael.ortega@example-pharma.com",
+      "full_name": "Rafael Ortega",
+      "department": "Clinical Operations Data"
+    },
+    {
+      "email": "meilin.chen@example-pharma.com",
+      "full_name": "Mei Lin Chen",
+      "department": "Pharmacovigilance Data"
+    },
+    {
+      "email": "samuel.okafor@example-pharma.com",
+      "full_name": "Samuel Okafor",
+      "department": "Research Informatics"
+    },
+    {
+      "email": "priya.natarajan@example-pharma.com",
+      "full_name": "Priya Natarajan",
+      "department": "Enterprise Data Architecture"
+    },
+    {
+      "email": "jonas.becker@example-pharma.com",
+      "full_name": "Jonas Becker",
+      "department": "Biostatistics Programming"
+    },
+    {
+      "email": "amara.tesfaye@example-pharma.com",
+      "full_name": "Amara Tesfaye",
+      "department": "Safety Science"
+    },
+    {
+      "email": "laura.kim@example-pharma.com",
+      "full_name": "Laura Kim",
+      "department": "Data Engineering Platform"
+    }
+  ],
+  "connections": [
+    {
+      "connection_name": "SNOWFLAKE_PROD",
+      "system": "SNOWFLAKE",
+      "description": "Enterprise Snowflake account"
+    },
+    {
+      "connection_name": "CTMS_PROD",
+      "system": "CTMS",
+      "description": "Clinical trial management system"
+    },
+    {
+      "connection_name": "EDC_PROD",
+      "system": "EDC",
+      "description": "Electronic data capture"
+    },
+    {
+      "connection_name": "ARGUS_PROD",
+      "system": "ARGUS",
+      "description": "Safety database"
+    },
+    {
+      "connection_name": "LIMS_PROD",
+      "system": "LIMS",
+      "description": "Laboratory information management system"
+    }
+  ],
+  "ingestion_jobs": [
+    {
+      "job_id": "J01",
+      "source_system": "CTMS",
+      "target_object": "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT"
+    },
+    {
+      "job_id": "J02",
+      "source_system": "CTMS",
+      "target_object": "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT"
+    },
+    {
+      "job_id": "J03",
+      "source_system": "EDC",
+      "target_object": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+    },
+    {
+      "job_id": "J04",
+      "source_system": "EDC",
+      "target_object": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+    },
+    {
+      "job_id": "J05",
+      "source_system": "ARGUS",
+      "target_object": "SAFETY_DB.RAW.ARGUS_CASE_EXTRACT"
+    },
+    {
+      "job_id": "J06",
+      "source_system": "ARGUS",
+      "target_object": "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+    },
+    {
+      "job_id": "J07",
+      "source_system": "LIMS",
+      "target_object": "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+    },
+    {
+      "job_id": "J08",
+      "source_system": "LIMS",
+      "target_object": "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT"
+    }
+  ],
+  "mapping_tasks": [
+    {
+      "task_id": "T01",
+      "name": "Conform clinical study with compound master",
+      "source_objects": [
+        "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT",
+        "RESEARCH_DB.CURATED.COMPOUND"
+      ],
+      "target_object": "CLINICAL_DB.CURATED.STUDY",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT.STUDY_CODE",
+          "target_column": "CLINICAL_DB.CURATED.STUDY.STUDY_ID",
+          "expression": "TRIM(STUDY_CODE)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT.PHASE_TEXT",
+          "target_column": "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER",
+          "expression": "PARSE_PHASE(PHASE_TEXT)"
+        },
+        {
+          "source_column": "RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE",
+          "target_column": "CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE",
+          "expression": "COMPOUND_CODE"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "name": "Conform investigator sites",
+      "source_objects": [
+        "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT"
+      ],
+      "target_object": "CLINICAL_DB.CURATED.SITE",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT.SITE_CODE",
+          "target_column": "CLINICAL_DB.CURATED.SITE.SITE_ID",
+          "expression": "TRIM(SITE_CODE)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT.PRINCIPAL_INVESTIGATOR",
+          "target_column": "CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME",
+          "expression": "INITCAP(PRINCIPAL_INVESTIGATOR)"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "name": "Conform subjects",
+      "source_objects": [
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+      ],
+      "target_object": "CLINICAL_DB.CURATED.SUBJECT",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.SUBJID",
+          "target_column": "CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID",
+          "expression": "UPPER(SUBJID)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.BRTHDTC",
+          "target_column": "CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH",
+          "expression": "TO_DATE(BRTHDTC)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.ICDTC",
+          "target_column": "CLINICAL_DB.CURATED.SUBJECT.INFORMED_CONSENT_DATE",
+          "expression": "TO_DATE(ICDTC)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.RANDDTC",
+          "target_column": "CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE",
+          "expression": "TO_DATE(RANDDTC)"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "name": "Conform visits",
+      "source_objects": [
+        "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+      ],
+      "target_object": "CLINICAL_DB.CURATED.VISIT",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT.SUBJID",
+          "target_column": "CLINICAL_DB.CURATED.VISIT.SUBJECT_ID",
+          "expression": "UPPER(SUBJID)"
+        },
+        {
+          "source_column": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT.VISIT_DATE",
+          "target_column": "CLINICAL_DB.CURATED.VISIT.VISIT_DATE",
+          "expression": "VISIT_DATE"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "name": "Aggregate enrollment by study and site",
+      "source_objects": [
+        "CLINICAL_DB.CURATED.SUBJECT",
+        "CLINICAL_DB.CURATED.SITE"
+      ],
+      "target_object": "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.CURATED.SUBJECT.STUDY_ID",
+          "target_column": "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.STUDY_ID",
+          "expression": "STUDY_ID"
+        },
+        {
+          "source_column": "CLINICAL_DB.CURATED.SUBJECT.ENROLLMENT_FLAG",
+          "target_column": "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT",
+          "expression": "COUNT_IF(ENROLLMENT_FLAG)"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "name": "Publish study enrollment summary",
+      "source_objects": [
+        "CLINICAL_DB.CURATED.STUDY",
+        "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT",
+        "CLINICAL_DB.CURATED.SITE"
+      ],
+      "target_object": "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER",
+          "target_column": "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.PHASE_NUMBER",
+          "expression": "PHASE_NUMBER"
+        },
+        {
+          "source_column": "CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME",
+          "target_column": "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME",
+          "expression": "INVESTIGATOR_NAME"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "name": "Publish subject visit timeline",
+      "source_objects": [
+        "CLINICAL_DB.CURATED.SUBJECT",
+        "CLINICAL_DB.CURATED.VISIT"
+      ],
+      "target_object": "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH",
+          "target_column": "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH",
+          "expression": "DATE_OF_BIRTH"
+        },
+        {
+          "source_column": "CLINICAL_DB.CURATED.VISIT.VISIT_DATE",
+          "target_column": "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.VISIT_DATE",
+          "expression": "VISIT_DATE"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "name": "Conform safety cases",
+      "source_objects": [
+        "SAFETY_DB.RAW.ARGUS_CASE_EXTRACT"
+      ],
+      "target_object": "SAFETY_DB.CURATED.SAFETY_CASE",
+      "column_mappings": [
+        {
+          "source_column": "SAFETY_DB.RAW.ARGUS_CASE_EXTRACT.CASE_NUM",
+          "target_column": "SAFETY_DB.CURATED.SAFETY_CASE.CASE_ID",
+          "expression": "CASE_NUM"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "name": "Conform adverse events",
+      "source_objects": [
+        "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+      ],
+      "target_object": "SAFETY_DB.CURATED.ADVERSE_EVENT",
+      "column_mappings": [
+        {
+          "source_column": "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT.EVENT_TERM",
+          "target_column": "SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM",
+          "expression": "EVENT_TERM"
+        },
+        {
+          "source_column": "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT.SERIOUSNESS_FLAG",
+          "target_column": "SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG",
+          "expression": "SERIOUSNESS_FLAG = 'Y'"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "name": "Publish adverse event signal input",
+      "source_objects": [
+        "SAFETY_DB.CURATED.SAFETY_CASE",
+        "SAFETY_DB.CURATED.ADVERSE_EVENT",
+        "CLINICAL_DB.CURATED.STUDY"
+      ],
+      "target_object": "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT",
+      "column_mappings": [
+        {
+          "source_column": "SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM",
+          "target_column": "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.AE_TERM",
+          "expression": "AE_TERM"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "name": "Conform samples",
+      "source_objects": [
+        "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+      ],
+      "target_object": "RESEARCH_DB.CURATED.SAMPLE",
+      "column_mappings": [
+        {
+          "source_column": "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT.SAMPLE_BARCODE",
+          "target_column": "RESEARCH_DB.CURATED.SAMPLE.SAMPLE_ID",
+          "expression": "SAMPLE_BARCODE"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "name": "Conform assay results",
+      "source_objects": [
+        "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT",
+        "RESEARCH_DB.CURATED.SAMPLE"
+      ],
+      "target_object": "RESEARCH_DB.CURATED.ASSAY_RESULT",
+      "column_mappings": [
+        {
+          "source_column": "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT.RESULT_VALUE",
+          "target_column": "RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM",
+          "expression": "RESULT_VALUE"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "name": "Publish compound potency panel",
+      "source_objects": [
+        "RESEARCH_DB.CURATED.ASSAY_RESULT",
+        "RESEARCH_DB.CURATED.COMPOUND"
+      ],
+      "target_object": "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL",
+      "column_mappings": [
+        {
+          "source_column": "RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM",
+          "target_column": "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.MEDIAN_IC50_NM",
+          "expression": "MEDIAN(IC50_NM)"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "name": "Visit backfill writeback",
+      "source_objects": [
+        "CLINICAL_DB.CURATED.VISIT"
+      ],
+      "target_object": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT",
+      "column_mappings": [
+        {
+          "source_column": "CLINICAL_DB.CURATED.VISIT.VISIT_DATE",
+          "target_column": "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT.VISIT_DATE",
+          "expression": "VISIT_DATE"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "name": "Register preclinical studies",
+      "source_objects": [
+        "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+      ],
+      "target_object": "RESEARCH_DB.CURATED.STUDY",
+      "column_mappings": [
+        {
+          "source_column": "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT.STUDY_REF",
+          "target_column": "RESEARCH_DB.CURATED.STUDY.PRECLINICAL_STUDY_ID",
+          "expression": "STUDY_REF"
+        }
+      ]
+    }
+  ],
+  "business_terms": [
+    {
+      "term_id": "BT-001",
+      "name": "Subject Identifier",
+      "domain": "Clinical",
+      "definition": "Unique identifier assigned to a trial participant within a study.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID",
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.SUBJECT_ID",
+        "SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.SUBJID"
+      ]
+    },
+    {
+      "term_id": "BT-002",
+      "name": "Study Identifier",
+      "domain": "Clinical",
+      "definition": "Sponsor assigned code that uniquely identifies a clinical study protocol.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.STUDY.STUDY_ID",
+        "CLINICAL_DB.CURATED.SUBJECT.STUDY_ID",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.STUDY_ID",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.STUDY_ID"
+      ]
+    },
+    {
+      "term_id": "BT-003",
+      "name": "Date of Birth",
+      "domain": "Clinical",
+      "definition": "Calendar date on which the participant was born.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH",
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH",
+        "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.BRTHDTC"
+      ]
+    },
+    {
+      "term_id": "BT-004",
+      "name": "Randomization Date",
+      "domain": "Clinical",
+      "definition": "Date of randomization as recorded in the interactive response technology system.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE",
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.RANDOMIZATION_DATE"
+      ]
+    },
+    {
+      "term_id": "BT-005",
+      "name": "Enrolled Subject",
+      "domain": "Clinical",
+      "definition": "A subject who has signed informed consent and has been randomized to a treatment arm.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.SUBJECT.ENROLLMENT_FLAG"
+      ]
+    },
+    {
+      "term_id": "BT-006",
+      "name": "Adverse Event",
+      "domain": "Safety",
+      "definition": "Any untoward medical occurrence in a participant administered a study treatment, whether or not related to treatment.",
+      "linked_columns": [
+        "SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.AE_TERM"
+      ]
+    },
+    {
+      "term_id": "BT-007",
+      "name": "Serious Adverse Event",
+      "domain": "Safety",
+      "definition": "An adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability.",
+      "linked_columns": [
+        "SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.SERIOUS_AE_FLAG"
+      ]
+    },
+    {
+      "term_id": "BT-008",
+      "name": "Study Phase",
+      "domain": "Clinical",
+      "definition": "Stage of clinical development of a study, expressed as phase 1 to phase 4.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.PHASE_NUMBER"
+      ]
+    },
+    {
+      "term_id": "BT-009",
+      "name": "Compound Code",
+      "domain": "Research",
+      "definition": "Internal code that identifies a drug substance across research and development.",
+      "linked_columns": [
+        "RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE",
+        "CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE",
+        "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.COMPOUND_CODE",
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.COMPOUND_CODE"
+      ]
+    },
+    {
+      "term_id": "BT-010",
+      "name": "Half Maximal Inhibitory Concentration",
+      "domain": "Research",
+      "definition": "Concentration of a compound that reduces a measured biological activity by half.",
+      "linked_columns": [
+        "RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM",
+        "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL.MEDIAN_IC50_NM"
+      ]
+    },
+    {
+      "term_id": "BT-011",
+      "name": "Enrolled Subject Count",
+      "domain": "Clinical",
+      "definition": "Number of enrolled subjects for a study, optionally broken down by site.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.ENROLLED_SUBJECT_COUNT"
+      ]
+    },
+    {
+      "term_id": "BT-012",
+      "name": "Principal Investigator",
+      "domain": "Clinical",
+      "definition": "Physician responsible for the conduct of a study at an investigator site.",
+      "linked_columns": [
+        "CLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME"
+      ]
+    }
+  ],
+  "data_quality_rules": [
+    {
+      "rule_id": "DQ-001",
+      "name": "Subject identifier is never null",
+      "dimension": "completeness",
+      "expression": "SUBJECT_ID IS NOT NULL",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID"
+      ]
+    },
+    {
+      "rule_id": "DQ-002",
+      "name": "Date of birth within plausible range",
+      "dimension": "validity",
+      "expression": "DATE_OF_BIRTH BETWEEN '1900-01-01' AND CURRENT_DATE",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH"
+      ]
+    },
+    {
+      "rule_id": "DQ-003",
+      "name": "Randomization follows informed consent",
+      "dimension": "consistency",
+      "expression": "RANDOMIZATION_DATE >= INFORMED_CONSENT_DATE",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATE",
+        "CLINICAL_DB.CURATED.SUBJECT.INFORMED_CONSENT_DATE"
+      ]
+    },
+    {
+      "rule_id": "DQ-004",
+      "name": "Study phase in allowed set",
+      "dimension": "validity",
+      "expression": "PHASE_NUMBER IN (1, 2, 3, 4)",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER"
+      ]
+    },
+    {
+      "rule_id": "DQ-005",
+      "name": "Enrolled count is non negative",
+      "dimension": "validity",
+      "expression": "ENROLLED_SUBJECT_COUNT >= 0",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNT",
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.ENROLLED_SUBJECT_COUNT"
+      ]
+    },
+    {
+      "rule_id": "DQ-006",
+      "name": "Seriousness flag has valid values",
+      "dimension": "validity",
+      "expression": "SERIOUS_AE_FLAG IN (TRUE, FALSE)",
+      "applies_to": [
+        "SAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAG"
+      ]
+    },
+    {
+      "rule_id": "DQ-007",
+      "name": "IC50 is positive",
+      "dimension": "validity",
+      "expression": "IC50_NM > 0",
+      "applies_to": [
+        "RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM"
+      ]
+    },
+    {
+      "rule_id": "DQ-008",
+      "name": "Compound code follows CMP pattern",
+      "dimension": "validity",
+      "expression": "COMPOUND_CODE RLIKE '^CMP-[0-9]{3}$'",
+      "applies_to": [
+        "RESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODE",
+        "CLINICAL_DB.CURATED.STUDY.COMPOUND_CODE"
+      ]
+    },
+    {
+      "rule_id": "DQ-009",
+      "name": "Visit date is not in the future",
+      "dimension": "timeliness",
+      "expression": "VISIT_DATE <= CURRENT_DATE",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.VISIT.VISIT_DATE"
+      ]
+    },
+    {
+      "rule_id": "DQ-010",
+      "name": "Study identifier is unique",
+      "dimension": "uniqueness",
+      "expression": "COUNT(*) = COUNT(DISTINCT STUDY_ID)",
+      "applies_to": [
+        "CLINICAL_DB.CURATED.STUDY.STUDY_ID"
+      ]
+    }
+  ],
+  "data_products": [
+    {
+      "data_product_id": "DP-01",
+      "name": "Study Enrollment Summary",
+      "steward_email": "dana.whitfield@example-pharma.com",
+      "output_tables": [
+        "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY"
+      ],
+      "covered_study_ids": [
+        "STUDY-1003",
+        "STUDY-1007",
+        "STUDY-1010",
+        "STUDY-1014",
+        "STUDY-1017",
+        "STUDY-1021",
+        "STUDY-1024",
+        "STUDY-1028"
+      ],
+      "description": "Enrollment by study, phase, indication and country for phase 3 studies."
+    },
+    {
+      "data_product_id": "DP-02",
+      "name": "Subject Visit Timeline",
+      "steward_email": "rafael.ortega@example-pharma.com",
+      "output_tables": [
+        "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE"
+      ],
+      "covered_study_ids": [
+        "STUDY-1002",
+        "STUDY-1004",
+        "STUDY-1013",
+        "STUDY-1016",
+        "STUDY-1018",
+        "STUDY-1027"
+      ],
+      "description": "Visit level timeline for subjects in recruiting studies."
+    },
+    {
+      "data_product_id": "DP-03",
+      "name": "Adverse Event Signal Input",
+      "steward_email": "meilin.chen@example-pharma.com",
+      "output_tables": [
+        "SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT"
+      ],
+      "covered_study_ids": [
+        "STUDY-1003",
+        "STUDY-1005",
+        "STUDY-1007",
+        "STUDY-1010",
+        "STUDY-1012",
+        "STUDY-1014",
+        "STUDY-1017",
+        "STUDY-1019",
+        "STUDY-1021",
+        "STUDY-1024",
+        "STUDY-1026",
+        "STUDY-1028"
+      ],
+      "description": "Case counts by study, compound and adverse event term used as input to signal detection."
+    },
+    {
+      "data_product_id": "DP-04",
+      "name": "Compound Potency Panel",
+      "steward_email": "",
+      "output_tables": [
+        "RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL"
+      ],
+      "covered_study_ids": [],
+      "description": "Median IC50 by compound and assay from the potency screening programme."
+    }
+  ]
+}

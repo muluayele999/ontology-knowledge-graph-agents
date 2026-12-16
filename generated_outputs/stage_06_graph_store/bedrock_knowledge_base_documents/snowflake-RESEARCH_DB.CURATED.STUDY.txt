@@ -1,0 +1,1 @@
+Snowflake table RESEARCH_DB.CURATED.STUDY. Preclinical study register. Same table name as the clinical study table in CLINICAL_DB. Columns: RESEARCH_DB.CURATED.STUDY.PRECLINICAL_STUDY_ID VARCHAR Preclinical study identifier; RESEARCH_DB.CURATED.STUDY.STUDY_TITLE VARCHAR Preclinical study title; RESEARCH_DB.CURATED.STUDY.COMPOUND_CODE VARCHAR Compound code.

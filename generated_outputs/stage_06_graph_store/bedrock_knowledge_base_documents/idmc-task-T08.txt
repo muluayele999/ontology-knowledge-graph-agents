@@ -1,0 +1,1 @@
+IDMC integration task T08 Conform safety cases reads SAFETY_DB.RAW.ARGUS_CASE_EXTRACT and writes SAFETY_DB.CURATED.SAFETY_CASE.

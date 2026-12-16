@@ -1,0 +1,28 @@
+# SHACL shapes for the pharma research and development module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix pharma:   <https://example.org/okga/ontology/pharma#> .
+@prefix pharmash: <https://example.org/okga/shapes/pharma#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+pharmash:ClinicalStudyShape a sh:NodeShape ;
+    sh:targetClass pharma:ClinicalStudy ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path pharma:investigatesCompound ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pharma:Compound ] ;
+    sh:property [ sh:path pharma:targetsIndication ; sh:minCount 1 ; sh:class pharma:Indication ] ;
+    sh:property [ sh:path pharma:phaseNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1 ; sh:maxInclusive 4 ;
+                  sh:message "Phase must be a typed integer between 1 and 4. A string literal here silently breaks numeric filters." ] ;
+    sh:property [ sh:path pharma:studyStatus ; sh:minCount 1 ;
+                  sh:in ( "Planned" "Recruiting" "Active, not recruiting" "Completed" ) ] .
+
+pharmash:CompoundShape a sh:NodeShape ;
+    sh:targetClass pharma:Compound ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path pharma:modality ; sh:minCount 1 ] .
+
+pharmash:StudySiteParticipationShape a sh:NodeShape ;
+    sh:targetClass pharma:StudySiteParticipation ;
+    sh:property [ sh:path pharma:enrolledSubjectCount ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .

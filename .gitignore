@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+generated_outputs/stage_06_graph_store/oxigraph_store/
+generated_outputs/stage_06_graph_store/kuzu_property_graph*
+aws_infrastructure/build/
+aws_infrastructure/cdk.out/
+*.json.tmp
+.DS_Store

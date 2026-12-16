@@ -1,0 +1,71 @@
+# Snowflake INFORMATION_SCHEMA and TAG_REFERENCES exports to the core ontology
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# IRI policy: tables and columns are minted from the fully qualified name
+# DATABASE.SCHEMA.TABLE[.COLUMN]. Minting from the table name alone collides
+# (see troubleshooting case TC01).
+
+named_graph: snowflake
+source_system_name: SNOWFLAKE_PROD
+
+mappings:
+  - mapping_name: tables_schemas_databases
+    source:
+      file: input_data/source_exports/snowflake/information_schema_tables.csv
+      format: csv
+    rules:
+      - subject: "system/SNOWFLAKE"
+        classes: [okg:InformationSystem]
+        properties:
+          - {predicate: rdfs:label, literal: "SNOWFLAKE"}
+      - subject: "snowflake/database/{TABLE_CATALOG}"
+        classes: [okg:Database]
+        properties:
+          - {predicate: rdfs:label, literal: "{TABLE_CATALOG}"}
+          - {predicate: okg:hostedIn, object: "system/SNOWFLAKE"}
+      - subject: "snowflake/schema/{TABLE_CATALOG}.{TABLE_SCHEMA}"
+        classes: [okg:DatabaseSchema]
+        properties:
+          - {predicate: rdfs:label, literal: "{TABLE_CATALOG}.{TABLE_SCHEMA}"}
+          - {predicate: okg:inDatabase, object: "snowflake/database/{TABLE_CATALOG}"}
+      - subject: "snowflake/table/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"
+        classes: [okg:DatabaseTable]
+        properties:
+          - {predicate: rdfs:label, literal: "{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"}
+          - {predicate: okg:fullyQualifiedName, literal: "{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"}
+          - {predicate: okg:identifier, literal: "{TABLE_NAME}"}
+          - {predicate: okg:inSchema, object: "snowflake/schema/{TABLE_CATALOG}.{TABLE_SCHEMA}"}
+          - {predicate: okg:rowCount, literal: "{ROW_COUNT}", datatype: xsd:integer}
+          - {predicate: rdfs:comment, literal: "{COMMENT}"}
+
+  - mapping_name: columns
+    source:
+      file: input_data/source_exports/snowflake/information_schema_columns.csv
+      format: csv
+    rules:
+      - subject: "snowflake/column/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}"
+        classes: [okg:TableColumn]
+        properties:
+          - {predicate: rdfs:label, literal: "{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}"}
+          - {predicate: okg:identifier, literal: "{COLUMN_NAME}"}
+          - {predicate: okg:dataType, literal: "{DATA_TYPE}"}
+          - {predicate: okg:ordinalPosition, literal: "{ORDINAL_POSITION}", datatype: xsd:integer}
+          - {predicate: okg:isNullable, literal: "{IS_NULLABLE}", datatype: xsd:boolean}
+          - {predicate: rdfs:comment, literal: "{COMMENT}"}
+      - subject: "snowflake/table/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"
+        properties:
+          - {predicate: okg:hasColumn, object: "snowflake/column/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}"}
+
+  - mapping_name: column_tags
+    source:
+      file: input_data/source_exports/snowflake/tag_references.csv
+      format: csv
+    rules:
+      - subject: "snowflake/tag/{TAG_NAME}/{TAG_VALUE}"
+        classes: [okg:ClassificationTag]
+        properties:
+          - {predicate: rdfs:label, literal: "{TAG_NAME}={TAG_VALUE}"}
+          - {predicate: skos:prefLabel, literal: "{TAG_NAME}={TAG_VALUE}"}
+      - subject: "snowflake/column/{OBJECT_DATABASE}.{OBJECT_SCHEMA}.{OBJECT_NAME}.{COLUMN_NAME}"
+        properties:
+          - {predicate: okg:hasClassificationTag, object: "snowflake/tag/{TAG_NAME}/{TAG_VALUE}"}

@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/indication/IND-01,Indication,https://data.example.org/okga/indication/IND-01,Non-small cell lung cancer
+https://data.example.org/okga/indication/IND-02,Indication,https://data.example.org/okga/indication/IND-02,Chronic obstructive pulmonary disease
+https://data.example.org/okga/indication/IND-03,Indication,https://data.example.org/okga/indication/IND-03,Systemic lupus erythematosus
+https://data.example.org/okga/indication/IND-04,Indication,https://data.example.org/okga/indication/IND-04,Narcolepsy
+https://data.example.org/okga/indication/IND-05,Indication,https://data.example.org/okga/indication/IND-05,Rheumatoid arthritis
+https://data.example.org/okga/indication/IND-06,Indication,https://data.example.org/okga/indication/IND-06,Type 2 diabetes mellitus
+https://data.example.org/okga/indication/IND-07,Indication,https://data.example.org/okga/indication/IND-07,Severe asthma
+https://data.example.org/okga/indication/IND-08,Indication,https://data.example.org/okga/indication/IND-08,Relapsing multiple sclerosis

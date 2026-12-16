@@ -1,0 +1,1 @@
+IDMC business term Subject Identifier (Clinical). Term: Subject Identifier. Definition: Unique identifier assigned to a trial participant within a study. Linked columns: CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID, CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.SUBJECT_ID, SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID, CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.SUBJID.

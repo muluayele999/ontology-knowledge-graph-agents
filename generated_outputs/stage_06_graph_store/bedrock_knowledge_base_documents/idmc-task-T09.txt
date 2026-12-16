@@ -1,0 +1,1 @@
+IDMC integration task T09 Conform adverse events reads SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT and writes SAFETY_DB.CURATED.ADVERSE_EVENT.

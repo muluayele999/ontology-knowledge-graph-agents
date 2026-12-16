@@ -1,0 +1,1 @@
+IDMC business term Date of Birth (Clinical). Term: Date of Birth. Definition: Calendar date on which the participant was born. Linked columns: CLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTH, CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH, CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT.BRTHDTC.

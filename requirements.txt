@@ -1,0 +1,14 @@
+# OntologyKnowledgeGraphAgents
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+rdflib==7.6.0
+pyoxigraph==0.5.14
+pyshacl==0.40.2
+owlrl==7.6.2
+PyYAML==6.0.3
+scikit-learn==1.9.1
+requests==2.34.2
+boto3==1.45.1
+kuzu==0.11.3
+aws-cdk-lib==2.279.0
+constructs==10.8.1
+pytest==9.1.1

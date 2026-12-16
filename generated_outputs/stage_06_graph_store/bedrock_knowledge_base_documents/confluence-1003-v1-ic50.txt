@@ -1,0 +1,1 @@
+Glossary page Research Data Glossary version 1 (current). Term: IC50. Definition: Concentration of a compound that reduces a measured biological activity by half. Synonyms: Half Maximal Inhibitory Concentration. Steward: Samuel Okafor. Physical columns: RESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NM.

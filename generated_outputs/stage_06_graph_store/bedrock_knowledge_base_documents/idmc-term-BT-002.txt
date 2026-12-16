@@ -1,0 +1,1 @@
+IDMC business term Study Identifier (Clinical). Term: Study Identifier. Definition: Sponsor assigned code that uniquely identifies a clinical study protocol. Linked columns: CLINICAL_DB.CURATED.STUDY.STUDY_ID, CLINICAL_DB.CURATED.SUBJECT.STUDY_ID, CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.STUDY_ID, SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.STUDY_ID.

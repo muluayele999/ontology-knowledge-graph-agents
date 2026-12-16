@@ -1,0 +1,257 @@
+<https://example.org/okga/ontology/core#sourceSystemName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#identifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessGlossary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inSchema> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ingestedFromSystem> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#readsFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#label> "Activity" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasColumn> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#department> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#definitionText> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/2000/01/rdf-schema#comment> "Direct table lineage. Materialized by rule from integration tasks. Deliberately not declared transitive; transitive questions use SPARQL property paths." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataProduct> <http://www.w3.org/2000/01/rdf-schema#label> "Data product" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hostedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#IntegrationTask> <http://www.w3.org/2000/01/rdf-schema#comment> "A mapping or load task, for example an IDMC mapping task, that reads tables and writes a table." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#TableColumn> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> <https://data.example.org/okga/graph/ontology/core> .
+<https://ekgf.github.io/dprod/DataProduct> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#sourceSystemName> <http://www.w3.org/2000/01/rdf-schema#label> "source system name" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core> <http://www.w3.org/2000/01/rdf-schema#label> "Core enterprise metadata ontology" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inDatabase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#emailAddress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#writesTo> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#resolutionMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#resolutionMethod> <http://www.w3.org/2000/01/rdf-schema#label> "resolution method" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inSchema> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DatabaseSchema> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inDatabase> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#Database> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#label> "Dataset" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#outputPortTable> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#label> "Definition statement" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ClassificationTag> <http://www.w3.org/2000/01/rdf-schema#label> "Classification tag" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ordinalPosition> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ruleExpression> <http://www.w3.org/2000/01/rdf-schema#label> "rule expression" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Database> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#isNullable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageVersionNumber> <http://www.w3.org/2000/01/rdf-schema#label> "page version number" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DocumentPageVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasDefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#label> "has definition statement" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#appliesToColumn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hostedIn> <http://www.w3.org/2000/01/rdf-schema#label> "hosted in" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#isNullable> <http://www.w3.org/2000/01/rdf-schema#label> "is nullable" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inSchema> <http://www.w3.org/2000/01/rdf-schema#label> "in schema" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#CanonicalBusinessTerm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#derivedFromTable> <http://www.w3.org/2000/01/rdf-schema#label> "derived from table" <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#readsFrom> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#used> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#appliesToColumn> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseSchema> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessTerm> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ruleExpression> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#CanonicalBusinessTerm> <http://www.w3.org/2000/01/rdf-schema#comment> "The resolved term that groups equivalent source terms after entity resolution." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Database> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageVersionNumber> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasDefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#CanonicalBusinessTerm> <http://www.w3.org/2000/01/rdf-schema#label> "Canonical business term" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasColumn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#identifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessGlossary> <http://www.w3.org/2000/01/rdf-schema#label> "Business glossary" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageStatus> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseTable> <http://www.w3.org/2000/01/rdf-schema#comment> "A physical table or view. IRIs are minted from the fully qualified name database.schema.table." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#appliesToColumn> <http://www.w3.org/2000/01/rdf-schema#label> "applies to column" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#dataType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "current, historical or archived." <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#rowCount> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#readsFrom> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/2000/01/rdf-schema#label> "Concept scheme" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessGlossary> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#ConceptScheme> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseSchema> <http://www.w3.org/2000/01/rdf-schema#label> "Database schema" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ingestedFromSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inSchema> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseSchema> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#rowCount> <http://www.w3.org/2000/01/rdf-schema#label> "row count" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inDatabase> <http://www.w3.org/2000/01/rdf-schema#label> "in database" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#writesTo> <http://www.w3.org/2000/01/rdf-schema#label> "writes to" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#department> <http://www.w3.org/2000/01/rdf-schema#label> "department" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inGlossary> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core> <http://purl.org/dc/terms/creator> "Mulu Ayele" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#CanonicalBusinessTerm> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#derivedFromTable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasColumn> <http://www.w3.org/2002/07/owl#inverseOf> <https://example.org/okga/ontology/core#columnOf> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#outputPortTable> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DataProduct> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DocumentPageVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "A specific version of a Confluence page." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnFeeds> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Person> <http://www.w3.org/2000/01/rdf-schema#label> "Person" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#identifier> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/dc/terms/identifier> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#dataType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#TableColumn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hostedIn> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#InformationSystem> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#outputPortTable> <http://www.w3.org/2000/01/rdf-schema#label> "output port table" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataProduct> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasClassificationTag> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasClassificationTag> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#ClassificationTag> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#implementsTerm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#InformationSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/2000/01/rdf-schema#label> "Agent" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#statedIn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DefinitionStatement> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseTable> <http://www.w3.org/2000/01/rdf-schema#label> "Database table" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#emailAddress> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#resolutionMethod> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasDefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#DefinitionStatement> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#steward> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#emailAddress> <http://www.w3.org/2000/01/rdf-schema#label> "email address" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#writesTo> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#IntegrationTask> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hostedIn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#Database> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#resolutionMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "How a source term was linked to its canonical term: rule_exact_label, rule_normalized_label, rule_synonym or steward_decision." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasColumn> <http://www.w3.org/2000/01/rdf-schema#label> "has column" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#identifier> <http://www.w3.org/2000/01/rdf-schema#label> "identifier" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageVersionNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnFeeds> <http://www.w3.org/2000/01/rdf-schema#label> "column feeds" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#dataType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#derivedFromTable> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#implementsTerm> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#sourceSystemName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#implementsTerm> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#InformationSystem> <http://www.w3.org/2000/01/rdf-schema#label> "Information system" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/2000/01/rdf-schema#label> "feeds" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnFeeds> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnOf> <http://www.w3.org/2000/01/rdf-schema#label> "column of" <https://data.example.org/okga/graph/ontology/core> .
+<https://ekgf.github.io/dprod/DataProduct> <http://www.w3.org/2000/01/rdf-schema#label> "Data product (DPROD)" <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasClassificationTag> <http://www.w3.org/2000/01/rdf-schema#label> "has classification tag" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inDatabase> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DatabaseSchema> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#appliesToColumn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DataQualityRule> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inSchema> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DatabaseTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#columnFeeds> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ruleExpression> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#qualityDimension> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#definitionText> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DefinitionStatement> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#IntegrationTask> <http://www.w3.org/2000/01/rdf-schema#label> "Integration task" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseTable> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/dcat#Dataset> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#implementsTerm> <http://www.w3.org/2000/01/rdf-schema#label> "implements term" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ordinalPosition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#isNullable> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inDatabase> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataQualityRule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#pageStatus> <http://www.w3.org/2000/01/rdf-schema#label> "page status" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#Database> <http://www.w3.org/2000/01/rdf-schema#label> "Database" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents enterprise data assets and their meaning so that agent answers can be grounded in graph content." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DocumentPageVersion> <http://www.w3.org/2000/01/rdf-schema#label> "Document page version" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#IntegrationTask> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#readsFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#IntegrationTask> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ingestedFromSystem> <http://www.w3.org/2000/01/rdf-schema#label> "ingested from system" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#writesTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ingestedFromSystem> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#InformationSystem> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#statedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DefinitionStatement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#fullyQualifiedName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#dataType> <http://www.w3.org/2000/01/rdf-schema#label> "data type" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataProduct> <http://www.w3.org/2000/01/rdf-schema#comment> "A governed, consumable data asset with a steward and one or more output port tables." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#qualityDimension> <http://www.w3.org/2000/01/rdf-schema#label> "quality dimension" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessTerm> <http://www.w3.org/2000/01/rdf-schema#comment> "A glossary term. Source specific terms are linked to one canonical term with skos:exactMatch." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessTerm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#qualityDimension> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DocumentPageVersion> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DefinitionStatement> <http://www.w3.org/2000/01/rdf-schema#comment> "One definition of a term as stated by one source at one version. Kept as a node so conflicting definitions coexist with provenance." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inGlossary> <http://www.w3.org/2000/01/rdf-schema#label> "in glossary" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#steward> <http://www.w3.org/2000/01/rdf-schema#label> "steward" <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataQualityRule> <http://www.w3.org/2000/01/rdf-schema#label> "Data quality rule" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#inGlossary> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#fullyQualifiedName> <http://www.w3.org/2000/01/rdf-schema#label> "fully qualified name" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#statedIn> <http://www.w3.org/2000/01/rdf-schema#label> "stated in" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasDefinitionStatement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#definitionText> <http://www.w3.org/2000/01/rdf-schema#label> "definition text" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#dataType> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#outputPortTable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#TableColumn> <http://www.w3.org/2000/01/rdf-schema#label> "Table column" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#definitionText> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasClassificationTag> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#TableColumn> <https://data.example.org/okga/graph/ontology/core> .
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#label> "Concept" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#IntegrationTask> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#readsFrom> <http://www.w3.org/2000/01/rdf-schema#label> "reads from" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#fullyQualifiedName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ordinalPosition> <http://www.w3.org/2000/01/rdf-schema#label> "ordinal position" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ClassificationTag> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#rowCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#ClassificationTag> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#InformationSystem> <http://www.w3.org/2000/01/rdf-schema#comment> "A platform or application that holds or produces data, for example Snowflake, a CTMS or a safety database." <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#hasColumn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#department> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#BusinessTerm> <http://www.w3.org/2000/01/rdf-schema#label> "Business term" <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#statedIn> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DatabaseTable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#steward> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/core#Person> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#DataProduct> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://ekgf.github.io/dprod/DataProduct> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/core#feeds> <http://www.w3.org/2002/07/owl#inverseOf> <https://example.org/okga/ontology/core#derivedFromTable> <https://data.example.org/okga/graph/ontology/core> .
+<https://example.org/okga/ontology/pharma#participationAtSite> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/pharma#StudySite> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#StudySite> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#targetsIndication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#phaseNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#investigatesCompound> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#Indication> <http://www.w3.org/2000/01/rdf-schema#label> "Indication" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma> <http://purl.org/dc/terms/creator> "Mulu Ayele" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma> <http://www.w3.org/2002/07/owl#imports> <https://example.org/okga/ontology/core> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#containsDataOnStudy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/core#DataProduct> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#StudySiteParticipation> <http://www.w3.org/2000/01/rdf-schema#comment> "N-ary node holding the enrolled subject count of one study at one site." <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#modality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#siteCountry> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationOfStudy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#phaseNumber> <http://www.w3.org/2000/01/rdf-schema#label> "phase number" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationOfStudy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/pharma#StudySiteParticipation> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#investigatesCompound> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/pharma#Compound> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyTitle> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma> <http://www.w3.org/2000/01/rdf-schema#label> "Pharma research and development module" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#StudySite> <http://www.w3.org/2000/01/rdf-schema#label> "Study site" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#phaseNumber> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/pharma#ClinicalStudy> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#modality> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#targetsIndication> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/pharma#ClinicalStudy> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#investigatesCompound> <http://www.w3.org/2000/01/rdf-schema#label> "investigates compound" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#StudySiteParticipation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationOfStudy> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/pharma#ClinicalStudy> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyStatus> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#containsDataOnStudy> <http://www.w3.org/2000/01/rdf-schema#comment> "Bridge between the enterprise metadata core and the domain module." <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#modality> <http://www.w3.org/2000/01/rdf-schema#label> "modality" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#phaseNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyStatus> <http://www.w3.org/2000/01/rdf-schema#label> "study status" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#ClinicalStudy> <http://www.w3.org/2000/01/rdf-schema#label> "Clinical study" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#Indication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#ClinicalStudy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#investigatesCompound> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#targetsIndication> <http://www.w3.org/2000/01/rdf-schema#label> "targets indication" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#enrolledSubjectCount> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#siteCountry> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#Compound> <http://www.w3.org/2000/01/rdf-schema#label> "Compound" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationAtSite> <http://www.w3.org/2000/01/rdf-schema#label> "participation at site" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#phaseNumber> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#enrolledSubjectCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#enrolledSubjectCount> <http://www.w3.org/2000/01/rdf-schema#label> "enrolled subject count" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#targetsIndication> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/pharma#Indication> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#containsDataOnStudy> <http://www.w3.org/2000/01/rdf-schema#label> "contains data on study" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#containsDataOnStudy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#Compound> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#containsDataOnStudy> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/okga/ontology/pharma#ClinicalStudy> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#investigatesCompound> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/pharma#ClinicalStudy> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationAtSite> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationAtSite> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/okga/ontology/pharma#StudySiteParticipation> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyTitle> <http://www.w3.org/2000/01/rdf-schema#label> "study title" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#StudySiteParticipation> <http://www.w3.org/2000/01/rdf-schema#label> "Study site participation" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#siteCountry> <http://www.w3.org/2000/01/rdf-schema#label> "site country" <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#studyTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> <https://data.example.org/okga/graph/ontology/pharma> .
+<https://example.org/okga/ontology/pharma#participationOfStudy> <http://www.w3.org/2000/01/rdf-schema#label> "participation of study" <https://data.example.org/okga/graph/ontology/pharma> .
+

@@ -1,0 +1,1 @@
+Confluence page Data product: Study Enrollment Summary (current). Study Enrollment SummaryData product DP-01. Steward: .Enrollment by study, phase, indication and country for phase 3 studies.Output table: CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARYCovered studies: STUDY-1003, STUDY-1007, STUDY-1010, STUDY-1014, STUDY-1017, STUDY-1021, STUDY-1024, STUDY-1028

@@ -1,0 +1,6 @@
+cluster_a_labels,cluster_b_labels,similarity_score,decision,decided_by,rationale
+enrolled subject,enrolled subject count,0.871,reject,P01,A subject status and a count of subjects are different concepts.
+adverse event,sae; serious adverse event,0.711,pending,,
+study identifier,preclinical study identifier,0.671,pending,,
+study identifier,subject identifier,0.625,pending,,
+enrollment count,enrolled subject count,0.57,accept,P01,Same measure. Clinical page uses British spelling and a shortened name.

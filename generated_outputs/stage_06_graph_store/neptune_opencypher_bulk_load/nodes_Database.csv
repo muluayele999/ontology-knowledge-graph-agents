@@ -1,0 +1,4 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/snowflake/database/CLINICAL_DB,Database,https://data.example.org/okga/snowflake/database/CLINICAL_DB,CLINICAL_DB
+https://data.example.org/okga/snowflake/database/RESEARCH_DB,Database,https://data.example.org/okga/snowflake/database/RESEARCH_DB,RESEARCH_DB
+https://data.example.org/okga/snowflake/database/SAFETY_DB,Database,https://data.example.org/okga/snowflake/database/SAFETY_DB,SAFETY_DB

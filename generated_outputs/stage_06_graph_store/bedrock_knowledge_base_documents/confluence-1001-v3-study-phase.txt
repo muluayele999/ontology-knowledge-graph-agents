@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Study Phase. Definition: Stage of clinical development of a study, expressed as phase 1 to phase 4. Synonyms: Trial Phase. Steward: Dana Whitfield. Physical columns: CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER.

@@ -1,0 +1,110 @@
+[
+  {
+    "page_id": "1001",
+    "version": 3,
+    "status": "current",
+    "title": "Clinical Data Glossary",
+    "space_key": "DATAGOV",
+    "page_type": "glossary",
+    "glossary_domain": "Clinical",
+    "last_modified": "2026-11-02T14:10:00Z",
+    "file_name": "page_1001_v3.xml",
+    "plain_text": "Clinical Data GlossaryPage owner: . Definitions on this page are approved by the data governance council.Use the term in the first column when naming new columns.TermDefinitionSynonymsStewardPhysical columnsSubject IDUnique identifier assigned to a trial participant within a study.Subject Identifier; SUBJIDCLINICAL_DB.CURATED.SUBJECT.SUBJECT_IDStudy IDSponsor assigned code that uniquely identifies a clinical study protocol.Study Identifier; Protocol NumberCLINICAL_DB.CURATED.STUDY.STUDY_IDDOBCalendar date on which the participant was born.Date of Birth; Birth DateCLINICAL_DB.CURATED.SUBJECT.DATE_OF_BIRTHRandomisation DateDate the subject was randomized to a treatment arm.CLINICAL_DB.CURATED.SUBJECT.RANDOMIZATION_DATEEnrolled SubjectA subject who has signed informed consent and has been randomized to a treatment arm.CLINICAL_DB.CURATED.SUBJECT.ENROLLMENT_FLAGEnrolment CountNumber of enrolled subjects for a study, optionally broken down by site.CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT.ENROLLED_SUBJECT_COUNTStudy PhaseStage of clinical development of a study, expressed as phase 1 to phase 4.Trial PhaseCLINICAL_DB.CURATED.STUDY.PHASE_NUMBERPIPhysician responsible for the conduct of a study at an investigator site.Principal Investigator; Site InvestigatorCLINICAL_DB.CURATED.SITE.INVESTIGATOR_NAME"
+  },
+  {
+    "page_id": "1001",
+    "version": 2,
+    "status": "historical",
+    "title": "Clinical Data Glossary",
+    "space_key": "DATAGOV",
+    "page_type": "glossary",
+    "glossary_domain": "Clinical",
+    "last_modified": "2025-03-18T09:00:00Z",
+    "file_name": "page_1001_v2.xml",
+    "plain_text": "Clinical Data GlossaryPage owner: . Definitions on this page are approved by the data governance council.Use the term in the first column when naming new columns.TermDefinitionSynonymsStewardPhysical columnsSubject IDIdentifier of a patient in the EDC system.Enrolled SubjectA subject who has completed screening."
+  },
+  {
+    "page_id": "1002",
+    "version": 5,
+    "status": "current",
+    "title": "Safety Data Glossary",
+    "space_key": "DATAGOV",
+    "page_type": "glossary",
+    "glossary_domain": "Safety",
+    "last_modified": "2026-10-21T08:45:00Z",
+    "file_name": "page_1002_v5.xml",
+    "plain_text": "Safety Data GlossaryPage owner: . Definitions on this page are approved by the data governance council.Use the term in the first column when naming new columns.TermDefinitionSynonymsStewardPhysical columnsAdverse EventAny untoward medical occurrence in a participant administered a study treatment, whether or not related to treatment.AESAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERMSAEAn adverse event that results in death, is life threatening, requires hospitalization, or causes persistent disability.Serious Adverse EventSAFETY_DB.CURATED.ADVERSE_EVENT.SERIOUS_AE_FLAGEnrolled SubjectA subject who has signed informed consent.Subject IdentifierUnique identifier assigned to a trial participant within a study.SAFETY_DB.CURATED.SAFETY_CASE.SUBJECT_ID"
+  },
+  {
+    "page_id": "1003",
+    "version": 1,
+    "status": "current",
+    "title": "Research Data Glossary",
+    "space_key": "DATAGOV",
+    "page_type": "glossary",
+    "glossary_domain": "Research",
+    "last_modified": "2026-09-05T16:30:00Z",
+    "file_name": "page_1003_v1.xml",
+    "plain_text": "Research Data GlossaryPage owner: . Definitions on this page are approved by the data governance council.Use the term in the first column when naming new columns.TermDefinitionSynonymsStewardPhysical columnsCompound CodeInternal code that identifies a drug substance across research and development.Compound IDRESEARCH_DB.CURATED.COMPOUND.COMPOUND_CODEIC50Concentration of a compound that reduces a measured biological activity by half.Half Maximal Inhibitory ConcentrationRESEARCH_DB.CURATED.ASSAY_RESULT.IC50_NMPreclinical Study IDIdentifier of a nonclinical study registered by research informatics.RESEARCH_DB.CURATED.STUDY.PRECLINICAL_STUDY_ID"
+  },
+  {
+    "page_id": "2001",
+    "version": 1,
+    "status": "current",
+    "title": "Data product: Study Enrollment Summary",
+    "space_key": "DATAGOV",
+    "page_type": "data_product",
+    "glossary_domain": "",
+    "last_modified": "2026-11-20T10:00:00Z",
+    "file_name": "page_2001_v1.xml",
+    "plain_text": "Study Enrollment SummaryData product DP-01. Steward: .Enrollment by study, phase, indication and country for phase 3 studies.Output table: CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARYCovered studies: STUDY-1003, STUDY-1007, STUDY-1010, STUDY-1014, STUDY-1017, STUDY-1021, STUDY-1024, STUDY-1028"
+  },
+  {
+    "page_id": "2002",
+    "version": 1,
+    "status": "current",
+    "title": "Data product: Subject Visit Timeline",
+    "space_key": "DATAGOV",
+    "page_type": "data_product",
+    "glossary_domain": "",
+    "last_modified": "2026-11-20T10:00:00Z",
+    "file_name": "page_2002_v1.xml",
+    "plain_text": "Subject Visit TimelineData product DP-02. Steward: .Visit level timeline for subjects in recruiting studies.Output table: CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINECovered studies: STUDY-1002, STUDY-1004, STUDY-1013, STUDY-1016, STUDY-1018, STUDY-1027"
+  },
+  {
+    "page_id": "2003",
+    "version": 1,
+    "status": "current",
+    "title": "Data product: Adverse Event Signal Input",
+    "space_key": "DATAGOV",
+    "page_type": "data_product",
+    "glossary_domain": "",
+    "last_modified": "2026-11-20T10:00:00Z",
+    "file_name": "page_2003_v1.xml",
+    "plain_text": "Adverse Event Signal InputData product DP-03. Steward: .Case counts by study, compound and adverse event term used as input to signal detection.Output table: SAFETY_DB.PRODUCT.AE_SIGNAL_INPUTCovered studies: STUDY-1003, STUDY-1005, STUDY-1007, STUDY-1010, STUDY-1012, STUDY-1014, STUDY-1017, STUDY-1019, STUDY-1021, STUDY-1024, STUDY-1026, STUDY-1028"
+  },
+  {
+    "page_id": "2004",
+    "version": 1,
+    "status": "current",
+    "title": "Data product: Compound Potency Panel",
+    "space_key": "DATAGOV",
+    "page_type": "data_product",
+    "glossary_domain": "",
+    "last_modified": "2026-11-20T10:00:00Z",
+    "file_name": "page_2004_v1.xml",
+    "plain_text": "Compound Potency PanelData product DP-04. Steward: to be assigned.Median IC50 by compound and assay from the potency screening programme.Output table: RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANELCovered studies: none"
+  },
+  {
+    "page_id": "1999",
+    "version": 7,
+    "status": "archived",
+    "title": "Legacy Study Data Mart Notes",
+    "space_key": "DATAGOV",
+    "page_type": "notes",
+    "glossary_domain": "",
+    "last_modified": "2022-06-01T12:00:00Z",
+    "file_name": "page_1999_v7.xml",
+    "plain_text": "Legacy Study Data Mart NotesThe STUDY_DM.SUBJ table holds subject identifiers and birth dates for all studies. Enrollment counts were taken from STUDY_DM.ENRL. Dana Whitfield owned the mart until its retirement."
+  }
+]

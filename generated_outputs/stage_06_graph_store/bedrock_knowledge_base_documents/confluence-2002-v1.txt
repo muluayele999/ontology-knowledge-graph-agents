@@ -1,0 +1,1 @@
+Confluence page Data product: Subject Visit Timeline (current). Subject Visit TimelineData product DP-02. Steward: .Visit level timeline for subjects in recruiting studies.Output table: CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINECovered studies: STUDY-1002, STUDY-1004, STUDY-1013, STUDY-1016, STUDY-1018, STUDY-1027

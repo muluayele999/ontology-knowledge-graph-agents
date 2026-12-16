@@ -1,0 +1,1 @@
+Glossary page Clinical Data Glossary version 3 (current). Term: Subject ID. Definition: Unique identifier assigned to a trial participant within a study. Synonyms: Subject Identifier, SUBJID. Steward: Dana Whitfield. Physical columns: CLINICAL_DB.CURATED.SUBJECT.SUBJECT_ID.

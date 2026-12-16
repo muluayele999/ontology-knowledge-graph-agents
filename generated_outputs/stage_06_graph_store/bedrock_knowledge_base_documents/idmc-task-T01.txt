@@ -1,0 +1,1 @@
+IDMC integration task T01 Conform clinical study with compound master reads CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT, RESEARCH_DB.CURATED.COMPOUND and writes CLINICAL_DB.CURATED.STUDY.

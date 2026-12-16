@@ -1,0 +1,1 @@
+IDMC business term Adverse Event (Safety). Term: Adverse Event. Definition: Any untoward medical occurrence in a participant administered a study treatment, whether or not related to treatment. Linked columns: SAFETY_DB.CURATED.ADVERSE_EVENT.AE_TERM, SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT.AE_TERM.

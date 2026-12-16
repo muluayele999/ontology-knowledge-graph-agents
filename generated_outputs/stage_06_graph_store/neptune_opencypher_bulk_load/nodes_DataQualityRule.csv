@@ -1,0 +1,11 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/dq-rule/DQ-001,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-001,Subject identifier is never null
+https://data.example.org/okga/idmc/dq-rule/DQ-002,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-002,Date of birth within plausible range
+https://data.example.org/okga/idmc/dq-rule/DQ-003,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-003,Randomization follows informed consent
+https://data.example.org/okga/idmc/dq-rule/DQ-004,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-004,Study phase in allowed set
+https://data.example.org/okga/idmc/dq-rule/DQ-005,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-005,Enrolled count is non negative
+https://data.example.org/okga/idmc/dq-rule/DQ-006,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-006,Seriousness flag has valid values
+https://data.example.org/okga/idmc/dq-rule/DQ-007,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-007,IC50 is positive
+https://data.example.org/okga/idmc/dq-rule/DQ-008,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-008,Compound code follows CMP pattern
+https://data.example.org/okga/idmc/dq-rule/DQ-009,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-009,Visit date is not in the future
+https://data.example.org/okga/idmc/dq-rule/DQ-010,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-010,Study identifier is unique

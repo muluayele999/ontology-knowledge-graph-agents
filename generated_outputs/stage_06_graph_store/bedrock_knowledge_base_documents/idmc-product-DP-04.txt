@@ -1,0 +1,1 @@
+Data product Compound Potency Panel (DP-04). Steward: not assigned. Output table: RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL. Median IC50 by compound and assay from the potency screening programme. Covered studies: none.

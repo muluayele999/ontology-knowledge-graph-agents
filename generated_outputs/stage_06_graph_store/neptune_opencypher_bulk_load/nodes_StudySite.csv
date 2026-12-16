@@ -1,0 +1,17 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/site/SITE-001,StudySite,https://data.example.org/okga/site/SITE-001,Boston Clinical Research Center
+https://data.example.org/okga/site/SITE-002,StudySite,https://data.example.org/okga/site/SITE-002,Raleigh Oncology Associates
+https://data.example.org/okga/site/SITE-003,StudySite,https://data.example.org/okga/site/SITE-003,Houston Pulmonary Institute
+https://data.example.org/okga/site/SITE-004,StudySite,https://data.example.org/okga/site/SITE-004,Charite Clinical Trials Unit
+https://data.example.org/okga/site/SITE-005,StudySite,https://data.example.org/okga/site/SITE-005,Munich Immunology Clinic
+https://data.example.org/okga/site/SITE-006,StudySite,https://data.example.org/okga/site/SITE-006,Osaka University Trials Office
+https://data.example.org/okga/site/SITE-007,StudySite,https://data.example.org/okga/site/SITE-007,Tokyo Respiratory Center
+https://data.example.org/okga/site/SITE-008,StudySite,https://data.example.org/okga/site/SITE-008,Sao Paulo Research Hospital
+https://data.example.org/okga/site/SITE-009,StudySite,https://data.example.org/okga/site/SITE-009,Addis Ababa Clinical Research Site
+https://data.example.org/okga/site/SITE-010,StudySite,https://data.example.org/okga/site/SITE-010,London Neuroscience Unit
+https://data.example.org/okga/site/SITE-011,StudySite,https://data.example.org/okga/site/SITE-011,Manchester Rheumatology Centre
+https://data.example.org/okga/site/SITE-012,StudySite,https://data.example.org/okga/site/SITE-012,Toronto Metabolic Clinic
+https://data.example.org/okga/site/SITE-013,StudySite,https://data.example.org/okga/site/SITE-013,Madrid Hospital Trials Unit
+https://data.example.org/okga/site/SITE-014,StudySite,https://data.example.org/okga/site/SITE-014,Barcelona Oncology Network
+https://data.example.org/okga/site/SITE-015,StudySite,https://data.example.org/okga/site/SITE-015,Seattle Neurology Research
+https://data.example.org/okga/site/SITE-016,StudySite,https://data.example.org/okga/site/SITE-016,Vancouver Lung Health

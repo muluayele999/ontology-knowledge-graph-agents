@@ -1,0 +1,10 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/confluence/page/1001/version/2,DocumentPageVersion,https://data.example.org/okga/confluence/page/1001/version/2,Clinical Data Glossary version 2
+https://data.example.org/okga/confluence/page/1001/version/3,DocumentPageVersion,https://data.example.org/okga/confluence/page/1001/version/3,Clinical Data Glossary version 3
+https://data.example.org/okga/confluence/page/1002/version/5,DocumentPageVersion,https://data.example.org/okga/confluence/page/1002/version/5,Safety Data Glossary version 5
+https://data.example.org/okga/confluence/page/1003/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/1003/version/1,Research Data Glossary version 1
+https://data.example.org/okga/confluence/page/1999/version/7,DocumentPageVersion,https://data.example.org/okga/confluence/page/1999/version/7,Legacy Study Data Mart Notes version 7
+https://data.example.org/okga/confluence/page/2001/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2001/version/1,Data product: Study Enrollment Summary version 1
+https://data.example.org/okga/confluence/page/2002/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2002/version/1,Data product: Subject Visit Timeline version 1
+https://data.example.org/okga/confluence/page/2003/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2003/version/1,Data product: Adverse Event Signal Input version 1
+https://data.example.org/okga/confluence/page/2004/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2004/version/1,Data product: Compound Potency Panel version 1

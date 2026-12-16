@@ -1,0 +1,1 @@
+IDMC integration task T14 Visit backfill writeback reads CLINICAL_DB.CURATED.VISIT and writes CLINICAL_DB.RAW.EDC_VISIT_EXTRACT.

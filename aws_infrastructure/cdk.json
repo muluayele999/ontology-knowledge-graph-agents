@@ -1,0 +1,7 @@
+{
+  "app": "python3 cdk_app.py",
+  "context": {
+    "foundation_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "neptune_instance_class": "db.t4g.medium"
+  }
+}

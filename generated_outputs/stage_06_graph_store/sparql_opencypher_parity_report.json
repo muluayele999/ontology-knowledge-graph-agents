@@ -1,0 +1,336 @@
+[
+  {
+    "question_id": "Q001",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Dana Whitfield"
+    ],
+    "opencypher_answers": [
+      "Dana Whitfield"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q002",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Rafael Ortega"
+    ],
+    "opencypher_answers": [
+      "Rafael Ortega"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q003",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Mei Lin Chen"
+    ],
+    "opencypher_answers": [
+      "Mei Lin Chen"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q004",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q005",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "CLINICAL_DB.CURATED.SITE",
+      "CLINICAL_DB.CURATED.STUDY",
+      "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT",
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+      "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+      "RESEARCH_DB.CURATED.COMPOUND"
+    ],
+    "opencypher_answers": [
+      "CLINICAL_DB.CURATED.SITE",
+      "CLINICAL_DB.CURATED.STUDY",
+      "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT",
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+      "CLINICAL_DB.RAW.CTMS_STUDY_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+      "RESEARCH_DB.CURATED.COMPOUND"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q006",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.CURATED.VISIT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.CURATED.VISIT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q007",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "RESEARCH_DB.CURATED.ASSAY_RESULT",
+      "RESEARCH_DB.CURATED.COMPOUND",
+      "RESEARCH_DB.CURATED.SAMPLE",
+      "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT",
+      "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "RESEARCH_DB.CURATED.ASSAY_RESULT",
+      "RESEARCH_DB.CURATED.COMPOUND",
+      "RESEARCH_DB.CURATED.SAMPLE",
+      "RESEARCH_DB.RAW.LIMS_ASSAY_RESULT_EXTRACT",
+      "RESEARCH_DB.RAW.LIMS_SAMPLE_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q008",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "CLINICAL_DB.CURATED.SITE",
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "CLINICAL_DB.CURATED.SITE",
+      "CLINICAL_DB.CURATED.SUBJECT",
+      "CLINICAL_DB.RAW.CTMS_SITE_EXTRACT",
+      "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q009",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q010",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Adverse Event Signal Input",
+      "Compound Potency Panel",
+      "Study Enrollment Summary"
+    ],
+    "opencypher_answers": [
+      "Adverse Event Signal Input",
+      "Compound Potency Panel",
+      "Study Enrollment Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q011",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "opencypher_answers": [
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q012",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Adverse Event Signal Input"
+    ],
+    "opencypher_answers": [
+      "Adverse Event Signal Input"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q013",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Subject Visit Timeline"
+    ],
+    "opencypher_answers": [
+      "Subject Visit Timeline"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q018",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME"
+    ],
+    "opencypher_answers": [
+      "CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY.INVESTIGATOR_NAME"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q019",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH"
+    ],
+    "opencypher_answers": [
+      "CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE.DATE_OF_BIRTH"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q020",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q021",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q026",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (s:ClinicalStudy)-[:investigatesCompound]->(c:Compound {iri: $iri}) WHERE s.phaseNumber = $phase RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "STUDY-1003"
+    ],
+    "opencypher_answers": [
+      "STUDY-1003"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q027",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (s:ClinicalStudy)-[:investigatesCompound]->(c:Compound {iri: $iri}) WHERE s.phaseNumber = $phase RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "STUDY-1005",
+      "STUDY-1006"
+    ],
+    "opencypher_answers": [
+      "STUDY-1005",
+      "STUDY-1006"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q028",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (s:ClinicalStudy)-[:investigatesCompound]->(c:Compound {iri: $iri}) WHERE s.phaseNumber = $phase RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "STUDY-1026",
+      "STUDY-1027"
+    ],
+    "opencypher_answers": [
+      "STUDY-1026",
+      "STUDY-1027"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q029",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (s:ClinicalStudy)-[:investigatesCompound]->(c:Compound {iri: $iri}) WHERE s.phaseNumber = $phase RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q034",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnStudy]->(s:ClinicalStudy)-[:targetsIndication]->(i:Indication {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "opencypher_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q035",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnStudy]->(s:ClinicalStudy)-[:targetsIndication]->(i:Indication {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary"
+    ],
+    "opencypher_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q036",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnStudy]->(s:ClinicalStudy)-[:targetsIndication]->(i:Indication {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q037",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnStudy]->(s:ClinicalStudy)-[:targetsIndication]->(i:Indication {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "opencypher_answers": [
+      "Adverse Event Signal Input",
+      "Study Enrollment Summary",
+      "Subject Visit Timeline"
+    ],
+    "match": true
+  }
+]
