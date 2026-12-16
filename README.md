@@ -1,4 +1,4 @@
-# OntologyKnowledgeGraphAgents
+# Ontology Knowledge Graph (KG) Agents
 
 An enterprise ontology and knowledge graph that agent answers are grounded in, built end to end and measured. Metadata scattered across Snowflake, Informatica IDMC, Confluence and a CTMS reference extract is mapped into a curated OWL ontology with SHACL shapes, resolved into one business glossary, loaded into a SPARQL store (Oxigraph on a laptop, Amazon Neptune on AWS), and served to an agent that answers only from graph evidence and has every answer checked claim by claim before it is returned. The AWS tier deploys Neptune, an Amazon Bedrock AgentCore gateway and managed agent harness, and the Lambda tool between them.
 
