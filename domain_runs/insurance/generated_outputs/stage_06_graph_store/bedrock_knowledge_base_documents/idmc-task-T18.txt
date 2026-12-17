@@ -1,0 +1,1 @@
+IDMC integration task T18 Publish loss ratio by product reads FINANCE_DB.CURATED.EARNED_PREMIUM, claims_lakehouse.gold.claims_experience, claims_lakehouse.silver.dental_claim_line and writes FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.

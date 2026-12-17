@@ -1,0 +1,644 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dprod": "https://ekgf.github.io/dprod/",
+    "id": "https://data.example.org/okga/",
+    "ins": "https://example.org/okga/ontology/insurance#",
+    "lend": "https://example.org/okga/ontology/lending#",
+    "okg": "https://example.org/okga/ontology/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "pharma": "https://example.org/okga/ontology/pharma#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-05",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "lend:containsDataOnLoan": [
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300010"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300001"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300024"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300002"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300033"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300043"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300044"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300032"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300048"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300015"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300034"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300017"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300047"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300045"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300042"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300039"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300040"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300011"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300026"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300051"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300012"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300029"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300022"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300016"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300009"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300030"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300041"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300019"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300050"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300028"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300049"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300046"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300020"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300053"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300007"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300025"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300013"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300021"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300027"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300008"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300006"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300004"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300036"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300005"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300035"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300052"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300014"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300031"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300023"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300038"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300003"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300018"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300037"
+        }
+      ],
+      "okg:identifier": "DP-05",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY"
+      },
+      "rdfs:comment": "Loan counts, balances and weighted probability of default by portfolio and risk grade.",
+      "rdfs:label": "Portfolio Risk Summary"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/hannah.whitaker%40example-bank.com",
+      "okg:emailAddress": "hannah.whitaker@example-bank.com",
+      "rdfs:label": "Hannah Whitaker"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-01",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "okg:identifier": "DP-01",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/hannah.whitaker%40example-bank.com"
+      },
+      "rdfs:comment": "Applications, approvals and funded loans by product and month.",
+      "rdfs:label": "Origination Funnel"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/daniel.osei%40example-bank.com",
+      "okg:emailAddress": "daniel.osei@example-bank.com",
+      "rdfs:label": "Daniel Osei"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-03",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "lend:containsDataOnLoan": [
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300042"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300013"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300035"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300014"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300031"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300016"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300009"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300023"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300003"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300028"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300053"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300007"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300010"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300001"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300005"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300032"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300037"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300039"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300041"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300047"
+        }
+      ],
+      "okg:identifier": "DP-03",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/lucia.moreno%40example-bank.com"
+      },
+      "rdfs:comment": "Open collections cases for delinquent loans with the assigned strategy.",
+      "rdfs:label": "Collections Worklist"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/michael.brennan%40example-bank.com",
+      "okg:emailAddress": "michael.brennan@example-bank.com",
+      "rdfs:label": "Michael Brennan"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-04",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "lend:containsDataOnLoan": [
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300035"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300052"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300014"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300031"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300023"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300019"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300003"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300018"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300046"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300037"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300010"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300008"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300001"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300024"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300036"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300043"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300005"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300044"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300032"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300015"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300038"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300017"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300047"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300039"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300040"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300026"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300002"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300033"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300012"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300029"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300022"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300016"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300009"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300030"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300034"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300041"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300028"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300049"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300045"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300053"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300042"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300011"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300007"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300013"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300021"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300027"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300004"
+        }
+      ],
+      "okg:identifier": "DP-04",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/michael.brennan%40example-bank.com"
+      },
+      "rdfs:comment": "Lifetime expected credit loss and exposure by portfolio and risk grade.",
+      "rdfs:label": "Credit Loss Forecast"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/lucia.moreno%40example-bank.com",
+      "okg:emailAddress": "lucia.moreno@example-bank.com",
+      "rdfs:label": "Lucia Moreno"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-02",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "lend:containsDataOnLoan": [
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300042"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300039"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300040"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300026"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300051"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300033"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300012"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300029"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300022"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300048"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300016"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300009"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300030"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300041"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300050"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300028"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300049"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300045"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300020"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300053"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300011"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300007"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300025"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300013"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300021"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300027"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300006"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300004"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300036"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300005"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300035"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300052"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300014"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300031"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300023"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300019"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300003"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300018"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300046"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300037"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300010"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300008"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300001"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300024"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300002"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300043"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300044"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300032"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300015"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300034"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300038"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300017"
+        },
+        {
+          "@id": "https://data.example.org/okga/loan/LN-300047"
+        }
+      ],
+      "okg:identifier": "DP-02",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/daniel.osei%40example-bank.com"
+      },
+      "rdfs:comment": "Monthly movement of loans between delinquency statuses by portfolio.",
+      "rdfs:label": "Delinquency Roll Rate"
+    }
+  ]
+}

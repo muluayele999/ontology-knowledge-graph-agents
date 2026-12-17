@@ -1,0 +1,1 @@
+IDMC integration task T12 Conform dental providers reads DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT and writes DENTAL_DB.CURATED.PROVIDER.

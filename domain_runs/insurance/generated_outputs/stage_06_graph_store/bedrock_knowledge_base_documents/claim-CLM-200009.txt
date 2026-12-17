@@ -1,0 +1,1 @@
+Claim CLM-200009 against policy POL-100017, line of business Personal Auto, coverage PA-COLL, accident year 2026, status Open. Routed to work queue Fast Track by triage rule Default fast track.

@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/portfolio/AUTO,Portfolio,https://data.example.org/okga/portfolio/AUTO,Auto Loans
+https://data.example.org/okga/portfolio/CRE,Portfolio,https://data.example.org/okga/portfolio/CRE,Commercial Real Estate
+https://data.example.org/okga/portfolio/RES,Portfolio,https://data.example.org/okga/portfolio/RES,Residential Mortgage
+https://data.example.org/okga/portfolio/SBL,Portfolio,https://data.example.org/okga/portfolio/SBL,Small Business Lending
+https://data.example.org/okga/portfolio/STU,Portfolio,https://data.example.org/okga/portfolio/STU,Student Lending

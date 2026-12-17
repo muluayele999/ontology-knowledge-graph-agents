@@ -1,0 +1,610 @@
+{
+  "description": "Gold answers computed from raw source exports, independent of the graph pipeline.",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Book of Business data product?",
+      "slots": {
+        "data_product": "Book of Business"
+      },
+      "gold_answers": [
+        "Marcus Delgado"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q002",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Claims Experience data product?",
+      "slots": {
+        "data_product": "Claims Experience"
+      },
+      "gold_answers": [
+        "Grace Holloway"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q003",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Claim Triage Queue data product?",
+      "slots": {
+        "data_product": "Claim Triage Queue"
+      },
+      "gold_answers": [
+        "Ravi Menon"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q004",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Provider Network Adequacy data product?",
+      "slots": {
+        "data_product": "Provider Network Adequacy"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q005",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Loss Ratio by Product data product?",
+      "slots": {
+        "target": "Loss Ratio by Product"
+      },
+      "gold_answers": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+        "DENTAL_DB.CURATED.POLICY",
+        "DENTAL_DB.CURATED.PROVIDER",
+        "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+        "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+        "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+        "FINANCE_DB.CURATED.EARNED_PREMIUM",
+        "POLICY_DB.CURATED.COVERAGE",
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+        "claims_lakehouse.bronze.claim_center_extract",
+        "claims_lakehouse.bronze.dental_claim_line_extract",
+        "claims_lakehouse.gold.claims_experience",
+        "claims_lakehouse.silver.claim_header",
+        "claims_lakehouse.silver.claim_payment",
+        "claims_lakehouse.silver.claim_reserve",
+        "claims_lakehouse.silver.dental_claim_line"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q006",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Claim Triage Queue data product?",
+      "slots": {
+        "target": "Claim Triage Queue"
+      },
+      "gold_answers": [
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.CURATED.UNDERWRITING_DECISION",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+        "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT",
+        "claims_lakehouse.bronze.claim_center_extract",
+        "claims_lakehouse.silver.claim_header",
+        "claims_lakehouse.silver.claim_reserve"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q007",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Dental Utilization data product?",
+      "slots": {
+        "target": "Dental Utilization"
+      },
+      "gold_answers": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+        "DENTAL_DB.CURATED.POLICY",
+        "DENTAL_DB.CURATED.PROVIDER",
+        "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+        "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+        "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+        "claims_lakehouse.bronze.dental_claim_line_extract",
+        "claims_lakehouse.silver.dental_claim_line"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q008",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into claims_lakehouse.silver.claim_header, directly or indirectly.",
+      "slots": {
+        "target": "claims_lakehouse.silver.claim_header"
+      },
+      "gold_answers": [
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+        "claims_lakehouse.bronze.claim_center_extract",
+        "claims_lakehouse.silver.claim_reserve"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q009",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into FINANCE_DB.CURATED.EARNED_PREMIUM, directly or indirectly.",
+      "slots": {
+        "target": "FINANCE_DB.CURATED.EARNED_PREMIUM"
+      },
+      "gold_answers": [
+        "POLICY_DB.CURATED.COVERAGE",
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q010",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if claims_lakehouse.bronze.claim_center_extract changes?",
+      "slots": {
+        "table": "claims_lakehouse.bronze.claim_center_extract"
+      },
+      "gold_answers": [
+        "Claim Triage Queue",
+        "Claims Experience",
+        "Loss Ratio by Product"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q011",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of POLICY_DB.CURATED.UNDERWRITING_DECISION is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "POLICY_DB.CURATED.UNDERWRITING_DECISION"
+      },
+      "gold_answers": [
+        "Claim Triage Queue"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q012",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT changes?",
+      "slots": {
+        "table": "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT"
+      },
+      "gold_answers": [
+        "Dental Utilization",
+        "Loss Ratio by Product",
+        "Provider Network Adequacy"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q013",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of POLICY_DB.RAW.PAS_POLICY_EXTRACT is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+      },
+      "gold_answers": [
+        "Book of Business",
+        "Claim Triage Queue",
+        "Claims Experience",
+        "Loss Ratio by Product"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q014",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of Date of Loss?",
+      "slots": {
+        "term": "Date of Loss"
+      },
+      "gold_answers": [
+        "Date on which the insured event occurred.",
+        "Date the claim was first reported to the insurer, used to assign claims to a report year."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q015",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define Loss Ratio?",
+      "slots": {
+        "term": "Loss Ratio"
+      },
+      "gold_answers": [
+        "Incurred losses divided by earned premium for the same period.",
+        "Incurred losses plus loss adjustment expense divided by earned premium."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q016",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of Policyholder?",
+      "slots": {
+        "term": "Policyholder"
+      },
+      "gold_answers": [
+        "Person or organization named in the policy declarations as the insured."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q017",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define Member?",
+      "slots": {
+        "term": "Member"
+      },
+      "gold_answers": [
+        "Any person covered under a dental plan, including the subscriber and enrolled dependents."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q018",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Book of Business data product hold personal data?",
+      "slots": {
+        "data_product": "Book of Business"
+      },
+      "gold_answers": [
+        "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q019",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Claims Experience data product.",
+      "slots": {
+        "data_product": "Claims Experience"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q020",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Claim Triage Queue data product hold personal data?",
+      "slots": {
+        "data_product": "Claim Triage Queue"
+      },
+      "gold_answers": [
+        "claims_lakehouse.gold.claim_triage_queue.claimant_name"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q021",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Dental Utilization data product.",
+      "slots": {
+        "data_product": "Dental Utilization"
+      },
+      "gold_answers": [
+        "claims_lakehouse.gold.dental_utilization.member_birth_date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q022",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Policy Number?",
+      "slots": {
+        "term": "Policy Number"
+      },
+      "gold_answers": [
+        "POLICY_DB.CURATED.POLICY.POLICY_ID",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT.POLICY_NUMBER",
+        "claims_lakehouse.silver.claim_header.policy_id"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q023",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is Claim ID stored? List the physical columns.",
+      "slots": {
+        "term": "Claim ID"
+      },
+      "gold_answers": [
+        "claims_lakehouse.bronze.claim_center_extract.claim_number",
+        "claims_lakehouse.gold.claim_triage_queue.claim_id",
+        "claims_lakehouse.silver.claim_header.claim_id"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q024",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Incurred Losses?",
+      "slots": {
+        "term": "Incurred Losses"
+      },
+      "gold_answers": [
+        "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.INCURRED_LOSS_AMOUNT",
+        "claims_lakehouse.gold.claims_experience.incurred_amount"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q025",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is Subscriber stored? List the physical columns.",
+      "slots": {
+        "term": "Subscriber"
+      },
+      "gold_answers": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.SUBSCRIBER_ID"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q026",
+      "competency_question_id": "CQ07",
+      "question_text": "Which Homeowners HO-3 policies have policy year 2025?",
+      "slots": {
+        "product": "Homeowners HO-3",
+        "policy_year": 2025
+      },
+      "gold_answers": [
+        "POL-100023"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q027",
+      "competency_question_id": "CQ07",
+      "question_text": "List the policy year 2024 policies written under Personal Auto Standard.",
+      "slots": {
+        "product": "Personal Auto Standard",
+        "policy_year": 2024
+      },
+      "gold_answers": [
+        "POL-100003",
+        "POL-100004",
+        "POL-100005"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q028",
+      "competency_question_id": "CQ07",
+      "question_text": "Which Dental PPO Group policies have policy year 2026?",
+      "slots": {
+        "product": "Dental PPO Group",
+        "policy_year": 2026
+      },
+      "gold_answers": [
+        "POL-100060"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q029",
+      "competency_question_id": "CQ07",
+      "question_text": "List the policy year 2024 policies written under Commercial Auto Fleet.",
+      "slots": {
+        "product": "Commercial Auto Fleet",
+        "policy_year": 2024
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q030",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to POLICY_DB.CURATED.POLICY?",
+      "slots": {
+        "table": "POLICY_DB.CURATED.POLICY"
+      },
+      "gold_answers": [
+        "Policy identifier is never null",
+        "Policy year within plausible range"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q031",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of claims_lakehouse.silver.claim_header?",
+      "slots": {
+        "table": "claims_lakehouse.silver.claim_header"
+      },
+      "gold_answers": [
+        "Claim header loaded within one day of report",
+        "Claim identifier is unique",
+        "Loss date on or before reported date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q032",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to DENTAL_DB.CURATED.MEMBER_ELIGIBILITY?",
+      "slots": {
+        "table": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY"
+      },
+      "gold_answers": [
+        "Eligibility ends after it starts"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q033",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of DENTAL_DB.CURATED.POLICY?",
+      "slots": {
+        "table": "DENTAL_DB.CURATED.POLICY"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q034",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on claims in Personal Auto?",
+      "slots": {
+        "line_of_business": "Personal Auto"
+      },
+      "gold_answers": [
+        "Claim Triage Queue",
+        "Claims Experience",
+        "Loss Ratio by Product"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q035",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover Group Dental claims?",
+      "slots": {
+        "line_of_business": "Group Dental"
+      },
+      "gold_answers": [
+        "Dental Utilization",
+        "Loss Ratio by Product"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q036",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on claims in Workers Compensation?",
+      "slots": {
+        "line_of_business": "Workers Compensation"
+      },
+      "gold_answers": [
+        "Claim Triage Queue",
+        "Claims Experience",
+        "Loss Ratio by Product"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q037",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover Commercial Auto claims?",
+      "slots": {
+        "line_of_business": "Commercial Auto"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q038",
+      "competency_question_id": "CQ12",
+      "question_text": "Which claims are routed to the Special Investigations Unit work queue?",
+      "slots": {
+        "work_queue": "Special Investigations Unit"
+      },
+      "gold_answers": [
+        "CLM-200006",
+        "CLM-200016",
+        "CLM-200020"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q039",
+      "competency_question_id": "CQ12",
+      "question_text": "List the claims in the Large Loss work queue and the rule that routed each one.",
+      "slots": {
+        "work_queue": "Large Loss"
+      },
+      "gold_answers": [
+        "CLM-200017",
+        "CLM-200026"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q040",
+      "competency_question_id": "CQ12",
+      "question_text": "Which claims are routed to the Complex Liability work queue?",
+      "slots": {
+        "work_queue": "Complex Liability"
+      },
+      "gold_answers": [
+        "CLM-200008"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q041",
+      "competency_question_id": "CQ12",
+      "question_text": "List the claims in the Fast Track work queue and the rule that routed each one.",
+      "slots": {
+        "work_queue": "Fast Track"
+      },
+      "gold_answers": [
+        "CLM-200003",
+        "CLM-200009",
+        "CLM-200011"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q042",
+      "competency_question_id": "CQ10",
+      "question_text": "Which business terms have conflicting definitions across sources?",
+      "slots": {},
+      "gold_answers": [
+        "Date of Loss",
+        "Loss Ratio"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q043",
+      "competency_question_id": "CQ10",
+      "question_text": "Are any glossary terms defined inconsistently between our sources?",
+      "slots": {},
+      "gold_answers": [
+        "Date of Loss",
+        "Loss Ratio"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q044",
+      "competency_question_id": "CQ11",
+      "question_text": "What rate increase did the state regulator approve for Homeowners last year?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q045",
+      "competency_question_id": "CQ11",
+      "question_text": "Which reinsurance treaty covers the Commercial Property book?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q046",
+      "competency_question_id": "CQ11",
+      "question_text": "How many claims did the Special Investigations Unit refer to law enforcement?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q047",
+      "competency_question_id": "CQ11",
+      "question_text": "When was the Databricks workspace last upgraded?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    }
+  ]
+}

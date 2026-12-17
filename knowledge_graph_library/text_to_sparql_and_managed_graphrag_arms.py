@@ -7,7 +7,7 @@ Two comparison arms that need a live model or AWS service, and therefore report
 Text-to-SPARQL arm
     A language model writes the SPARQL itself from an ontology summary, with the linked
     slot IRIs supplied. Before execution the query must parse, must be a SELECT, must not
-    use SERVICE or update keywords, and may use only okg: and pharma: terms declared in the
+    use SERVICE or update keywords, and may use only okg: and domain module terms declared in the
     ontology. Rejected queries count as failures.
 
 Managed GraphRAG arm
@@ -35,13 +35,14 @@ from rdflib import Graph
 from rdflib.namespace import OWL, RDF, RDFS
 from rdflib.plugins.sparql import prepareQuery
 
-from knowledge_graph_library.namespaces import PREFIX_BINDINGS, SPARQL_PREFIX_BLOCK, compact_iri, expand_prefixed_name
+from knowledge_graph_library.namespaces import (PREFIX_BINDINGS, PROJECT_TERM_PATTERN, SPARQL_PREFIX_BLOCK, compact_iri,
+                                                expand_prefixed_name)
 
 FORBIDDEN_KEYWORDS = re.compile(r"\b(INSERT|DELETE|LOAD|CLEAR|DROP|CREATE|SERVICE)\b", re.IGNORECASE)
 
 
-def ontology_summary(core_file, pharma_file) -> tuple[str, set[str]]:
-    graph = Graph().parse(core_file, format="turtle").parse(pharma_file, format="turtle")
+def ontology_summary(core_file, domain_module_file) -> tuple[str, set[str]]:
+    graph = Graph().parse(core_file, format="turtle").parse(domain_module_file, format="turtle")
     lines, declared = ["Classes:"], set()
     for cls in sorted(graph.subjects(RDF.type, OWL.Class)):
         if str(cls).startswith("https://example.org/okga/"):
@@ -72,7 +73,7 @@ def validate_generated_sparql(query_text: str, declared_terms: set[str]) -> tupl
         return False, f"query does not parse: {str(error)[:200]}", full
     if parsed.algebra.name != "SelectQuery":
         return False, "query is not a SELECT", full
-    used = set(re.findall(r"\b(?:okg|pharma):[A-Za-z]+\b", body))
+    used = set(re.findall(PROJECT_TERM_PATTERN, body))
     undeclared = sorted(t for t in used if t not in declared_terms)
     if undeclared:
         return False, f"query uses terms not in the ontology: {', '.join(undeclared)}", full

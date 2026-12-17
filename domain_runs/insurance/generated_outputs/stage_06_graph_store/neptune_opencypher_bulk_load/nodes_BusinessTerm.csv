@@ -1,0 +1,33 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/confluence/3001/v3/case-reserve,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v3/case-reserve,Case Reserve
+https://data.example.org/okga/term/confluence/3001/v3/claim-id,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v3/claim-id,Claim ID
+https://data.example.org/okga/term/confluence/3001/v4/case-reserve,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v4/case-reserve,Case Reserve
+https://data.example.org/okga/term/confluence/3001/v4/claim-id,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v4/claim-id,Claim ID
+https://data.example.org/okga/term/confluence/3001/v4/claimant,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v4/claimant,Claimant
+https://data.example.org/okga/term/confluence/3001/v4/loss-date,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v4/loss-date,Loss Date
+https://data.example.org/okga/term/confluence/3001/v4/work-queue,BusinessTerm,https://data.example.org/okga/term/confluence/3001/v4/work-queue,Work Queue
+https://data.example.org/okga/term/confluence/3002/v2/named-insured,BusinessTerm,https://data.example.org/okga/term/confluence/3002/v2/named-insured,Named Insured
+https://data.example.org/okga/term/confluence/3002/v2/policy-id,BusinessTerm,https://data.example.org/okga/term/confluence/3002/v2/policy-id,Policy ID
+https://data.example.org/okga/term/confluence/3002/v2/policy-year,BusinessTerm,https://data.example.org/okga/term/confluence/3002/v2/policy-year,Policy Year
+https://data.example.org/okga/term/confluence/3002/v2/risk-score,BusinessTerm,https://data.example.org/okga/term/confluence/3002/v2/risk-score,Risk Score
+https://data.example.org/okga/term/confluence/3003/v1/date-of-loss,BusinessTerm,https://data.example.org/okga/term/confluence/3003/v1/date-of-loss,Date of Loss
+https://data.example.org/okga/term/confluence/3003/v1/earned-premium,BusinessTerm,https://data.example.org/okga/term/confluence/3003/v1/earned-premium,Earned Premium
+https://data.example.org/okga/term/confluence/3003/v1/incurred-losses,BusinessTerm,https://data.example.org/okga/term/confluence/3003/v1/incurred-losses,Incurred Losses
+https://data.example.org/okga/term/confluence/3003/v1/loss-ratio,BusinessTerm,https://data.example.org/okga/term/confluence/3003/v1/loss-ratio,Loss Ratio
+https://data.example.org/okga/term/confluence/3004/v1/cdt-procedure-code,BusinessTerm,https://data.example.org/okga/term/confluence/3004/v1/cdt-procedure-code,CDT Procedure Code
+https://data.example.org/okga/term/confluence/3004/v1/member,BusinessTerm,https://data.example.org/okga/term/confluence/3004/v1/member,Member
+https://data.example.org/okga/term/confluence/3004/v1/subscriber,BusinessTerm,https://data.example.org/okga/term/confluence/3004/v1/subscriber,Subscriber
+https://data.example.org/okga/term/idmc/BT-101,BusinessTerm,https://data.example.org/okga/term/idmc/BT-101,Policy Number
+https://data.example.org/okga/term/idmc/BT-102,BusinessTerm,https://data.example.org/okga/term/idmc/BT-102,Named Insured
+https://data.example.org/okga/term/idmc/BT-103,BusinessTerm,https://data.example.org/okga/term/idmc/BT-103,Policy Year
+https://data.example.org/okga/term/idmc/BT-104,BusinessTerm,https://data.example.org/okga/term/idmc/BT-104,Claim Number
+https://data.example.org/okga/term/idmc/BT-105,BusinessTerm,https://data.example.org/okga/term/idmc/BT-105,Date of Loss
+https://data.example.org/okga/term/idmc/BT-106,BusinessTerm,https://data.example.org/okga/term/idmc/BT-106,Incurred Loss
+https://data.example.org/okga/term/idmc/BT-107,BusinessTerm,https://data.example.org/okga/term/idmc/BT-107,Loss Ratio
+https://data.example.org/okga/term/idmc/BT-108,BusinessTerm,https://data.example.org/okga/term/idmc/BT-108,Earned Premium
+https://data.example.org/okga/term/idmc/BT-109,BusinessTerm,https://data.example.org/okga/term/idmc/BT-109,Case Reserve
+https://data.example.org/okga/term/idmc/BT-110,BusinessTerm,https://data.example.org/okga/term/idmc/BT-110,Subscriber
+https://data.example.org/okga/term/idmc/BT-111,BusinessTerm,https://data.example.org/okga/term/idmc/BT-111,Member
+https://data.example.org/okga/term/idmc/BT-112,BusinessTerm,https://data.example.org/okga/term/idmc/BT-112,Procedure Code
+https://data.example.org/okga/term/idmc/BT-113,BusinessTerm,https://data.example.org/okga/term/idmc/BT-113,Work Queue
+https://data.example.org/okga/term/idmc/BT-114,BusinessTerm,https://data.example.org/okga/term/idmc/BT-114,Member Count

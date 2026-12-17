@@ -1,0 +1,16 @@
+COVERAGE_TYPE_CODE,COVERAGE_TYPE_NAME,LOB_CODE
+PA-BI,Bodily injury liability,PA
+PA-COLL,Collision,PA
+PA-COMP,Comprehensive,PA
+HO-DWELL,Dwelling,HO
+HO-PERS,Personal property,HO
+HO-LIAB,Personal liability,HO
+CP-BLDG,Building,CP
+CP-LIAB,General liability,CP
+WC-IND,Indemnity,WC
+WC-MED,Medical,WC
+CA-LIAB,Auto liability,CA
+CA-PHYS,Physical damage,CA
+GD-PREV,Preventive services,GD
+GD-BASIC,Basic restorative services,GD
+GD-MAJOR,Major restorative services,GD

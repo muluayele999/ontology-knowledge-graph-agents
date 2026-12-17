@@ -1,0 +1,1 @@
+IDMC business term Expected Credit Loss (Finance). Term: Expected Credit Loss. Definition: Lifetime expected loss on a portfolio segment under the expected credit loss method. Linked columns: RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT.

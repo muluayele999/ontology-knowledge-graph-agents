@@ -1,0 +1,104 @@
+# Informatica IDMC catalog and lineage export to the core ontology and the lending bridge
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Table and column IRIs follow the same platform neutral policy as the Snowflake mapping,
+# so IDMC lineage lands on the warehouse nodes without a join step.
+
+named_graph: idmc
+source_system_name: IDMC
+
+mappings:
+  - mapping_name: users
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "users[*]"}
+    rules:
+      - subject: "person/{email}"
+        classes: [okg:Person]
+        properties:
+          - {predicate: rdfs:label, literal: "{full_name}"}
+          - {predicate: okg:emailAddress, literal: "{email}"}
+          - {predicate: okg:department, literal: "{department}"}
+
+  - mapping_name: connections
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "connections[*]"}
+    rules:
+      - subject: "system/{system}"
+        classes: [okg:InformationSystem]
+        properties:
+          - {predicate: rdfs:label, literal: "{system}"}
+          - {predicate: rdfs:comment, literal: "{description}"}
+          - {predicate: okg:identifier, literal: "{connection_name}"}
+
+  - mapping_name: ingestion_jobs
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "ingestion_jobs[*]"}
+    rules:
+      - subject: "warehouse/table/{target_object}"
+        properties:
+          - {predicate: okg:ingestedFromSystem, object: "system/{source_system}"}
+
+  - mapping_name: mapping_tasks
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "mapping_tasks[*]"}
+    rules:
+      - subject: "idmc/task/{task_id}"
+        classes: [okg:IntegrationTask]
+        properties:
+          - {predicate: rdfs:label, literal: "{name}"}
+          - {predicate: okg:identifier, literal: "{task_id}"}
+          - {predicate: okg:readsFrom, object: "warehouse/table/{source_objects[*]}"}
+          - {predicate: okg:writesTo, object: "warehouse/table/{target_object}"}
+
+  - mapping_name: column_mappings
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json,
+             iterator: "mapping_tasks[*].column_mappings[*]"}
+    rules:
+      - subject: "warehouse/column/{source_column}"
+        properties:
+          - {predicate: okg:columnFeeds, object: "warehouse/column/{target_column}"}
+
+  - mapping_name: business_terms
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "business_terms[*]"}
+    rules:
+      - subject: "glossary/idmc-business-glossary"
+        classes: [okg:BusinessGlossary]
+        properties:
+          - {predicate: rdfs:label, literal: "IDMC business glossary"}
+      - subject: "term/idmc/{term_id}"
+        classes: [okg:BusinessTerm]
+        properties:
+          - {predicate: skos:prefLabel, literal: "{name}"}
+          - {predicate: rdfs:label, literal: "{name}"}
+          - {predicate: okg:identifier, literal: "idmc:{term_id}"}
+          - {predicate: okg:inGlossary, object: "glossary/idmc-business-glossary"}
+          - {predicate: okg:hasDefinitionStatement, object: "definition/idmc/{term_id}"}
+      - subject: "definition/idmc/{term_id}"
+        classes: [okg:DefinitionStatement]
+        properties:
+          - {predicate: okg:definitionText, literal: "{definition}"}
+          - {predicate: okg:sourceSystemName, literal: "IDMC"}
+      - subject: "warehouse/column/{linked_columns[*]}"
+        properties:
+          - {predicate: okg:implementsTerm, object: "term/idmc/{term_id}"}
+
+  - mapping_name: data_quality_rules
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "data_quality_rules[*]"}
+    rules:
+      - subject: "idmc/dq-rule/{rule_id}"
+        classes: [okg:DataQualityRule]
+        properties:
+          - {predicate: rdfs:label, literal: "{name}"}
+          - {predicate: okg:identifier, literal: "{rule_id}"}
+          - {predicate: okg:qualityDimension, literal: "{dimension}"}
+          - {predicate: okg:ruleExpression, literal: "{expression}"}
+          - {predicate: okg:appliesToColumn, object: "warehouse/column/{applies_to[*]}"}
+
+  - mapping_name: data_products
+    source: {file: input_data/source_exports/idmc/idmc_catalog_export.json, format: json, iterator: "data_products[*]"}
+    rules:
+      - subject: "data-product/{data_product_id}"
+        classes: [okg:DataProduct]
+        properties:
+          - {predicate: rdfs:label, literal: "{name}"}
+          - {predicate: okg:identifier, literal: "{data_product_id}"}
+          - {predicate: rdfs:comment, literal: "{description}"}
+          - {predicate: okg:outputPortTable, object: "warehouse/table/{output_tables[*]}"}
+          - {predicate: okg:steward, object: "person/{steward_email}"}
+          - {predicate: lend:containsDataOnLoan, object: "loan/{covered_loan_ids[*]}"}

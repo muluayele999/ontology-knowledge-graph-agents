@@ -1,0 +1,1 @@
+Data quality rule DQ-209 Recovery does not exceed charge-off (accuracy) applies to RISK_DB.CURATED.CHARGE_OFF.RECOVERY_AMOUNT, RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT.

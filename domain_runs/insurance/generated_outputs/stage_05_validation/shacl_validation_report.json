@@ -1,0 +1,45 @@
+{
+  "conforms": false,
+  "result_count": 5,
+  "by_severity": {
+    "Violation": 1,
+    "Warning": 4
+  },
+  "results": [
+    {
+      "focus_node": "https://data.example.org/okga/data-product/DP-06",
+      "severity": "Violation",
+      "path": "https://example.org/okga/ontology/core#steward",
+      "message": "A data product must have exactly one named steward.",
+      "source_shape": "n971a0dcfbe91489b99588db7af777472b12"
+    },
+    {
+      "focus_node": "https://data.example.org/okga/term/canonical/date-of-loss",
+      "severity": "Warning",
+      "path": "",
+      "message": "Canonical term has more than one distinct current definition across sources. Route to the steward.",
+      "source_shape": "https://example.org/okga/shapes/core#ConflictingDefinitionShape"
+    },
+    {
+      "focus_node": "https://data.example.org/okga/term/canonical/loss-ratio",
+      "severity": "Warning",
+      "path": "",
+      "message": "Canonical term has more than one distinct current definition across sources. Route to the steward.",
+      "source_shape": "https://example.org/okga/shapes/core#ConflictingDefinitionShape"
+    },
+    {
+      "focus_node": "https://data.example.org/okga/warehouse/table/claims_lakehouse.bronze.claim_center_extract",
+      "severity": "Warning",
+      "path": "",
+      "message": "Table lineage contains a cycle through this table.",
+      "source_shape": "https://example.org/okga/shapes/core#TableLineageCycleShape"
+    },
+    {
+      "focus_node": "https://data.example.org/okga/warehouse/table/claims_lakehouse.silver.claim_reserve",
+      "severity": "Warning",
+      "path": "",
+      "message": "Table lineage contains a cycle through this table.",
+      "source_shape": "https://example.org/okga/shapes/core#TableLineageCycleShape"
+    }
+  ]
+}

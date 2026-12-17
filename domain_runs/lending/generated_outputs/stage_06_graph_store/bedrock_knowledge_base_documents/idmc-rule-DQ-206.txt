@@ -1,0 +1,1 @@
+Data quality rule DQ-206 Credit score between 300 and 850 (validity) applies to ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE.

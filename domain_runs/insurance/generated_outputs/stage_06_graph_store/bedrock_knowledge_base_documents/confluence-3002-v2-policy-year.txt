@@ -1,0 +1,1 @@
+Glossary page Policy and Underwriting Glossary version 2 (current). Term: Policy Year. Definition: Calendar year in which the policy term begins. Synonyms: Underwriting Year. Steward: Marcus Delgado. Physical columns: POLICY_DB.CURATED.POLICY.POLICY_YEAR.

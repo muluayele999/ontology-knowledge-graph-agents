@@ -1,0 +1,850 @@
+{
+  "export_metadata": {
+    "product": "Informatica Intelligent Data Management Cloud",
+    "export_type": "catalog_and_lineage",
+    "exported_at": "2026-12-14T06:00:00Z",
+    "organization": "example-insurer"
+  },
+  "users": [
+    {
+      "email": "grace.holloway@example-insurer.com",
+      "full_name": "Grace Holloway",
+      "department": "Claims Data Governance"
+    },
+    {
+      "email": "marcus.delgado@example-insurer.com",
+      "full_name": "Marcus Delgado",
+      "department": "Policy Administration Data"
+    },
+    {
+      "email": "nadia.rahman@example-insurer.com",
+      "full_name": "Nadia Rahman",
+      "department": "Actuarial Analytics"
+    },
+    {
+      "email": "tomas.iversen@example-insurer.com",
+      "full_name": "Tomas Iversen",
+      "department": "Underwriting Data"
+    },
+    {
+      "email": "keisha.brooks@example-insurer.com",
+      "full_name": "Keisha Brooks",
+      "department": "Enterprise Data Architecture"
+    },
+    {
+      "email": "owen.fitzgerald@example-insurer.com",
+      "full_name": "Owen Fitzgerald",
+      "department": "Finance Data"
+    },
+    {
+      "email": "selam.gebru@example-insurer.com",
+      "full_name": "Selam Gebru",
+      "department": "Dental Benefits Data"
+    },
+    {
+      "email": "ravi.menon@example-insurer.com",
+      "full_name": "Ravi Menon",
+      "department": "Claims Operations Data"
+    }
+  ],
+  "connections": [
+    {
+      "connection_name": "SNOWFLAKE_PROD",
+      "system": "SNOWFLAKE",
+      "description": "Enterprise Snowflake account"
+    },
+    {
+      "connection_name": "DATABRICKS_CLAIMS",
+      "system": "DATABRICKS",
+      "description": "Databricks workspace holding the claims lakehouse under Unity Catalog"
+    },
+    {
+      "connection_name": "POLICY_ADMIN_PROD",
+      "system": "POLICY_ADMIN",
+      "description": "Policy administration system"
+    },
+    {
+      "connection_name": "UW_WORKBENCH_PROD",
+      "system": "UNDERWRITING_WORKBENCH",
+      "description": "Underwriting workbench"
+    },
+    {
+      "connection_name": "CLAIM_SYSTEM_PROD",
+      "system": "CLAIM_SYSTEM",
+      "description": "Property and casualty claim system"
+    },
+    {
+      "connection_name": "BENEFITS_ADMIN_PROD",
+      "system": "BENEFITS_ADMIN",
+      "description": "Dental benefits administration"
+    },
+    {
+      "connection_name": "DENTAL_ADJUDICATION_PROD",
+      "system": "DENTAL_ADJUDICATION",
+      "description": "Dental claims adjudication"
+    },
+    {
+      "connection_name": "PROVIDER_DIRECTORY_PROD",
+      "system": "PROVIDER_DIRECTORY",
+      "description": "Provider directory"
+    }
+  ],
+  "ingestion_jobs": [
+    {
+      "job_id": "J01",
+      "source_system": "POLICY_ADMIN",
+      "target_object": "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+    },
+    {
+      "job_id": "J02",
+      "source_system": "POLICY_ADMIN",
+      "target_object": "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT"
+    },
+    {
+      "job_id": "J03",
+      "source_system": "UNDERWRITING_WORKBENCH",
+      "target_object": "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT"
+    },
+    {
+      "job_id": "J04",
+      "source_system": "BENEFITS_ADMIN",
+      "target_object": "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT"
+    },
+    {
+      "job_id": "J05",
+      "source_system": "BENEFITS_ADMIN",
+      "target_object": "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT"
+    },
+    {
+      "job_id": "J06",
+      "source_system": "PROVIDER_DIRECTORY",
+      "target_object": "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT"
+    },
+    {
+      "job_id": "J07",
+      "source_system": "CLAIM_SYSTEM",
+      "target_object": "claims_lakehouse.bronze.claim_center_extract"
+    },
+    {
+      "job_id": "J08",
+      "source_system": "DENTAL_ADJUDICATION",
+      "target_object": "claims_lakehouse.bronze.dental_claim_line_extract"
+    }
+  ],
+  "mapping_tasks": [
+    {
+      "task_id": "T01",
+      "name": "Conform policies",
+      "source_objects": [
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+      ],
+      "target_object": "POLICY_DB.CURATED.POLICY",
+      "column_mappings": [
+        {
+          "source_column": "POLICY_DB.RAW.PAS_POLICY_EXTRACT.POLICY_NUMBER",
+          "target_column": "POLICY_DB.CURATED.POLICY.POLICY_ID",
+          "expression": "TRIM(POLICY_NUMBER)"
+        },
+        {
+          "source_column": "POLICY_DB.RAW.PAS_POLICY_EXTRACT.POLICY_YEAR_TEXT",
+          "target_column": "POLICY_DB.CURATED.POLICY.POLICY_YEAR",
+          "expression": "TO_NUMBER(POLICY_YEAR_TEXT)"
+        },
+        {
+          "source_column": "POLICY_DB.RAW.PAS_POLICY_EXTRACT.INSURED_NAME",
+          "target_column": "POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME",
+          "expression": "INITCAP(INSURED_NAME)"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "name": "Conform policy coverages",
+      "source_objects": [
+        "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+        "POLICY_DB.CURATED.POLICY"
+      ],
+      "target_object": "POLICY_DB.CURATED.COVERAGE",
+      "column_mappings": [
+        {
+          "source_column": "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT.COVERAGE_CODE",
+          "target_column": "POLICY_DB.CURATED.COVERAGE.COVERAGE_TYPE_CODE",
+          "expression": "COVERAGE_CODE"
+        },
+        {
+          "source_column": "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT.LIMIT_AMOUNT",
+          "target_column": "POLICY_DB.CURATED.COVERAGE.LIMIT_AMOUNT",
+          "expression": "LIMIT_AMOUNT"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "name": "Conform underwriting decisions",
+      "source_objects": [
+        "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT",
+        "POLICY_DB.CURATED.POLICY"
+      ],
+      "target_object": "POLICY_DB.CURATED.UNDERWRITING_DECISION",
+      "column_mappings": [
+        {
+          "source_column": "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT.RISK_SCORE",
+          "target_column": "POLICY_DB.CURATED.UNDERWRITING_DECISION.RISK_SCORE",
+          "expression": "RISK_SCORE"
+        },
+        {
+          "source_column": "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT.UW_DECISION",
+          "target_column": "POLICY_DB.CURATED.UNDERWRITING_DECISION.DECISION_CODE",
+          "expression": "DECODE_DECISION(UW_DECISION)"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "name": "Publish book of business",
+      "source_objects": [
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.CURATED.COVERAGE"
+      ],
+      "target_object": "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS",
+      "column_mappings": [
+        {
+          "source_column": "POLICY_DB.CURATED.POLICY.POLICY_YEAR",
+          "target_column": "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.POLICY_YEAR",
+          "expression": "POLICY_YEAR"
+        },
+        {
+          "source_column": "POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME",
+          "target_column": "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME",
+          "expression": "NAMED_INSURED_NAME"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "name": "Conform claim headers from the claim system and the policy table",
+      "source_objects": [
+        "claims_lakehouse.bronze.claim_center_extract",
+        "POLICY_DB.CURATED.POLICY"
+      ],
+      "target_object": "claims_lakehouse.silver.claim_header",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.bronze.claim_center_extract.claim_number",
+          "target_column": "claims_lakehouse.silver.claim_header.claim_id",
+          "expression": "upper(claim_number)"
+        },
+        {
+          "source_column": "claims_lakehouse.bronze.claim_center_extract.loss_date_text",
+          "target_column": "claims_lakehouse.silver.claim_header.loss_date",
+          "expression": "to_date(loss_date_text)"
+        },
+        {
+          "source_column": "POLICY_DB.CURATED.POLICY.POLICY_ID",
+          "target_column": "claims_lakehouse.silver.claim_header.policy_id",
+          "expression": "POLICY_ID"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "name": "Conform claim payments",
+      "source_objects": [
+        "claims_lakehouse.bronze.claim_center_extract"
+      ],
+      "target_object": "claims_lakehouse.silver.claim_payment",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.bronze.claim_center_extract.claim_number",
+          "target_column": "claims_lakehouse.silver.claim_payment.claim_id",
+          "expression": "upper(claim_number)"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "name": "Conform case reserves",
+      "source_objects": [
+        "claims_lakehouse.bronze.claim_center_extract"
+      ],
+      "target_object": "claims_lakehouse.silver.claim_reserve",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.bronze.claim_center_extract.claim_number",
+          "target_column": "claims_lakehouse.silver.claim_reserve.claim_id",
+          "expression": "upper(claim_number)"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "name": "Publish claims experience",
+      "source_objects": [
+        "claims_lakehouse.silver.claim_header",
+        "claims_lakehouse.silver.claim_payment",
+        "claims_lakehouse.silver.claim_reserve"
+      ],
+      "target_object": "claims_lakehouse.gold.claims_experience",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.silver.claim_payment.paid_amount",
+          "target_column": "claims_lakehouse.gold.claims_experience.paid_amount",
+          "expression": "sum(paid_amount)"
+        },
+        {
+          "source_column": "claims_lakehouse.silver.claim_reserve.reserve_amount",
+          "target_column": "claims_lakehouse.gold.claims_experience.incurred_amount",
+          "expression": "sum(paid_amount) + last(reserve_amount)"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "name": "Route open claims to triage work queues",
+      "source_objects": [
+        "claims_lakehouse.silver.claim_header",
+        "claims_lakehouse.silver.claim_reserve",
+        "POLICY_DB.CURATED.UNDERWRITING_DECISION"
+      ],
+      "target_object": "claims_lakehouse.gold.claim_triage_queue",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.silver.claim_header.claimant_name",
+          "target_column": "claims_lakehouse.gold.claim_triage_queue.claimant_name",
+          "expression": "claimant_name"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "name": "Conform dental group policies",
+      "source_objects": [
+        "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT"
+      ],
+      "target_object": "DENTAL_DB.CURATED.POLICY",
+      "column_mappings": [
+        {
+          "source_column": "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT.GROUP_NUMBER",
+          "target_column": "DENTAL_DB.CURATED.POLICY.GROUP_POLICY_ID",
+          "expression": "GROUP_NUMBER"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "name": "Conform dental member eligibility",
+      "source_objects": [
+        "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+        "DENTAL_DB.CURATED.POLICY"
+      ],
+      "target_object": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+      "column_mappings": [
+        {
+          "source_column": "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT.MEMBER_ID",
+          "target_column": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_ID",
+          "expression": "MEMBER_ID"
+        },
+        {
+          "source_column": "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT.SUBSCRIBER_ID",
+          "target_column": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.SUBSCRIBER_ID",
+          "expression": "SUBSCRIBER_ID"
+        },
+        {
+          "source_column": "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT.MEMBER_BIRTH_DATE",
+          "target_column": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_BIRTH_DATE",
+          "expression": "MEMBER_BIRTH_DATE"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "name": "Conform dental providers",
+      "source_objects": [
+        "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT"
+      ],
+      "target_object": "DENTAL_DB.CURATED.PROVIDER",
+      "column_mappings": [
+        {
+          "source_column": "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT.PROVIDER_NPI",
+          "target_column": "DENTAL_DB.CURATED.PROVIDER.PROVIDER_ID",
+          "expression": "PROVIDER_NPI"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "name": "Conform dental claim lines with eligibility and providers",
+      "source_objects": [
+        "claims_lakehouse.bronze.dental_claim_line_extract",
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+        "DENTAL_DB.CURATED.PROVIDER"
+      ],
+      "target_object": "claims_lakehouse.silver.dental_claim_line",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.bronze.dental_claim_line_extract.procedure_code",
+          "target_column": "claims_lakehouse.silver.dental_claim_line.procedure_code",
+          "expression": "upper(procedure_code)"
+        },
+        {
+          "source_column": "claims_lakehouse.bronze.dental_claim_line_extract.member_id",
+          "target_column": "claims_lakehouse.silver.dental_claim_line.member_id",
+          "expression": "member_id"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "name": "Publish dental utilization",
+      "source_objects": [
+        "claims_lakehouse.silver.dental_claim_line",
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY"
+      ],
+      "target_object": "claims_lakehouse.gold.dental_utilization",
+      "column_mappings": [
+        {
+          "source_column": "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_BIRTH_DATE",
+          "target_column": "claims_lakehouse.gold.dental_utilization.member_birth_date",
+          "expression": "MEMBER_BIRTH_DATE"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "name": "Publish provider network adequacy",
+      "source_objects": [
+        "DENTAL_DB.CURATED.PROVIDER",
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY"
+      ],
+      "target_object": "DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY",
+      "column_mappings": [
+        {
+          "source_column": "DENTAL_DB.CURATED.PROVIDER.PROVIDER_ID",
+          "target_column": "DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY.PROVIDER_COUNT",
+          "expression": "COUNT(DISTINCT PROVIDER_ID)"
+        }
+      ]
+    },
+    {
+      "task_id": "T16",
+      "name": "Compute earned premium",
+      "source_objects": [
+        "POLICY_DB.CURATED.POLICY",
+        "POLICY_DB.CURATED.COVERAGE"
+      ],
+      "target_object": "FINANCE_DB.CURATED.EARNED_PREMIUM",
+      "column_mappings": [
+        {
+          "source_column": "POLICY_DB.CURATED.POLICY.POLICY_ID",
+          "target_column": "FINANCE_DB.CURATED.EARNED_PREMIUM.POLICY_ID",
+          "expression": "POLICY_ID"
+        }
+      ]
+    },
+    {
+      "task_id": "T17",
+      "name": "Reserve true-up writeback",
+      "source_objects": [
+        "claims_lakehouse.silver.claim_reserve"
+      ],
+      "target_object": "claims_lakehouse.bronze.claim_center_extract",
+      "column_mappings": [
+        {
+          "source_column": "claims_lakehouse.silver.claim_reserve.claim_id",
+          "target_column": "claims_lakehouse.bronze.claim_center_extract.claim_number",
+          "expression": "claim_id"
+        }
+      ]
+    },
+    {
+      "task_id": "T18",
+      "name": "Publish loss ratio by product",
+      "source_objects": [
+        "FINANCE_DB.CURATED.EARNED_PREMIUM",
+        "claims_lakehouse.gold.claims_experience",
+        "claims_lakehouse.silver.dental_claim_line"
+      ],
+      "target_object": "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT",
+      "column_mappings": [
+        {
+          "source_column": "FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT",
+          "target_column": "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.EARNED_PREMIUM_AMOUNT",
+          "expression": "SUM(EARNED_PREMIUM_AMOUNT)"
+        },
+        {
+          "source_column": "claims_lakehouse.gold.claims_experience.incurred_amount",
+          "target_column": "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.INCURRED_LOSS_AMOUNT",
+          "expression": "SUM(incurred_amount)"
+        }
+      ]
+    }
+  ],
+  "business_terms": [
+    {
+      "term_id": "BT-101",
+      "name": "Policy Number",
+      "domain": "Policy",
+      "definition": "Identifier the policy administration system assigns to a policy contract.",
+      "linked_columns": [
+        "POLICY_DB.CURATED.POLICY.POLICY_ID",
+        "POLICY_DB.RAW.PAS_POLICY_EXTRACT.POLICY_NUMBER",
+        "claims_lakehouse.silver.claim_header.policy_id"
+      ]
+    },
+    {
+      "term_id": "BT-102",
+      "name": "Named Insured",
+      "domain": "Policy",
+      "definition": "Person or organization named in the policy declarations as the insured.",
+      "linked_columns": [
+        "POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME",
+        "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME"
+      ]
+    },
+    {
+      "term_id": "BT-103",
+      "name": "Policy Year",
+      "domain": "Policy",
+      "definition": "Calendar year in which the policy term begins.",
+      "linked_columns": [
+        "POLICY_DB.CURATED.POLICY.POLICY_YEAR",
+        "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.POLICY_YEAR"
+      ]
+    },
+    {
+      "term_id": "BT-104",
+      "name": "Claim Number",
+      "domain": "Claims",
+      "definition": "Identifier the claim system assigns to a reported claim.",
+      "linked_columns": [
+        "claims_lakehouse.silver.claim_header.claim_id",
+        "claims_lakehouse.bronze.claim_center_extract.claim_number",
+        "claims_lakehouse.gold.claim_triage_queue.claim_id"
+      ]
+    },
+    {
+      "term_id": "BT-105",
+      "name": "Date of Loss",
+      "domain": "Claims",
+      "definition": "Date on which the insured event occurred.",
+      "linked_columns": [
+        "claims_lakehouse.silver.claim_header.loss_date"
+      ]
+    },
+    {
+      "term_id": "BT-106",
+      "name": "Incurred Loss",
+      "domain": "Finance",
+      "definition": "Paid losses plus case reserves for claims, as of an evaluation date.",
+      "linked_columns": [
+        "claims_lakehouse.gold.claims_experience.incurred_amount",
+        "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.INCURRED_LOSS_AMOUNT"
+      ]
+    },
+    {
+      "term_id": "BT-107",
+      "name": "Loss Ratio",
+      "domain": "Finance",
+      "definition": "Incurred losses divided by earned premium for the same period.",
+      "linked_columns": [
+        "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.LOSS_RATIO"
+      ]
+    },
+    {
+      "term_id": "BT-108",
+      "name": "Earned Premium",
+      "domain": "Finance",
+      "definition": "Portion of written premium that corresponds to the expired part of the policy term.",
+      "linked_columns": [
+        "FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT",
+        "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.EARNED_PREMIUM_AMOUNT"
+      ]
+    },
+    {
+      "term_id": "BT-109",
+      "name": "Case Reserve",
+      "domain": "Claims",
+      "definition": "Amount set aside by the adjuster for the expected future payments on one claim.",
+      "linked_columns": [
+        "claims_lakehouse.silver.claim_reserve.reserve_amount"
+      ]
+    },
+    {
+      "term_id": "BT-110",
+      "name": "Subscriber",
+      "domain": "Dental",
+      "definition": "Employee or individual who holds the dental plan enrollment and under whom dependents are covered.",
+      "linked_columns": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.SUBSCRIBER_ID"
+      ]
+    },
+    {
+      "term_id": "BT-111",
+      "name": "Member",
+      "domain": "Dental",
+      "definition": "Any person covered under a dental plan, including the subscriber and enrolled dependents.",
+      "linked_columns": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_ID",
+        "claims_lakehouse.silver.dental_claim_line.member_id"
+      ]
+    },
+    {
+      "term_id": "BT-112",
+      "name": "Procedure Code",
+      "domain": "Dental",
+      "definition": "Code that identifies the dental procedure performed on a claim line.",
+      "linked_columns": [
+        "claims_lakehouse.silver.dental_claim_line.procedure_code"
+      ]
+    },
+    {
+      "term_id": "BT-113",
+      "name": "Work Queue",
+      "domain": "Claims",
+      "definition": "Claims handling queue to which a triage rule routes an open claim.",
+      "linked_columns": [
+        "claims_lakehouse.gold.claim_triage_queue.work_queue_code"
+      ]
+    },
+    {
+      "term_id": "BT-114",
+      "name": "Member Count",
+      "domain": "Dental",
+      "definition": "Number of distinct members with eligibility in a period.",
+      "linked_columns": [
+        "DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY.MEMBER_COUNT",
+        "claims_lakehouse.gold.dental_utilization.member_count"
+      ]
+    }
+  ],
+  "data_quality_rules": [
+    {
+      "rule_id": "DQ-101",
+      "name": "Policy identifier is never null",
+      "dimension": "completeness",
+      "expression": "POLICY_ID IS NOT NULL",
+      "applies_to": [
+        "POLICY_DB.CURATED.POLICY.POLICY_ID"
+      ]
+    },
+    {
+      "rule_id": "DQ-102",
+      "name": "Policy year within plausible range",
+      "dimension": "validity",
+      "expression": "POLICY_YEAR BETWEEN 1990 AND 2100",
+      "applies_to": [
+        "POLICY_DB.CURATED.POLICY.POLICY_YEAR"
+      ]
+    },
+    {
+      "rule_id": "DQ-103",
+      "name": "Loss date on or before reported date",
+      "dimension": "consistency",
+      "expression": "loss_date <= reported_date",
+      "applies_to": [
+        "claims_lakehouse.silver.claim_header.loss_date",
+        "claims_lakehouse.silver.claim_header.reported_date"
+      ]
+    },
+    {
+      "rule_id": "DQ-104",
+      "name": "Paid amount is non negative",
+      "dimension": "validity",
+      "expression": "paid_amount >= 0",
+      "applies_to": [
+        "claims_lakehouse.silver.claim_payment.paid_amount"
+      ]
+    },
+    {
+      "rule_id": "DQ-105",
+      "name": "Reserve amount is non negative",
+      "dimension": "validity",
+      "expression": "reserve_amount >= 0",
+      "applies_to": [
+        "claims_lakehouse.silver.claim_reserve.reserve_amount"
+      ]
+    },
+    {
+      "rule_id": "DQ-106",
+      "name": "Claim identifier is unique",
+      "dimension": "uniqueness",
+      "expression": "count(*) = count(DISTINCT claim_id)",
+      "applies_to": [
+        "claims_lakehouse.silver.claim_header.claim_id"
+      ]
+    },
+    {
+      "rule_id": "DQ-107",
+      "name": "Eligibility ends after it starts",
+      "dimension": "consistency",
+      "expression": "ELIGIBILITY_END_DATE >= ELIGIBILITY_START_DATE",
+      "applies_to": [
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.ELIGIBILITY_START_DATE",
+        "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.ELIGIBILITY_END_DATE"
+      ]
+    },
+    {
+      "rule_id": "DQ-108",
+      "name": "Procedure code is a D followed by four digits",
+      "dimension": "validity",
+      "expression": "procedure_code RLIKE '^D[0-9]{4}$'",
+      "applies_to": [
+        "claims_lakehouse.silver.dental_claim_line.procedure_code"
+      ]
+    },
+    {
+      "rule_id": "DQ-109",
+      "name": "Earned premium is non negative",
+      "dimension": "accuracy",
+      "expression": "EARNED_PREMIUM_AMOUNT >= 0",
+      "applies_to": [
+        "FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT"
+      ]
+    },
+    {
+      "rule_id": "DQ-110",
+      "name": "Claim header loaded within one day of report",
+      "dimension": "timeliness",
+      "expression": "datediff(load_date, reported_date) <= 1",
+      "applies_to": [
+        "claims_lakehouse.silver.claim_header.reported_date"
+      ]
+    }
+  ],
+  "data_products": [
+    {
+      "data_product_id": "DP-01",
+      "name": "Book of Business",
+      "steward_email": "marcus.delgado@example-insurer.com",
+      "output_tables": [
+        "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS"
+      ],
+      "covered_claim_ids": [],
+      "description": "Policy counts and written premium by product, policy year and state."
+    },
+    {
+      "data_product_id": "DP-02",
+      "name": "Claims Experience",
+      "steward_email": "grace.holloway@example-insurer.com",
+      "output_tables": [
+        "claims_lakehouse.gold.claims_experience"
+      ],
+      "covered_claim_ids": [
+        "CLM-200001",
+        "CLM-200002",
+        "CLM-200003",
+        "CLM-200004",
+        "CLM-200005",
+        "CLM-200006",
+        "CLM-200007",
+        "CLM-200008",
+        "CLM-200009",
+        "CLM-200010",
+        "CLM-200011",
+        "CLM-200012",
+        "CLM-200013",
+        "CLM-200014",
+        "CLM-200015",
+        "CLM-200016",
+        "CLM-200017",
+        "CLM-200018",
+        "CLM-200019",
+        "CLM-200020",
+        "CLM-200021",
+        "CLM-200022",
+        "CLM-200023",
+        "CLM-200024",
+        "CLM-200025",
+        "CLM-200026"
+      ],
+      "description": "Claim counts, paid and incurred losses by line of business and accident year."
+    },
+    {
+      "data_product_id": "DP-03",
+      "name": "Claim Triage Queue",
+      "steward_email": "ravi.menon@example-insurer.com",
+      "output_tables": [
+        "claims_lakehouse.gold.claim_triage_queue"
+      ],
+      "covered_claim_ids": [
+        "CLM-200003",
+        "CLM-200006",
+        "CLM-200008",
+        "CLM-200009",
+        "CLM-200011",
+        "CLM-200016",
+        "CLM-200017",
+        "CLM-200020",
+        "CLM-200026"
+      ],
+      "description": "Open property and casualty claims with the work queue and triage rule that routed them."
+    },
+    {
+      "data_product_id": "DP-04",
+      "name": "Dental Utilization",
+      "steward_email": "selam.gebru@example-insurer.com",
+      "output_tables": [
+        "claims_lakehouse.gold.dental_utilization"
+      ],
+      "covered_claim_ids": [
+        "CLM-200027",
+        "CLM-200028",
+        "CLM-200029",
+        "CLM-200030",
+        "CLM-200031",
+        "CLM-200032"
+      ],
+      "description": "Dental claim lines, members and paid amounts by procedure category and service year."
+    },
+    {
+      "data_product_id": "DP-05",
+      "name": "Loss Ratio by Product",
+      "steward_email": "owen.fitzgerald@example-insurer.com",
+      "output_tables": [
+        "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT"
+      ],
+      "covered_claim_ids": [
+        "CLM-200001",
+        "CLM-200003",
+        "CLM-200004",
+        "CLM-200006",
+        "CLM-200007",
+        "CLM-200008",
+        "CLM-200009",
+        "CLM-200010",
+        "CLM-200011",
+        "CLM-200012",
+        "CLM-200013",
+        "CLM-200014",
+        "CLM-200015",
+        "CLM-200016",
+        "CLM-200017",
+        "CLM-200018",
+        "CLM-200019",
+        "CLM-200020",
+        "CLM-200021",
+        "CLM-200022",
+        "CLM-200023",
+        "CLM-200025",
+        "CLM-200026",
+        "CLM-200027",
+        "CLM-200028",
+        "CLM-200029",
+        "CLM-200030",
+        "CLM-200031",
+        "CLM-200032"
+      ],
+      "description": "Incurred losses, earned premium and loss ratio by product and accounting period."
+    },
+    {
+      "data_product_id": "DP-06",
+      "name": "Provider Network Adequacy",
+      "steward_email": "",
+      "output_tables": [
+        "DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY"
+      ],
+      "covered_claim_ids": [],
+      "description": "Dental providers and members by network, county and specialty."
+    }
+  ]
+}

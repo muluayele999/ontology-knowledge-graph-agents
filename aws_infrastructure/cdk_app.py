@@ -12,6 +12,8 @@ the synth test uses.
 EXPECTED INPUTS
     knowledge_graph_library/, aws_infrastructure/grounded_agent_lambda/
     AWS account and region from the CDK environment (CDK_DEFAULT_ACCOUNT, CDK_DEFAULT_REGION)
+    The domain to serve: CDK context domain (cdk deploy -c domain=insurance) or OKGA_DOMAIN;
+    pharma when neither is set
 
 EXPECTED OUTPUTS
     aws_infrastructure/build/lambda_package/ and a synthesized cloud assembly in aws_infrastructure/cdk.out
@@ -34,10 +36,12 @@ from pathlib import Path
 INFRASTRUCTURE_FOLDER = Path(__file__).resolve().parent
 REPOSITORY_ROOT = INFRASTRUCTURE_FOLDER.parent
 sys.path.insert(0, str(INFRASTRUCTURE_FOLDER))
+sys.path.insert(0, str(REPOSITORY_ROOT))
 
 import aws_cdk as cdk
 
 from knowledge_graph_infrastructure_stack import KnowledgeGraphInfrastructureStack
+from knowledge_graph_library.domain_packs import load_domain_pack
 
 LAMBDA_DEPENDENCIES = ["rdflib==7.6.0", "requests==2.34.2"]
 
@@ -60,9 +64,11 @@ def build_app(output_folder: str | None = None) -> cdk.App:
     app = cdk.App(outdir=output_folder) if output_folder else cdk.App()
     package = prepare_lambda_package(INFRASTRUCTURE_FOLDER / "build" / "lambda_package",
                                      os.environ.get("OKGA_SKIP_LAMBDA_DEPENDENCIES") != "1")
+    pack = load_domain_pack(app.node.try_get_context("domain") or os.environ.get("OKGA_DOMAIN", "pharma"))
     KnowledgeGraphInfrastructureStack(
         app, "OntologyKnowledgeGraphAgentsStack", lambda_package_folder=package,
         tool_schema_file=INFRASTRUCTURE_FOLDER / "agentcore_gateway_tool_schema.json",
+        domain_key=pack.key, domain_scope_sentence=pack.agent_scope_sentence,
         env=cdk.Environment(account=os.environ.get("CDK_DEFAULT_ACCOUNT"), region=os.environ.get("CDK_DEFAULT_REGION")))
     return app
 

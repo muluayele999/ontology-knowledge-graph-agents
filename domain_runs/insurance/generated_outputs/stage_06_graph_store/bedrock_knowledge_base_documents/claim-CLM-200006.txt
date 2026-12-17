@@ -1,0 +1,1 @@
+Claim CLM-200006 against policy POL-100012, line of business Personal Auto, coverage PA-BI, accident year 2025, status Open. Routed to work queue Special Investigations Unit by triage rule Late reported claim.

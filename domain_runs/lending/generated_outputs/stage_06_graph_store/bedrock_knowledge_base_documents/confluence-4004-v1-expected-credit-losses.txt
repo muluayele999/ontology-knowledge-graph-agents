@@ -1,0 +1,1 @@
+Glossary page Finance and Allowance Glossary version 1 (current). Term: Expected Credit Losses. Definition: Lifetime expected loss on a portfolio segment under the expected credit loss method. Synonyms: ECL. Steward: Michael Brennan. Physical columns: RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT.

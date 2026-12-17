@@ -1,0 +1,4 @@
+cluster_a_labels,cluster_b_labels,similarity_score,decision,decided_by,rationale
+expected credit losses,expected credit loss,0.876,accept,P04,Same measure. The finance page uses the plural form.
+loan amount; principal amount,exposure amount,0.489,pending,,
+loan amount; principal amount,loan count,0.475,reject,P02,An amount of credit on one loan and a count of loans are different concepts.

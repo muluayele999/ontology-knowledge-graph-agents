@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/glossary/confluence-3001,BusinessGlossary,https://data.example.org/okga/glossary/confluence-3001,Claims Data Glossary
+https://data.example.org/okga/glossary/confluence-3002,BusinessGlossary,https://data.example.org/okga/glossary/confluence-3002,Policy and Underwriting Glossary
+https://data.example.org/okga/glossary/confluence-3003,BusinessGlossary,https://data.example.org/okga/glossary/confluence-3003,Finance and Actuarial Glossary
+https://data.example.org/okga/glossary/confluence-3004,BusinessGlossary,https://data.example.org/okga/glossary/confluence-3004,Dental Benefits Glossary
+https://data.example.org/okga/glossary/idmc-business-glossary,BusinessGlossary,https://data.example.org/okga/glossary/idmc-business-glossary,IDMC business glossary

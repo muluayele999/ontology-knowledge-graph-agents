@@ -5,6 +5,9 @@
 
 random_seed: 20261215
 
+# pharma | insurance | lending                (OKGA_DOMAIN, or --domain on any stage script)
+domain: pharma
+
 # deterministic | ollama | bedrock            (OKGA_LANGUAGE_MODEL_PROVIDER)
 language_model_provider: deterministic
 

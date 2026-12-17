@@ -1,0 +1,7 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/data-product/DP-01,DataProduct,https://data.example.org/okga/data-product/DP-01,Book of Business
+https://data.example.org/okga/data-product/DP-02,DataProduct,https://data.example.org/okga/data-product/DP-02,Claims Experience
+https://data.example.org/okga/data-product/DP-03,DataProduct,https://data.example.org/okga/data-product/DP-03,Claim Triage Queue
+https://data.example.org/okga/data-product/DP-04,DataProduct,https://data.example.org/okga/data-product/DP-04,Dental Utilization
+https://data.example.org/okga/data-product/DP-05,DataProduct,https://data.example.org/okga/data-product/DP-05,Loss Ratio by Product
+https://data.example.org/okga/data-product/DP-06,DataProduct,https://data.example.org/okga/data-product/DP-06,Provider Network Adequacy

@@ -1,0 +1,78 @@
+# Loan servicing reference extract to the lending domain module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Origination year, principal, term and status thresholds are mapped as xsd:integer.
+# Mapping them as plain strings silently breaks numeric filters (see troubleshooting case TC08).
+
+named_graph: loan_servicing_reference
+source_system_name: LOAN_SERVICING
+
+mappings:
+  - mapping_name: portfolios
+    source: {file: input_data/source_exports/loan_servicing_reference/portfolios.csv, format: csv}
+    rules:
+      - subject: "portfolio/{PORTFOLIO_CODE}"
+        classes: [lend:Portfolio]
+        properties:
+          - {predicate: rdfs:label, literal: "{PORTFOLIO_NAME}"}
+          - {predicate: okg:identifier, literal: "{PORTFOLIO_CODE}"}
+
+  - mapping_name: loan_products
+    source: {file: input_data/source_exports/loan_servicing_reference/loan_products.csv, format: csv}
+    rules:
+      - subject: "loan-product/{PRODUCT_CODE}"
+        classes: [lend:LoanProduct]
+        properties:
+          - {predicate: rdfs:label, literal: "{PRODUCT_NAME}"}
+          - {predicate: skos:altLabel, literal: "{PRODUCT_CODE}"}
+          - {predicate: okg:identifier, literal: "{PRODUCT_CODE}"}
+          - {predicate: lend:productInPortfolio, object: "portfolio/{PORTFOLIO_CODE}"}
+
+  - mapping_name: risk_grades
+    source: {file: input_data/source_exports/loan_servicing_reference/risk_grades.csv, format: csv}
+    rules:
+      - subject: "risk-grade/{RISK_GRADE}"
+        classes: [lend:RiskGrade]
+        properties:
+          - {predicate: rdfs:label, literal: "{RISK_GRADE_NAME}"}
+          - {predicate: okg:identifier, literal: "{RISK_GRADE}"}
+          - {predicate: lend:probabilityOfDefaultCeiling, literal: "{PD_CEILING}", datatype: xsd:decimal}
+
+  - mapping_name: delinquency_statuses
+    source: {file: input_data/source_exports/loan_servicing_reference/delinquency_statuses.csv, format: csv}
+    rules:
+      - subject: "delinquency-status/{STATUS_CODE}"
+        classes: [lend:DelinquencyStatus]
+        properties:
+          - {predicate: rdfs:label, literal: "{STATUS_NAME}"}
+          - {predicate: okg:identifier, literal: "{STATUS_CODE}"}
+          - {predicate: lend:minimumDaysPastDue, literal: "{MINIMUM_DAYS_PAST_DUE}", datatype: xsd:integer}
+
+  - mapping_name: applications
+    source: {file: input_data/source_exports/loan_servicing_reference/applications.csv, format: csv}
+    rules:
+      - subject: "loan-application/{APPLICATION_ID}"
+        classes: [lend:LoanApplication]
+        properties:
+          - {predicate: rdfs:label, literal: "{APPLICATION_ID}"}
+          - {predicate: okg:identifier, literal: "{APPLICATION_ID}"}
+          - {predicate: lend:applicationForProduct, object: "loan-product/{PRODUCT_CODE}"}
+          - {predicate: lend:submittedYear, literal: "{SUBMITTED_YEAR}", datatype: xsd:integer}
+          - {predicate: lend:applicationDecision, literal: "{DECISION}"}
+
+  - mapping_name: loans
+    source: {file: input_data/source_exports/loan_servicing_reference/loans.csv, format: csv}
+    rules:
+      - subject: "loan/{LOAN_ID}"
+        classes: [lend:Loan]
+        properties:
+          - {predicate: rdfs:label, literal: "{LOAN_ID}"}
+          - {predicate: okg:identifier, literal: "{LOAN_ID}"}
+          - {predicate: lend:originatedFromApplication, object: "loan-application/{APPLICATION_ID}"}
+          - {predicate: lend:loanOfProduct, object: "loan-product/{PRODUCT_CODE}"}
+          - {predicate: lend:loanInPortfolio, object: "portfolio/{PORTFOLIO_CODE}"}
+          - {predicate: lend:originationYear, literal: "{ORIGINATION_YEAR}", datatype: xsd:integer}
+          - {predicate: lend:principalAmount, literal: "{PRINCIPAL_AMOUNT}", datatype: xsd:integer}
+          - {predicate: lend:termMonths, literal: "{TERM_MONTHS}", datatype: xsd:integer}
+          - {predicate: lend:assignedRiskGrade, object: "risk-grade/{RISK_GRADE}"}
+          - {predicate: lend:currentDelinquencyStatus, object: "delinquency-status/{DELINQUENCY_STATUS_CODE}"}

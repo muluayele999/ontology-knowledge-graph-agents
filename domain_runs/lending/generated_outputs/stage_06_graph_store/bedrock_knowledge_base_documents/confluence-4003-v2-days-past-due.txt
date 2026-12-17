@@ -1,0 +1,1 @@
+Glossary page Credit Risk Glossary version 2 (current). Term: Days Past Due. Definition: Number of days since the last payment was received. Synonyms: none. Steward: Priyanka Shah. Physical columns: none.

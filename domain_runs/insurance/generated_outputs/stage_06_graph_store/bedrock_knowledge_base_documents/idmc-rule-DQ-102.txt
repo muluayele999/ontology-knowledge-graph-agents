@@ -1,0 +1,1 @@
+Data quality rule DQ-102 Policy year within plausible range (validity) applies to POLICY_DB.CURATED.POLICY.POLICY_YEAR.

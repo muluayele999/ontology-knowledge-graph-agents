@@ -1,0 +1,5 @@
+TRIAGE_RULE_ID,RULE_NAME,WORK_QUEUE_CODE,PRIORITY,EXPRESSION
+TR-01,Late reported claim,WQ-SIU,1,report_lag_days > 30
+TR-02,High reserve claim,WQ-LARGE,2,reserve_band = 'HIGH'
+TR-03,Liability coverage claim,WQ-COMPLEX,3,coverage_type is a liability coverage
+TR-04,Default fast track,WQ-FAST,4,no earlier rule matched

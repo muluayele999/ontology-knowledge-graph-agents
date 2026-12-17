@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 4 (current). Term: Claim ID. Definition: Identifier the claim system assigns to a reported claim. Synonyms: Claim Number. Steward: Grace Holloway. Physical columns: claims_lakehouse.silver.claim_header.claim_id.

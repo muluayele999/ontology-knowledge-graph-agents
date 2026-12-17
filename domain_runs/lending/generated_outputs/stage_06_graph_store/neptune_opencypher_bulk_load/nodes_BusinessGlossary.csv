@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/glossary/confluence-4001,BusinessGlossary,https://data.example.org/okga/glossary/confluence-4001,Origination Glossary
+https://data.example.org/okga/glossary/confluence-4002,BusinessGlossary,https://data.example.org/okga/glossary/confluence-4002,Servicing and Collections Glossary
+https://data.example.org/okga/glossary/confluence-4003,BusinessGlossary,https://data.example.org/okga/glossary/confluence-4003,Credit Risk Glossary
+https://data.example.org/okga/glossary/confluence-4004,BusinessGlossary,https://data.example.org/okga/glossary/confluence-4004,Finance and Allowance Glossary
+https://data.example.org/okga/glossary/idmc-business-glossary,BusinessGlossary,https://data.example.org/okga/glossary/idmc-business-glossary,IDMC business glossary

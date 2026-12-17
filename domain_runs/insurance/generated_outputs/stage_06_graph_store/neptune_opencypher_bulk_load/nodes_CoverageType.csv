@@ -1,0 +1,16 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/coverage-type/CA-LIAB,CoverageType,https://data.example.org/okga/coverage-type/CA-LIAB,Auto liability
+https://data.example.org/okga/coverage-type/CA-PHYS,CoverageType,https://data.example.org/okga/coverage-type/CA-PHYS,Physical damage
+https://data.example.org/okga/coverage-type/CP-BLDG,CoverageType,https://data.example.org/okga/coverage-type/CP-BLDG,Building
+https://data.example.org/okga/coverage-type/CP-LIAB,CoverageType,https://data.example.org/okga/coverage-type/CP-LIAB,General liability
+https://data.example.org/okga/coverage-type/GD-BASIC,CoverageType,https://data.example.org/okga/coverage-type/GD-BASIC,Basic restorative services
+https://data.example.org/okga/coverage-type/GD-MAJOR,CoverageType,https://data.example.org/okga/coverage-type/GD-MAJOR,Major restorative services
+https://data.example.org/okga/coverage-type/GD-PREV,CoverageType,https://data.example.org/okga/coverage-type/GD-PREV,Preventive services
+https://data.example.org/okga/coverage-type/HO-DWELL,CoverageType,https://data.example.org/okga/coverage-type/HO-DWELL,Dwelling
+https://data.example.org/okga/coverage-type/HO-LIAB,CoverageType,https://data.example.org/okga/coverage-type/HO-LIAB,Personal liability
+https://data.example.org/okga/coverage-type/HO-PERS,CoverageType,https://data.example.org/okga/coverage-type/HO-PERS,Personal property
+https://data.example.org/okga/coverage-type/PA-BI,CoverageType,https://data.example.org/okga/coverage-type/PA-BI,Bodily injury liability
+https://data.example.org/okga/coverage-type/PA-COLL,CoverageType,https://data.example.org/okga/coverage-type/PA-COLL,Collision
+https://data.example.org/okga/coverage-type/PA-COMP,CoverageType,https://data.example.org/okga/coverage-type/PA-COMP,Comprehensive
+https://data.example.org/okga/coverage-type/WC-IND,CoverageType,https://data.example.org/okga/coverage-type/WC-IND,Indemnity
+https://data.example.org/okga/coverage-type/WC-MED,CoverageType,https://data.example.org/okga/coverage-type/WC-MED,Medical

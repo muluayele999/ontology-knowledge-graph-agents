@@ -1,0 +1,1 @@
+IDMC integration task T06 Conform claim payments reads claims_lakehouse.bronze.claim_center_extract and writes claims_lakehouse.silver.claim_payment.

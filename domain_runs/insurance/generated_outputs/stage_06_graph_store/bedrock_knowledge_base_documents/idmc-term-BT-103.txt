@@ -1,0 +1,1 @@
+IDMC business term Policy Year (Policy). Term: Policy Year. Definition: Calendar year in which the policy term begins. Linked columns: POLICY_DB.CURATED.POLICY.POLICY_YEAR, POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.POLICY_YEAR.

@@ -1,0 +1,1 @@
+IDMC integration task T13 Charge-off reversal writeback reads RISK_DB.CURATED.CHARGE_OFF and writes SERVICING_DB.CURATED.LOAN.

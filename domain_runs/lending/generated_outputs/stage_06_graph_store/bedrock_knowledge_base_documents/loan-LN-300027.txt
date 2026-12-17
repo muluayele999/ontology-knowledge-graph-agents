@@ -1,0 +1,1 @@
+Loan LN-300027 from application APP-500039: product Used Auto Loan (AUTO-USED), portfolio Auto Loans. Originated in 2023. Principal 34000. Risk grade B. Delinquency status Performing.

@@ -1,0 +1,26 @@
+{
+  "domain": "insurance",
+  "graph_store_backend": "oxigraph",
+  "assembled_quads": 5065,
+  "loaded_quads": 5065,
+  "property_graph": {
+    "node_labels": 23,
+    "nodes": 606,
+    "edges": 1070
+  },
+  "parity_checks": 29,
+  "parity_matches": 29,
+  "jsonld_exports": [
+    {
+      "file": "ontology_core_and_domain_module.jsonld",
+      "triples": 326,
+      "round_trip_identical": true
+    },
+    {
+      "file": "data_product_catalog.jsonld",
+      "triples": 121,
+      "round_trip_identical": true
+    }
+  ],
+  "knowledge_base_documents": 198
+}

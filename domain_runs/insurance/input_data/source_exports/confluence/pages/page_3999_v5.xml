@@ -1,0 +1,1 @@
+<h1>Legacy Claims Warehouse Notes</h1><p>The CLAIMS_DW.FACT_CLAIM table held one row per claim and reserve change until the lakehouse migration. Loss ratios were computed in a spreadsheet from CLAIMS_DW.AGG_LOSS. The warehouse was retired after the claims lakehouse went live.</p>

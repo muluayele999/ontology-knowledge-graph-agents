@@ -17,8 +17,8 @@ Event shapes
         {"operation": "load_status", "load_id": "..."}
 
 EXPECTED INPUTS
-    Environment: OKGA_NEPTUNE_ENDPOINT, OKGA_NEPTUNE_PORT, OKGA_NEPTUNE_REGION,
-    OKGA_NEPTUNE_LOADER_ROLE_ARN. OKGA_GRAPH_STORE_BACKEND=oxigraph with
+    Environment: OKGA_DOMAIN (pharma, insurance or lending), OKGA_NEPTUNE_ENDPOINT,
+    OKGA_NEPTUNE_PORT, OKGA_NEPTUNE_REGION, OKGA_NEPTUNE_LOADER_ROLE_ARN. OKGA_GRAPH_STORE_BACKEND=oxigraph with
     OKGA_LOCAL_STORE_FOLDER runs it against a local store, which the tests use.
 
 EXPECTED OUTPUTS
@@ -36,6 +36,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from knowledge_graph_library.domain_packs import load_domain_pack
 from knowledge_graph_library.graph_store_adapters import NeptuneSparqlStore, OxigraphLocalStore
 from knowledge_graph_library.grounded_answer_agent import GroundedAnswerAgent, template_catalog
 from knowledge_graph_library.language_model_adapters import DeterministicStandIn
@@ -56,10 +57,15 @@ def _store():
     return _STORE
 
 
+def _pack():
+    return load_domain_pack(os.environ.get("OKGA_DOMAIN", "pharma"))
+
+
 def _agent():
     global _AGENT
     if _AGENT is None:
-        _AGENT = GroundedAnswerAgent(_store(), DeterministicStandIn())
+        pack = _pack()
+        _AGENT = GroundedAnswerAgent(_store(), DeterministicStandIn(pack.routing_rules), pack)
     return _AGENT
 
 
@@ -84,7 +90,7 @@ def handler(event, context=None):
     if operation == "load_status":
         return _store().signed_request("GET", f"/loader/{event['load_id']}?details=true&errors=true", None, {})
     if _gateway_tool_name(context) == "list_competency_templates" or operation == "list_templates":
-        return {"templates": template_catalog()}
+        return {"templates": template_catalog(_pack())}
     if "question" in event:
         return answer_payload(event["question"])
     return {"error": "expected a question, or an operation of ask, bulk_load, load_status or list_templates"}

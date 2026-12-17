@@ -1,0 +1,10 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.CURATED,ORIGINATION_DB.CURATED
+https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.PRODUCT,ORIGINATION_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.RAW,DatabaseSchema,https://data.example.org/okga/warehouse/schema/ORIGINATION_DB.RAW,ORIGINATION_DB.RAW
+https://data.example.org/okga/warehouse/schema/RISK_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/RISK_DB.CURATED,RISK_DB.CURATED
+https://data.example.org/okga/warehouse/schema/RISK_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/RISK_DB.PRODUCT,RISK_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/RISK_DB.RAW,DatabaseSchema,https://data.example.org/okga/warehouse/schema/RISK_DB.RAW,RISK_DB.RAW
+https://data.example.org/okga/warehouse/schema/SERVICING_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/SERVICING_DB.CURATED,SERVICING_DB.CURATED
+https://data.example.org/okga/warehouse/schema/SERVICING_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/SERVICING_DB.PRODUCT,SERVICING_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/SERVICING_DB.RAW,DatabaseSchema,https://data.example.org/okga/warehouse/schema/SERVICING_DB.RAW,SERVICING_DB.RAW

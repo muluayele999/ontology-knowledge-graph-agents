@@ -1,0 +1,77 @@
+{
+  "answers_tested": 35,
+  "unmodified_rejected": 0,
+  "fabricated_claim_rejected": 35,
+  "fabricated_mention_rejected": 35,
+  "examples": [
+    {
+      "question_id": "Q001",
+      "fabricated_text": "Steward of Origination Funnel: Hannah Whitaker. Also Daniel Osei.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-01",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/daniel.osei%40example-bank.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Daniel Osei"
+        ],
+        "unsupported_mentions": [
+          "Daniel Osei"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q002",
+      "fabricated_text": "Steward of Collections Worklist: Lucia Moreno. Also Daniel Osei.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-03",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/daniel.osei%40example-bank.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Daniel Osei"
+        ],
+        "unsupported_mentions": [
+          "Daniel Osei"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q003",
+      "fabricated_text": "Steward of Credit Loss Forecast: Michael Brennan. Also Daniel Osei.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-04",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/daniel.osei%40example-bank.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Daniel Osei"
+        ],
+        "unsupported_mentions": [
+          "Daniel Osei"
+        ],
+        "unsupported_quotations": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "domain": "insurance",
+  "questions": 47,
+  "competency_questions": 12,
+  "arms": {
+    "curated_graph_templates": {
+      "questions": 47,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "vector_retrieval": {
+      "questions": 47,
+      "exact_match_rate": 0.3404,
+      "mean_precision": 0.5116,
+      "mean_recall": 0.7199
+    }
+  },
+  "not_run": {
+    "text_to_sparql": "needs language_model_provider ollama or bedrock",
+    "managed_graphrag": "needs bedrock.knowledge_base_id (Bedrock Knowledge Base with Neptune Analytics GraphRAG)"
+  },
+  "checker_sensitivity": {
+    "answers_tested": 38,
+    "unmodified_rejected": 0,
+    "fabricated_claim_rejected": 38,
+    "fabricated_mention_rejected": 38
+  }
+}

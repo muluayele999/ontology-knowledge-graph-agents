@@ -1,0 +1,1 @@
+Written by the pipeline stages: one workspace per domain (pharma, insurance, lending), each with input_data/ and generated_outputs/. Every workspace is rebuilt from the fixed seed by `python pipeline_stages/run_all_pipeline_stages.py --domain <domain>`. See the repository README.

@@ -1,0 +1,27 @@
+[
+  {
+    "rule_id": "R01_table_lineage_from_integration_tasks",
+    "description": "A task that reads table A and writes table B means A feeds B.",
+    "new_triples": 24
+  },
+  {
+    "rule_id": "R02_inverse_of_feeds",
+    "description": "okg:derivedFromTable is the inverse of okg:feeds.",
+    "new_triples": 24
+  },
+  {
+    "rule_id": "R03_inverse_of_has_column",
+    "description": "okg:columnOf is the inverse of okg:hasColumn.",
+    "new_triples": 90
+  },
+  {
+    "rule_id": "R04_superclass_typing",
+    "description": "Type instances with the named superclasses of their asserted classes inside the project and reused vocabularies.",
+    "new_triples": 376
+  },
+  {
+    "rule_id": "R05_provenance_derivation",
+    "description": "Lineage and definition sources are also expressed as prov:wasDerivedFrom for PROV-O consumers.",
+    "new_triples": 42
+  }
+]

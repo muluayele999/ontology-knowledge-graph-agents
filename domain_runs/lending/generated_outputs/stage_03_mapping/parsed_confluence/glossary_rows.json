@@ -1,0 +1,303 @@
+[
+  {
+    "source_term_key": "confluence:4001:Application ID",
+    "term_slug": "application-id",
+    "page_id": "4001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Application ID",
+    "definition": "Identifier the origination system assigns to a credit application.",
+    "synonyms": [],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": [
+      "ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4001:Origination Date",
+    "term_slug": "origination-date",
+    "page_id": "4001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Origination Date",
+    "definition": "Date the promissory note was signed by the borrower.",
+    "synonyms": [
+      "Note Date"
+    ],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": [
+      "ORIGINATION_DB.CURATED.LOAN.ORIGINATION_DATE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4001:Loan Amount",
+    "term_slug": "loan-amount",
+    "page_id": "4001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Loan Amount",
+    "definition": "Amount of credit advanced to the borrower at origination.",
+    "synonyms": [
+      "Principal Amount",
+      "Original Principal"
+    ],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": [
+      "ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4001:Bureau Score",
+    "term_slug": "bureau-score",
+    "page_id": "4001",
+    "page_version": 3,
+    "page_status": "current",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Bureau Score",
+    "definition": "Bureau score of the applicant at the time of application.",
+    "synonyms": [
+      "Credit Score"
+    ],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": [
+      "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4001v2:Origination Date",
+    "term_slug": "origination-date",
+    "page_id": "4001",
+    "page_version": 2,
+    "page_status": "historical",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Origination Date",
+    "definition": "Date the application was approved.",
+    "synonyms": [],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:4001v2:Loan Amount",
+    "term_slug": "loan-amount",
+    "page_id": "4001",
+    "page_version": 2,
+    "page_status": "historical",
+    "page_title": "Origination Glossary",
+    "glossary_domain": "Origination",
+    "term": "Loan Amount",
+    "definition": "Amount requested on the application.",
+    "synonyms": [],
+    "steward_email": "hannah.whitaker@example-bank.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:4002:Loan ID",
+    "term_slug": "loan-id",
+    "page_id": "4002",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Servicing and Collections Glossary",
+    "glossary_domain": "Servicing",
+    "term": "Loan ID",
+    "definition": "Identifier the servicing system assigns to a funded loan.",
+    "synonyms": [
+      "Loan Number"
+    ],
+    "steward_email": "daniel.osei@example-bank.com",
+    "physical_columns": [
+      "SERVICING_DB.CURATED.LOAN.LOAN_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4002:DPD",
+    "term_slug": "dpd",
+    "page_id": "4002",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Servicing and Collections Glossary",
+    "glossary_domain": "Servicing",
+    "term": "DPD",
+    "definition": "Number of days since the oldest unpaid scheduled payment was due.",
+    "synonyms": [
+      "Days Past Due",
+      "Days Delinquent"
+    ],
+    "steward_email": "daniel.osei@example-bank.com",
+    "physical_columns": [
+      "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4002:Unpaid Principal Balance",
+    "term_slug": "unpaid-principal-balance",
+    "page_id": "4002",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Servicing and Collections Glossary",
+    "glossary_domain": "Servicing",
+    "term": "Unpaid Principal Balance",
+    "definition": "Unpaid principal on the loan as of the latest servicing cycle.",
+    "synonyms": [
+      "UPB",
+      "Outstanding Principal Balance"
+    ],
+    "steward_email": "daniel.osei@example-bank.com",
+    "physical_columns": [
+      "SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4002:Collections Strategy",
+    "term_slug": "collections-strategy",
+    "page_id": "4002",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Servicing and Collections Glossary",
+    "glossary_domain": "Servicing",
+    "term": "Collections Strategy",
+    "definition": "Treatment path assigned to a delinquent loan by collections.",
+    "synonyms": [
+      "Treatment Path"
+    ],
+    "steward_email": "lucia.moreno@example-bank.com",
+    "physical_columns": [
+      "SERVICING_DB.CURATED.COLLECTIONS_CASE.STRATEGY_CODE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4002:Promise to Pay",
+    "term_slug": "promise-to-pay",
+    "page_id": "4002",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Servicing and Collections Glossary",
+    "glossary_domain": "Servicing",
+    "term": "Promise to Pay",
+    "definition": "Borrower commitment to pay a stated amount by a stated date, recorded by a collector.",
+    "synonyms": [],
+    "steward_email": "lucia.moreno@example-bank.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:4003:Days Past Due",
+    "term_slug": "days-past-due",
+    "page_id": "4003",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Credit Risk Glossary",
+    "glossary_domain": "Credit Risk",
+    "term": "Days Past Due",
+    "definition": "Number of days since the last payment was received.",
+    "synonyms": [],
+    "steward_email": "priyanka.shah@example-bank.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:4003:Risk Grade",
+    "term_slug": "risk-grade",
+    "page_id": "4003",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Credit Risk Glossary",
+    "glossary_domain": "Credit Risk",
+    "term": "Risk Grade",
+    "definition": "Internal credit grade from A to E assigned from the probability of default.",
+    "synonyms": [
+      "Credit Grade"
+    ],
+    "steward_email": "priyanka.shah@example-bank.com",
+    "physical_columns": [
+      "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.RISK_GRADE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4003:PD",
+    "term_slug": "pd",
+    "page_id": "4003",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Credit Risk Glossary",
+    "glossary_domain": "Credit Risk",
+    "term": "PD",
+    "definition": "Estimated likelihood that the loan defaults within twelve months.",
+    "synonyms": [
+      "Probability of Default"
+    ],
+    "steward_email": "priyanka.shah@example-bank.com",
+    "physical_columns": [
+      "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4003:Charge Off",
+    "term_slug": "charge-off",
+    "page_id": "4003",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Credit Risk Glossary",
+    "glossary_domain": "Credit Risk",
+    "term": "Charge Off",
+    "definition": "Removal of a loan balance from the books as uncollectible.",
+    "synonyms": [],
+    "steward_email": "priyanka.shah@example-bank.com",
+    "physical_columns": [
+      "RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4004:Origination Date",
+    "term_slug": "origination-date",
+    "page_id": "4004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Allowance Glossary",
+    "glossary_domain": "Finance",
+    "term": "Origination Date",
+    "definition": "Date the loan proceeds were disbursed to the borrower.",
+    "synonyms": [],
+    "steward_email": "michael.brennan@example-bank.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:4004:Expected Credit Losses",
+    "term_slug": "expected-credit-losses",
+    "page_id": "4004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Allowance Glossary",
+    "glossary_domain": "Finance",
+    "term": "Expected Credit Losses",
+    "definition": "Lifetime expected loss on a portfolio segment under the expected credit loss method.",
+    "synonyms": [
+      "ECL"
+    ],
+    "steward_email": "michael.brennan@example-bank.com",
+    "physical_columns": [
+      "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:4004:Exposure Amount",
+    "term_slug": "exposure-amount",
+    "page_id": "4004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Allowance Glossary",
+    "glossary_domain": "Finance",
+    "term": "Exposure Amount",
+    "definition": "Balance outstanding used as the exposure in the loss forecast.",
+    "synonyms": [],
+    "steward_email": "michael.brennan@example-bank.com",
+    "physical_columns": [
+      "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPOSURE_AMOUNT"
+    ]
+  }
+]

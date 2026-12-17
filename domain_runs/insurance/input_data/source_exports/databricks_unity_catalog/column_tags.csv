@@ -1,0 +1,6 @@
+catalog_name,schema_name,table_name,column_name,tag_name,tag_value
+claims_lakehouse,bronze,claim_center_extract,claimant_name,DATA_CLASSIFICATION,PERSONAL_DATA
+claims_lakehouse,silver,claim_header,claimant_name,DATA_CLASSIFICATION,PERSONAL_DATA
+claims_lakehouse,gold,claims_experience,incurred_amount,DATA_CLASSIFICATION,CONFIDENTIAL
+claims_lakehouse,gold,claim_triage_queue,claimant_name,DATA_CLASSIFICATION,PERSONAL_DATA
+claims_lakehouse,gold,dental_utilization,member_birth_date,DATA_CLASSIFICATION,PERSONAL_DATA

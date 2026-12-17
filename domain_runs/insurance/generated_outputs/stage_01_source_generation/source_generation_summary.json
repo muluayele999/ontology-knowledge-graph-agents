@@ -1,0 +1,15 @@
+{
+  "domain": "insurance",
+  "policies": 68,
+  "policy_coverages": 136,
+  "claims": 32,
+  "tables": 25,
+  "databricks_tables": 9,
+  "columns": 143,
+  "mapping_tasks": 18,
+  "business_terms": 14,
+  "data_quality_rules": 10,
+  "data_products": 6,
+  "confluence_pages": 12,
+  "evaluation_questions": 47
+}

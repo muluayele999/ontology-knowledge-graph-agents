@@ -1,0 +1,1 @@
+Data quality rule DQ-205 Origination year within plausible range (validity) applies to ORIGINATION_DB.CURATED.LOAN.ORIGINATION_YEAR.

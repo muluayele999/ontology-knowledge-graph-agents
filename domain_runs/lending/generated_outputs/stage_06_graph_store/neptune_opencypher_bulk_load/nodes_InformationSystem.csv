@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/system/CORE_SERVICING,InformationSystem,https://data.example.org/okga/system/CORE_SERVICING,CORE_SERVICING
+https://data.example.org/okga/system/CREDIT_BUREAU,InformationSystem,https://data.example.org/okga/system/CREDIT_BUREAU,CREDIT_BUREAU
+https://data.example.org/okga/system/LOAN_ORIGINATION,InformationSystem,https://data.example.org/okga/system/LOAN_ORIGINATION,LOAN_ORIGINATION
+https://data.example.org/okga/system/SNOWFLAKE,InformationSystem,https://data.example.org/okga/system/SNOWFLAKE,SNOWFLAKE

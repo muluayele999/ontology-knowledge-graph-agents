@@ -1,0 +1,1 @@
+IDMC business term Date of Loss (Claims). Term: Date of Loss. Definition: Date on which the insured event occurred. Linked columns: claims_lakehouse.silver.claim_header.loss_date.

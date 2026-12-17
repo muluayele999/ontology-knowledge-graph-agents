@@ -14,8 +14,8 @@ EXPECTED INPUTS
     <confluence export folder>/pages/page_<id>_v<version>.xml
 
 EXPECTED OUTPUTS
-    generated_outputs/stage_03_mapping/parsed_confluence/pages.json
-    generated_outputs/stage_03_mapping/parsed_confluence/glossary_rows.json
+    domain_runs/<domain>/generated_outputs/stage_03_mapping/parsed_confluence/pages.json
+    domain_runs/<domain>/generated_outputs/stage_03_mapping/parsed_confluence/glossary_rows.json
 
 HOW TO RUN
     Called by pipeline_stages/stage_03_map_sources_to_named_graphs.py.

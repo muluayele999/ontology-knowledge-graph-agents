@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/person/grace.holloway%40example-insurer.com,Person,https://data.example.org/okga/person/grace.holloway%40example-insurer.com,Grace Holloway
+https://data.example.org/okga/person/keisha.brooks%40example-insurer.com,Person,https://data.example.org/okga/person/keisha.brooks%40example-insurer.com,Keisha Brooks
+https://data.example.org/okga/person/marcus.delgado%40example-insurer.com,Person,https://data.example.org/okga/person/marcus.delgado%40example-insurer.com,Marcus Delgado
+https://data.example.org/okga/person/nadia.rahman%40example-insurer.com,Person,https://data.example.org/okga/person/nadia.rahman%40example-insurer.com,Nadia Rahman
+https://data.example.org/okga/person/owen.fitzgerald%40example-insurer.com,Person,https://data.example.org/okga/person/owen.fitzgerald%40example-insurer.com,Owen Fitzgerald
+https://data.example.org/okga/person/ravi.menon%40example-insurer.com,Person,https://data.example.org/okga/person/ravi.menon%40example-insurer.com,Ravi Menon
+https://data.example.org/okga/person/selam.gebru%40example-insurer.com,Person,https://data.example.org/okga/person/selam.gebru%40example-insurer.com,Selam Gebru
+https://data.example.org/okga/person/tomas.iversen%40example-insurer.com,Person,https://data.example.org/okga/person/tomas.iversen%40example-insurer.com,Tomas Iversen

@@ -22,11 +22,15 @@ Template fields
 EXPECTED INPUTS
     None. Pure data plus a fill function.
 
+Templates CQ01 to CQ06, CQ08 and CQ10 ask only about enterprise metadata and are defined
+here for every domain. Each domain pack adds its own templates (CQ07 and CQ09, and CQ12
+in the insurance pack) that reach into its ontology module.
+
 EXPECTED OUTPUTS
-    COMPETENCY_TEMPLATES dictionary and fill_sparql().
+    CompetencyTemplate, generic_competency_templates(), competency_templates_for(pack) and fill_sparql().
 
 HOW TO RUN
-    Imported by the agent, stage 2 coverage check, stage 6 parity check and the Lambda handler.
+    Imported by the agent, the domain packs, stage 2 coverage check, stage 6 parity check and the Lambda handler.
 
 Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
 """
@@ -36,9 +40,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from knowledge_graph_library.namespaces import SPARQL_PREFIX_BLOCK, instance_iri
+from knowledge_graph_library.namespaces import PROJECT_TERM_PATTERN, SPARQL_PREFIX_BLOCK, instance_iri
 
-PERSONAL_DATA_TAG_IRI = instance_iri("snowflake/tag/DATA_CLASSIFICATION/PERSONAL_DATA")
 CURRENT_DEFINITION_FILTER = """
         OPTIONAL { ?statement okg:statedIn ?page . ?page okg:pageStatus ?status . }
         FILTER (!BOUND(?status) || ?status = "current")"""
@@ -57,28 +60,30 @@ class CompetencyTemplate:
     opencypher: dict = field(default_factory=dict)
 
 
-COMPETENCY_TEMPLATES = {
-    "CQ01": CompetencyTemplate(
-        template_id="CQ01",
-        title="Steward of a data product",
-        slot_classes={"data_product": ["okg:DataProduct"]},
-        sparql="""
+def generic_competency_templates(personal_data_tag_iri: str) -> dict:
+    """Templates that ask only about enterprise metadata and so hold in every domain."""
+    return {
+        "CQ01": CompetencyTemplate(
+            template_id="CQ01",
+            title="Steward of a data product",
+            slot_classes={"data_product": ["okg:DataProduct"]},
+            sparql="""
 SELECT DISTINCT ?answer ?answerLabel ?product ?g1 WHERE {
     VALUES ?product { $data_product }
     GRAPH ?g1 { ?product okg:steward ?answer . }
     ?answer rdfs:label ?answerLabel .
 }""",
-        evidence_quads=[("?product", "okg:steward", "?answer", "?g1")],
-        claims=[("?product", "okg:steward", "?answer")],
-        answer_class="okg:Person",
-        opencypher={"okg:DataProduct":
-                    "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer"},
-    ),
-    "CQ02": CompetencyTemplate(
-        template_id="CQ02",
-        title="Tables upstream of a data product or table",
-        slot_classes={"target": ["okg:DataProduct", "okg:DatabaseTable"]},
-        sparql="""
+            evidence_quads=[("?product", "okg:steward", "?answer", "?g1")],
+            claims=[("?product", "okg:steward", "?answer")],
+            answer_class="okg:Person",
+            opencypher={"okg:DataProduct":
+                        "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer"},
+        ),
+        "CQ02": CompetencyTemplate(
+            template_id="CQ02",
+            title="Tables upstream of a data product or table",
+            slot_classes={"target": ["okg:DataProduct", "okg:DatabaseTable"]},
+            sparql="""
 SELECT DISTINCT ?answer ?answerLabel ?outputTable WHERE {
     VALUES ?target { $target }
     { ?target okg:outputPortTable ?outputTable . }
@@ -87,8 +92,8 @@ SELECT DISTINCT ?answer ?answerLabel ?outputTable WHERE {
     ?answer okg:feeds+ ?outputTable .
     ?answer rdfs:label ?answerLabel .
 }""",
-        evidence_quads=[],
-        extra_evidence="""
+            evidence_quads=[],
+            extra_evidence="""
 SELECT DISTINCT ?s ?p ?o ?g WHERE {
     VALUES ?target { $target }
     {
@@ -170,7 +175,7 @@ SELECT DISTINCT ?answer ?answerLabel ?term ?sourceTerm ?statement ?page ?g1 ?g2 
         sparql=f"""
 SELECT DISTINCT ?answer ?answerLabel ?product ?outputTable ?tag ?g1 ?g2 ?g3 WHERE {{
     VALUES ?product {{ $data_product }}
-    VALUES ?tag {{ <{PERSONAL_DATA_TAG_IRI}> }}
+    VALUES ?tag {{ <{personal_data_tag_iri}> }}
     GRAPH ?g1 {{ ?product okg:outputPortTable ?outputTable . }}
     GRAPH ?g2 {{ ?outputTable okg:hasColumn ?answer . }}
     GRAPH ?g3 {{ ?answer okg:hasClassificationTag ?tag . }}
@@ -207,26 +212,6 @@ SELECT DISTINCT ?answer ?answerLabel ?term ?sourceTerm ?g1 ?g2 WHERE {
         claims=[("?term", "skos:exactMatch", "?sourceTerm"), ("?answer", "okg:implementsTerm", "?sourceTerm")],
         answer_class="okg:TableColumn",
     ),
-    "CQ07": CompetencyTemplate(
-        template_id="CQ07",
-        title="Studies of a compound in a given phase",
-        slot_classes={"compound": ["pharma:Compound"], "phase": ["xsd:integer"]},
-        sparql="""
-SELECT DISTINCT ?answer ?answerLabel ?compound ?phase ?g1 ?g2 WHERE {
-    VALUES ?compound { $compound }
-    GRAPH ?g1 { ?answer pharma:investigatesCompound ?compound . }
-    GRAPH ?g2 { ?answer pharma:phaseNumber ?phase . }
-    FILTER (?phase = $phase)
-    ?answer rdfs:label ?answerLabel .
-}""",
-        evidence_quads=[("?answer", "pharma:investigatesCompound", "?compound", "?g1"),
-                        ("?answer", "pharma:phaseNumber", "?phase", "?g2")],
-        claims=[("?answer", "pharma:investigatesCompound", "?compound"), ("?answer", "pharma:phaseNumber", "?phase")],
-        answer_class="pharma:ClinicalStudy",
-        opencypher={"pharma:Compound":
-                    ("MATCH (s:ClinicalStudy)-[:investigatesCompound]->(c:Compound {iri: $iri}) "
-                     "WHERE s.phaseNumber = $phase RETURN DISTINCT s.name AS answer")},
-    ),
     "CQ08": CompetencyTemplate(
         template_id="CQ08",
         title="Data quality rules on the columns of a table",
@@ -242,25 +227,6 @@ SELECT DISTINCT ?answer ?answerLabel ?table ?column ?g1 ?g2 WHERE {
                         ("?answer", "okg:appliesToColumn", "?column", "?g2")],
         claims=[("?table", "okg:hasColumn", "?column"), ("?answer", "okg:appliesToColumn", "?column")],
         answer_class="okg:DataQualityRule",
-    ),
-    "CQ09": CompetencyTemplate(
-        template_id="CQ09",
-        title="Data products that carry data on studies in an indication",
-        slot_classes={"indication": ["pharma:Indication"]},
-        sparql="""
-SELECT DISTINCT ?answer ?answerLabel ?indication ?study ?g1 ?g2 WHERE {
-    VALUES ?indication { $indication }
-    GRAPH ?g1 { ?study pharma:targetsIndication ?indication . }
-    GRAPH ?g2 { ?answer pharma:containsDataOnStudy ?study . }
-    ?answer rdfs:label ?answerLabel .
-}""",
-        evidence_quads=[("?study", "pharma:targetsIndication", "?indication", "?g1"),
-                        ("?answer", "pharma:containsDataOnStudy", "?study", "?g2")],
-        claims=[("?study", "pharma:targetsIndication", "?indication"), ("?answer", "pharma:containsDataOnStudy", "?study")],
-        answer_class="okg:DataProduct",
-        opencypher={"pharma:Indication":
-                    ("MATCH (p:DataProduct)-[:containsDataOnStudy]->(s:ClinicalStudy)-[:targetsIndication]->"
-                     "(i:Indication {iri: $iri}) RETURN DISTINCT p.name AS answer")},
     ),
     "CQ10": CompetencyTemplate(
         template_id="CQ10",
@@ -292,7 +258,22 @@ SELECT DISTINCT ?answer ?answerLabel ?sourceTerm ?statement ?text ?g1 ?g2 ?g3 WH
         claims=[("?answer", "skos:exactMatch/okg:hasDefinitionStatement/okg:definitionText", "?text")],
         answer_class="okg:CanonicalBusinessTerm",
     ),
-}
+    }
+
+
+_TEMPLATES_BY_DOMAIN: dict = {}
+
+
+def competency_templates_for(pack) -> dict:
+    """Domain neutral templates plus the domain pack's own templates, ordered by template id."""
+    if pack.key not in _TEMPLATES_BY_DOMAIN:
+        merged = generic_competency_templates(instance_iri(pack.personal_data_tag_path))
+        overlap = set(merged) & set(pack.domain_templates)
+        if overlap:
+            raise ValueError(f"Domain pack {pack.key} redefines generic templates {sorted(overlap)}")
+        merged.update(pack.domain_templates)
+        _TEMPLATES_BY_DOMAIN[pack.key] = {key: merged[key] for key in sorted(merged)}
+    return _TEMPLATES_BY_DOMAIN[pack.key]
 
 IRI_SAFE_PATTERN = re.compile(r"^https?://[^\s<>\"{}|\\^`]+$")
 
@@ -319,4 +300,4 @@ def ontology_terms_used(template: CompetencyTemplate) -> set[str]:
     text = template.sparql + template.extra_evidence + " ".join(
         " ".join(claim) for claim in template.claims) + " " + " ".join(template.slot_classes.get(s, [""])[0]
                                                                        for s in template.slot_classes)
-    return set(re.findall(r"\b(?:okg|pharma):[A-Za-z]+\b", text))
+    return set(re.findall(PROJECT_TERM_PATTERN, text))

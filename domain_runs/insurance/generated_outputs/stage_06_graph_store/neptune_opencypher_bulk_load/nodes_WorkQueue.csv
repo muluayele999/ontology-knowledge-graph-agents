@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/work-queue/WQ-COMPLEX,WorkQueue,https://data.example.org/okga/work-queue/WQ-COMPLEX,Complex Liability
+https://data.example.org/okga/work-queue/WQ-FAST,WorkQueue,https://data.example.org/okga/work-queue/WQ-FAST,Fast Track
+https://data.example.org/okga/work-queue/WQ-LARGE,WorkQueue,https://data.example.org/okga/work-queue/WQ-LARGE,Large Loss
+https://data.example.org/okga/work-queue/WQ-SIU,WorkQueue,https://data.example.org/okga/work-queue/WQ-SIU,Special Investigations Unit

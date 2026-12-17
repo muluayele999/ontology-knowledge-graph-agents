@@ -1,0 +1,1 @@
+IDMC integration task T05 Conform claim headers from the claim system and the policy table reads claims_lakehouse.bronze.claim_center_extract, POLICY_DB.CURATED.POLICY and writes claims_lakehouse.silver.claim_header.

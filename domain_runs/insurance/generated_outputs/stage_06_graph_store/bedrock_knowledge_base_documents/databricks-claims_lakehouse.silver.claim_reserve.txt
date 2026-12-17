@@ -1,0 +1,1 @@
+Databricks Unity Catalog table claims_lakehouse.silver.claim_reserve. Conformed case reserve history. Columns: claims_lakehouse.silver.claim_reserve.claim_id STRING Claim identifier; claims_lakehouse.silver.claim_reserve.reserve_date DATE Reserve change date; claims_lakehouse.silver.claim_reserve.reserve_amount DECIMAL(14,2) Case reserve after the change.

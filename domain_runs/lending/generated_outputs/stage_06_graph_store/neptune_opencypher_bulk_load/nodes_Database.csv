@@ -1,0 +1,4 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/warehouse/database/ORIGINATION_DB,Database,https://data.example.org/okga/warehouse/database/ORIGINATION_DB,ORIGINATION_DB
+https://data.example.org/okga/warehouse/database/RISK_DB,Database,https://data.example.org/okga/warehouse/database/RISK_DB,RISK_DB
+https://data.example.org/okga/warehouse/database/SERVICING_DB,Database,https://data.example.org/okga/warehouse/database/SERVICING_DB,SERVICING_DB

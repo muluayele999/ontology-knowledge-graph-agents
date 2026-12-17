@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 4 (current). Term: Loss Date. Definition: Date on which the insured event occurred. Synonyms: Date of Loss, Accident Date. Steward: Grace Holloway. Physical columns: claims_lakehouse.silver.claim_header.loss_date.

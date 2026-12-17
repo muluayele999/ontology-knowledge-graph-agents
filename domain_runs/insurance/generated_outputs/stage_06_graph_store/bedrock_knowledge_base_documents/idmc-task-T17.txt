@@ -1,0 +1,1 @@
+IDMC integration task T17 Reserve true-up writeback reads claims_lakehouse.silver.claim_reserve and writes claims_lakehouse.bronze.claim_center_extract.

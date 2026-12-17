@@ -1,0 +1,6 @@
+STATUS_CODE,STATUS_NAME,MINIMUM_DAYS_PAST_DUE
+PERF,Performing,0
+DPD30,30 Days Past Due,30
+DPD60,60 Days Past Due,60
+DPD90,90 Days Past Due,90
+CO,Charged Off,180

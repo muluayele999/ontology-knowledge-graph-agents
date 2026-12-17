@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 4 (current). Term: Case Reserve. Definition: Amount set aside by the adjuster for the expected future payments on one claim. Synonyms: Reserve. Steward: Grace Holloway. Physical columns: claims_lakehouse.silver.claim_reserve.reserve_amount.

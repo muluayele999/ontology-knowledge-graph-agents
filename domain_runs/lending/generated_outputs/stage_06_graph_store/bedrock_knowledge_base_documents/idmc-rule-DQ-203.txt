@@ -1,0 +1,1 @@
+Data quality rule DQ-203 Delinquency status agrees with days past due (consistency) applies to SERVICING_DB.CURATED.LOAN.DELINQUENCY_STATUS_CODE, SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE.

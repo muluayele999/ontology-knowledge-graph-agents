@@ -1,0 +1,134 @@
+# Insurance policy, claims and dental benefits domain module (T-box)
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Imports the core ontology and adds the insurance entities that data products carry data
+# about: lines of business, products, coverage types, policies and their coverages, claims,
+# and the claim triage decision (work queues and the triage rules that route claims to them).
+# Property and casualty lines and group dental benefits share one module, because the
+# enterprise questions (who stewards it, where it flows, what it means) are the same.
+# The concepts follow common insurance usage. No ACORD model content is reproduced; a
+# production module would be aligned to the carrier's licensed ACORD model where it has one.
+
+@prefix ins:  <https://example.org/okga/ontology/insurance#> .
+@prefix okg:  <https://example.org/okga/ontology/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://example.org/okga/ontology/insurance>
+    a owl:Ontology ;
+    rdfs:label "Insurance policy, claims and dental benefits module" ;
+    owl:versionInfo "1.0.0" ;
+    owl:imports <https://example.org/okga/ontology/core> ;
+    dct:creator "Mulu Ayele" .
+
+# ---------- classes ----------
+ins:LineOfBusiness a owl:Class ;
+    rdfs:label "Line of business" ;
+    rdfs:comment "A class of insurance written and reported together, for example Personal Auto, Homeowners or Group Dental." .
+
+ins:InsuranceProduct a owl:Class ;
+    rdfs:label "Insurance product" ;
+    rdfs:comment "A filed product within one line of business, for example Homeowners HO-3 or Dental PPO Group." .
+
+ins:CoverageType a owl:Class ;
+    rdfs:label "Coverage type" ;
+    rdfs:comment "A coverage that a policy in a line of business can carry, for example collision or preventive dental services." .
+
+ins:Policy a owl:Class ;
+    rdfs:label "Policy" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A policy contract issued under one product for one policy year." .
+
+ins:PolicyCoverage a owl:Class ;
+    rdfs:label "Policy coverage" ;
+    rdfs:comment "N-ary node holding the limit and deductible of one coverage type on one policy." .
+
+ins:Claim a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A claim reported against a policy under one coverage type." .
+
+ins:WorkQueue a owl:Class ;
+    rdfs:label "Work queue" ;
+    rdfs:comment "A claims handling queue, for example Fast Track or Special Investigations Unit." .
+
+ins:TriageRule a owl:Class ;
+    rdfs:label "Triage rule" ;
+    rdfs:comment "A business rule that routes an open claim to one work queue. Routing decisions point at the rule that made them." .
+
+# ---------- object properties ----------
+ins:productInLineOfBusiness a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "product in line of business" ; rdfs:domain ins:InsuranceProduct ; rdfs:range ins:LineOfBusiness .
+
+ins:coverageTypeInLineOfBusiness a owl:ObjectProperty ;
+    rdfs:label "coverage type in line of business" ; rdfs:domain ins:CoverageType ; rdfs:range ins:LineOfBusiness .
+
+ins:policyOfProduct a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "policy of product" ; rdfs:domain ins:Policy ; rdfs:range ins:InsuranceProduct .
+
+ins:coverageOfPolicy a owl:ObjectProperty ;
+    rdfs:label "coverage of policy" ; rdfs:domain ins:PolicyCoverage ; rdfs:range ins:Policy .
+
+ins:coverageOfType a owl:ObjectProperty ;
+    rdfs:label "coverage of type" ; rdfs:domain ins:PolicyCoverage ; rdfs:range ins:CoverageType .
+
+ins:claimAgainstPolicy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "claim against policy" ; rdfs:domain ins:Claim ; rdfs:range ins:Policy .
+
+ins:claimUnderCoverageType a owl:ObjectProperty ;
+    rdfs:label "claim under coverage type" ; rdfs:domain ins:Claim ; rdfs:range ins:CoverageType .
+
+ins:claimUnderLineOfBusiness a owl:ObjectProperty ;
+    rdfs:label "claim under line of business" ; rdfs:domain ins:Claim ; rdfs:range ins:LineOfBusiness ;
+    rdfs:comment "Held directly on the claim because claims reporting is cut by line of business; it must agree with the line of the claim's policy product." .
+
+ins:routedToWorkQueue a owl:ObjectProperty ;
+    rdfs:label "routed to work queue" ; rdfs:domain ins:Claim ; rdfs:range ins:WorkQueue .
+
+ins:routedByTriageRule a owl:ObjectProperty ;
+    rdfs:label "routed by triage rule" ; rdfs:domain ins:Claim ; rdfs:range ins:TriageRule ;
+    rdfs:comment "Decision provenance: the rule that placed the claim in its work queue." .
+
+ins:triageRuleTargetsQueue a owl:ObjectProperty ;
+    rdfs:label "triage rule targets queue" ; rdfs:domain ins:TriageRule ; rdfs:range ins:WorkQueue .
+
+ins:containsDataOnClaim a owl:ObjectProperty ;
+    rdfs:label "contains data on claim" ; rdfs:domain okg:DataProduct ; rdfs:range ins:Claim ;
+    rdfs:comment "Bridge between the enterprise metadata core and the domain module." .
+
+# ---------- datatype properties ----------
+ins:policyYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "policy year" ; rdfs:domain ins:Policy ; rdfs:range xsd:integer .
+
+ins:policyStatus a owl:DatatypeProperty ;
+    rdfs:label "policy status" ; rdfs:range xsd:string .
+
+ins:policyState a owl:DatatypeProperty ;
+    rdfs:label "policy state" ; rdfs:range xsd:string .
+
+ins:limitAmount a owl:DatatypeProperty ;
+    rdfs:label "limit amount" ; rdfs:domain ins:PolicyCoverage ; rdfs:range xsd:integer .
+
+ins:deductibleAmount a owl:DatatypeProperty ;
+    rdfs:label "deductible amount" ; rdfs:domain ins:PolicyCoverage ; rdfs:range xsd:integer .
+
+ins:accidentYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "accident year" ; rdfs:domain ins:Claim ; rdfs:range xsd:integer .
+
+ins:claimStatus a owl:DatatypeProperty ;
+    rdfs:label "claim status" ; rdfs:range xsd:string .
+
+ins:reportLagDays a owl:DatatypeProperty ;
+    rdfs:label "report lag days" ; rdfs:domain ins:Claim ; rdfs:range xsd:integer .
+
+ins:reserveBand a owl:DatatypeProperty ;
+    rdfs:label "reserve band" ; rdfs:domain ins:Claim ; rdfs:range xsd:string .
+
+ins:triageRuleExpression a owl:DatatypeProperty ;
+    rdfs:label "triage rule expression" ; rdfs:domain ins:TriageRule ; rdfs:range xsd:string .
+
+ins:triageRulePriority a owl:DatatypeProperty ;
+    rdfs:label "triage rule priority" ; rdfs:domain ins:TriageRule ; rdfs:range xsd:integer .

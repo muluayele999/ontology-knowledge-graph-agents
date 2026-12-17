@@ -1,0 +1,1 @@
+IDMC integration task T04 Publish book of business reads POLICY_DB.CURATED.POLICY, POLICY_DB.CURATED.COVERAGE and writes POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.

@@ -1,0 +1,1 @@
+IDMC integration task T14 Publish dental utilization reads claims_lakehouse.silver.dental_claim_line, DENTAL_DB.CURATED.MEMBER_ELIGIBILITY and writes claims_lakehouse.gold.dental_utilization.

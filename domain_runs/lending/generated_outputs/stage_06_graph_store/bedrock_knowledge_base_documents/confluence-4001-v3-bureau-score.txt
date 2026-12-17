@@ -1,0 +1,1 @@
+Glossary page Origination Glossary version 3 (current). Term: Bureau Score. Definition: Bureau score of the applicant at the time of application. Synonyms: Credit Score. Steward: Hannah Whitaker. Physical columns: ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE.

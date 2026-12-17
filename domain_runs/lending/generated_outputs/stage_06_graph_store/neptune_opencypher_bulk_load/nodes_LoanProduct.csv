@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/loan-product/AUTO-NEW,LoanProduct,https://data.example.org/okga/loan-product/AUTO-NEW,New Auto Loan
+https://data.example.org/okga/loan-product/AUTO-USED,LoanProduct,https://data.example.org/okga/loan-product/AUTO-USED,Used Auto Loan
+https://data.example.org/okga/loan-product/CRE-TERM,LoanProduct,https://data.example.org/okga/loan-product/CRE-TERM,Commercial Real Estate Term Loan
+https://data.example.org/okga/loan-product/MTG-30,LoanProduct,https://data.example.org/okga/loan-product/MTG-30,30 Year Fixed Mortgage
+https://data.example.org/okga/loan-product/MTG-ARM,LoanProduct,https://data.example.org/okga/loan-product/MTG-ARM,Adjustable Rate Mortgage
+https://data.example.org/okga/loan-product/SBL-LOC,LoanProduct,https://data.example.org/okga/loan-product/SBL-LOC,Small Business Line of Credit
+https://data.example.org/okga/loan-product/SBL-TERM,LoanProduct,https://data.example.org/okga/loan-product/SBL-TERM,Small Business Term Loan
+https://data.example.org/okga/loan-product/STU-REFI,LoanProduct,https://data.example.org/okga/loan-product/STU-REFI,Student Loan Refinance

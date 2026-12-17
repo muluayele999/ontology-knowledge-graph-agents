@@ -1,0 +1,1 @@
+Claim CLM-200008 against policy POL-100016, line of business Personal Auto, coverage PA-BI, accident year 2025, status Open. Routed to work queue Complex Liability by triage rule Liability coverage claim.

@@ -1,0 +1,1 @@
+IDMC business term Outstanding Principal Balance (Servicing). Term: Outstanding Principal Balance. Definition: Unpaid principal on the loan as of the latest servicing cycle. Linked columns: SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE.

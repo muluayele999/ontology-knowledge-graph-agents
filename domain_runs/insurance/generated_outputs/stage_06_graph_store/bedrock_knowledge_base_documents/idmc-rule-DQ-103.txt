@@ -1,0 +1,1 @@
+Data quality rule DQ-103 Loss date on or before reported date (consistency) applies to claims_lakehouse.silver.claim_header.loss_date, claims_lakehouse.silver.claim_header.reported_date.

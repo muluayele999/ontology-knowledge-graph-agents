@@ -1,0 +1,57 @@
+table_catalog,table_schema,table_name,column_name,ordinal_position,data_type,is_nullable,comment
+claims_lakehouse,bronze,claim_center_extract,claim_number,1,STRING,YES,Claim number as held in the claim system
+claims_lakehouse,bronze,claim_center_extract,policy_number,2,STRING,YES,Policy number
+claims_lakehouse,bronze,claim_center_extract,loss_date_text,3,STRING,YES,Date of loss as free text
+claims_lakehouse,bronze,claim_center_extract,reported_date,4,DATE,YES,Date reported
+claims_lakehouse,bronze,claim_center_extract,claimant_name,5,STRING,YES,Claimant name
+claims_lakehouse,bronze,claim_center_extract,claim_status_text,6,STRING,YES,Claim status as free text
+claims_lakehouse,bronze,claim_center_extract,coverage_code,7,STRING,YES,Coverage code
+claims_lakehouse,bronze,claim_center_extract,load_ts,8,TIMESTAMP,YES,Load timestamp
+claims_lakehouse,bronze,dental_claim_line_extract,claim_id,1,STRING,YES,Dental claim identifier
+claims_lakehouse,bronze,dental_claim_line_extract,line_number,2,INT,YES,Claim line number
+claims_lakehouse,bronze,dental_claim_line_extract,member_id,3,STRING,YES,Member identifier
+claims_lakehouse,bronze,dental_claim_line_extract,provider_npi,4,STRING,YES,Rendering provider NPI
+claims_lakehouse,bronze,dental_claim_line_extract,procedure_code,5,STRING,YES,Dental procedure code
+claims_lakehouse,bronze,dental_claim_line_extract,tooth_number,6,STRING,YES,Tooth number
+claims_lakehouse,bronze,dental_claim_line_extract,service_date,7,DATE,YES,Date of service
+claims_lakehouse,bronze,dental_claim_line_extract,billed_amount,8,"DECIMAL(12,2)",YES,Billed amount
+claims_lakehouse,bronze,dental_claim_line_extract,load_ts,9,TIMESTAMP,YES,Load timestamp
+claims_lakehouse,silver,claim_header,claim_id,1,STRING,NO,Claim identifier
+claims_lakehouse,silver,claim_header,policy_id,2,STRING,YES,Policy identifier
+claims_lakehouse,silver,claim_header,loss_date,3,DATE,YES,Date of loss
+claims_lakehouse,silver,claim_header,reported_date,4,DATE,YES,Date reported
+claims_lakehouse,silver,claim_header,claimant_name,5,STRING,YES,Claimant name
+claims_lakehouse,silver,claim_header,claim_status,6,STRING,YES,Claim status
+claims_lakehouse,silver,claim_header,coverage_type_code,7,STRING,YES,Coverage type code
+claims_lakehouse,silver,claim_header,line_of_business_code,8,STRING,YES,Line of business code
+claims_lakehouse,silver,claim_payment,claim_id,1,STRING,YES,Claim identifier
+claims_lakehouse,silver,claim_payment,payment_date,2,DATE,YES,Payment date
+claims_lakehouse,silver,claim_payment,paid_amount,3,"DECIMAL(14,2)",YES,Amount paid
+claims_lakehouse,silver,claim_reserve,claim_id,1,STRING,YES,Claim identifier
+claims_lakehouse,silver,claim_reserve,reserve_date,2,DATE,YES,Reserve change date
+claims_lakehouse,silver,claim_reserve,reserve_amount,3,"DECIMAL(14,2)",YES,Case reserve after the change
+claims_lakehouse,silver,dental_claim_line,claim_id,1,STRING,YES,Dental claim identifier
+claims_lakehouse,silver,dental_claim_line,line_number,2,INT,YES,Claim line number
+claims_lakehouse,silver,dental_claim_line,member_id,3,STRING,YES,Member identifier
+claims_lakehouse,silver,dental_claim_line,provider_id,4,STRING,YES,Provider identifier
+claims_lakehouse,silver,dental_claim_line,procedure_code,5,STRING,YES,Dental procedure code
+claims_lakehouse,silver,dental_claim_line,tooth_number,6,STRING,YES,Tooth number
+claims_lakehouse,silver,dental_claim_line,service_date,7,DATE,YES,Date of service
+claims_lakehouse,silver,dental_claim_line,allowed_amount,8,"DECIMAL(12,2)",YES,Allowed amount
+claims_lakehouse,silver,dental_claim_line,paid_amount,9,"DECIMAL(12,2)",YES,Paid amount
+claims_lakehouse,gold,claims_experience,line_of_business_code,1,STRING,YES,Line of business code
+claims_lakehouse,gold,claims_experience,accident_year,2,INT,YES,Accident year
+claims_lakehouse,gold,claims_experience,claim_count,3,INT,YES,Number of claims
+claims_lakehouse,gold,claims_experience,paid_amount,4,"DECIMAL(16,2)",YES,Paid losses
+claims_lakehouse,gold,claims_experience,incurred_amount,5,"DECIMAL(16,2)",YES,Incurred losses
+claims_lakehouse,gold,claim_triage_queue,claim_id,1,STRING,YES,Claim identifier
+claims_lakehouse,gold,claim_triage_queue,work_queue_code,2,STRING,YES,Work queue the claim was routed to
+claims_lakehouse,gold,claim_triage_queue,triage_rule_id,3,STRING,YES,Triage rule that routed the claim
+claims_lakehouse,gold,claim_triage_queue,assigned_date,4,DATE,YES,Date the claim entered the queue
+claims_lakehouse,gold,claim_triage_queue,claimant_name,5,STRING,YES,Claimant name
+claims_lakehouse,gold,dental_utilization,procedure_category,1,STRING,YES,Procedure category
+claims_lakehouse,gold,dental_utilization,service_year,2,INT,YES,Year of service
+claims_lakehouse,gold,dental_utilization,member_count,3,INT,YES,Members with a claim line
+claims_lakehouse,gold,dental_utilization,claim_line_count,4,INT,YES,Claim lines
+claims_lakehouse,gold,dental_utilization,paid_amount,5,"DECIMAL(16,2)",YES,Paid amount
+claims_lakehouse,gold,dental_utilization,member_birth_date,6,DATE,YES,"Member birth date, kept for age banding"

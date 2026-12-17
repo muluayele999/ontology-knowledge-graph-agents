@@ -1,0 +1,1 @@
+IDMC integration task T09 Route open claims to triage work queues reads claims_lakehouse.silver.claim_header, claims_lakehouse.silver.claim_reserve, POLICY_DB.CURATED.UNDERWRITING_DECISION and writes claims_lakehouse.gold.claim_triage_queue.

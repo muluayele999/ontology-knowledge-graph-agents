@@ -1,0 +1,1 @@
+Glossary page Origination Glossary version 3 (current). Term: Origination Date. Definition: Date the promissory note was signed by the borrower. Synonyms: Note Date. Steward: Hannah Whitaker. Physical columns: ORIGINATION_DB.CURATED.LOAN.ORIGINATION_DATE.

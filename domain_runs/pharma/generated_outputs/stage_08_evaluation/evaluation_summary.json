@@ -1,0 +1,29 @@
+{
+  "domain": "pharma",
+  "questions": 43,
+  "competency_questions": 11,
+  "arms": {
+    "curated_graph_templates": {
+      "questions": 43,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "vector_retrieval": {
+      "questions": 43,
+      "exact_match_rate": 0.2326,
+      "mean_precision": 0.412,
+      "mean_recall": 0.6866
+    }
+  },
+  "not_run": {
+    "text_to_sparql": "needs language_model_provider ollama or bedrock",
+    "managed_graphrag": "needs bedrock.knowledge_base_id (Bedrock Knowledge Base with Neptune Analytics GraphRAG)"
+  },
+  "checker_sensitivity": {
+    "answers_tested": 33,
+    "unmodified_rejected": 0,
+    "fabricated_claim_rejected": 33,
+    "fabricated_mention_rejected": 33
+  }
+}

@@ -1,0 +1,1 @@
+IDMC integration task T05 Conform payments reads SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT and writes SERVICING_DB.CURATED.PAYMENT.

@@ -1,0 +1,10 @@
+{
+  "domain": "pharma",
+  "core_triples": 198,
+  "domain_module_triples": 58,
+  "declared_terms": 72,
+  "terms_used_by_mappings": 60,
+  "terms_used_by_templates": 20,
+  "unused_classes": [],
+  "problems": []
+}

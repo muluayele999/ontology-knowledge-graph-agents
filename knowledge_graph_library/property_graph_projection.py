@@ -7,9 +7,11 @@ CSV files are then loaded into an embedded Kuzu database so the openCypher form 
 competency queries can be run and compared with the SPARQL answers on a laptop.
 
 Projection rules
-    node label     the most specific class of the node by a fixed priority list
+    node label     the most specific class of the node by a fixed priority list: core classes
+                   first, then the domain pack's classes
     node fields    iri (string key), name (rdfs:label, skos:prefLabel or definition text),
-                   phaseNumber for studies, enrolledSubjectCount for participations
+                   and the integer fields the domain pack names (phaseNumber for studies,
+                   policyYear for policies, originationYear for loans)
     edge label     local name of the object property; inverse properties materialized for
                    RDF consumers (columnOf, derivedFromTable, prov:wasDerivedFrom) are dropped
     not projected  literals other than the fields above, named graph membership, provenance
@@ -19,12 +21,13 @@ provenance per edge, multi-typing, and language tags. Those are the reasons RDF 
 system of record.
 
 EXPECTED INPUTS
-    rdflib Graph of instance data (source, entity resolution and inferred graphs).
+    rdflib Graph of instance data (source, entity resolution and inferred graphs) and the
+    active DomainPack.
 
 EXPECTED OUTPUTS
-    generated_outputs/stage_06_graph_store/neptune_opencypher_bulk_load/nodes_<Label>.csv
-    generated_outputs/stage_06_graph_store/neptune_opencypher_bulk_load/edges.csv
-    generated_outputs/stage_06_graph_store/kuzu_property_graph/ (embedded database)
+    domain_runs/<domain>/generated_outputs/stage_06_graph_store/neptune_opencypher_bulk_load/nodes_<Label>.csv
+    domain_runs/<domain>/generated_outputs/stage_06_graph_store/neptune_opencypher_bulk_load/edges.csv
+    domain_runs/<domain>/generated_outputs/stage_06_graph_store/kuzu_property_graph/ (embedded database)
 
 HOW TO RUN
     Called by pipeline_stages/stage_06_load_graph_store_and_project.py.
@@ -42,17 +45,15 @@ from pathlib import Path
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, RDFS, SKOS
 
-from knowledge_graph_library.namespaces import CORE, PHARMA
+from knowledge_graph_library.namespaces import CORE
 
-LABEL_PRIORITY = [
+CORE_LABEL_PRIORITY = [
     CORE.CanonicalBusinessTerm, CORE.BusinessTerm, CORE.DataProduct, CORE.DatabaseTable, CORE.TableColumn,
     CORE.DatabaseSchema, CORE.Database, CORE.InformationSystem, CORE.Person, CORE.IntegrationTask,
     CORE.ClassificationTag, CORE.DataQualityRule, CORE.DefinitionStatement, CORE.DocumentPageVersion,
-    CORE.BusinessGlossary, PHARMA.ClinicalStudy, PHARMA.Compound, PHARMA.Indication, PHARMA.StudySite,
-    PHARMA.StudySiteParticipation,
+    CORE.BusinessGlossary,
 ]
 DROPPED_PREDICATES = {CORE.columnOf, CORE.derivedFromTable, URIRef("http://www.w3.org/ns/prov#wasDerivedFrom")}
-INTEGER_FIELDS = {PHARMA.phaseNumber: "phaseNumber", PHARMA.enrolledSubjectCount: "enrolledSubjectCount"}
 
 
 def _local_name(iri) -> str:
@@ -60,16 +61,16 @@ def _local_name(iri) -> str:
     return text.rsplit("#", 1)[-1] if "#" in text else text.rsplit("/", 1)[-1]
 
 
-def project(graph: Graph) -> tuple[dict, list]:
+def project(graph: Graph, pack) -> tuple[dict, list]:
     nodes = {}
-    for label_class in LABEL_PRIORITY:
+    for label_class in CORE_LABEL_PRIORITY + list(pack.projection_classes):
         for subject in graph.subjects(RDF.type, label_class):
             if subject in nodes or not isinstance(subject, URIRef):
                 continue
             name = (graph.value(subject, RDFS.label) or graph.value(subject, SKOS.prefLabel)
                     or graph.value(subject, CORE.definitionText) or Literal(_local_name(subject)))
             fields = {"iri": str(subject), "name": str(name)}
-            for predicate, field_name in INTEGER_FIELDS.items():
+            for predicate, field_name in pack.projection_integer_fields.items():
                 value = graph.value(subject, predicate)
                 if value is not None:
                     fields[field_name] = int(value)

@@ -1,0 +1,1 @@
+IDMC business term Incurred Loss (Finance). Term: Incurred Loss. Definition: Paid losses plus case reserves for claims, as of an evaluation date. Linked columns: claims_lakehouse.gold.claims_experience.incurred_amount, FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.INCURRED_LOSS_AMOUNT.

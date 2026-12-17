@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "TC01",
+    "title": "IRI collision from table name minting",
+    "symptom": "Questions about the serviced LOAN table returned origination columns, and the table shape reported two schemas for one table.",
+    "diagnosis": "The table IRI was minted from TABLE_NAME. ORIGINATION_DB.CURATED.LOAN and SERVICING_DB.CURATED.LOAN became one node.",
+    "fix": "Mint table and column IRIs from the fully qualified name DATABASE.SCHEMA.TABLE[.COLUMN], in every mapping that references them.",
+    "measure": "Table IRIs attached to more than one schema",
+    "before": 1,
+    "after": 0,
+    "expected_after": 0,
+    "verified": true
+  },
+  {
+    "case_id": "TC02",
+    "title": "Blank nodes merged across concatenated load files",
+    "symptom": "One definition statement carried two different definition texts after files were joined into one load file.",
+    "diagnosis": "Blank node labels are scoped to one document. Concatenating two files makes both _:b0 labels the same node.",
+    "fix": "Skolemize blank nodes per source file before loading, or mint IRIs for every node as the mappings here do. The Neptune bulk loader also scopes blank node labels per file, so concatenation is the trap.",
+    "measure": "Definition statements holding more than one text",
+    "before": 1,
+    "after": 0,
+    "expected_after": 0,
+    "verified": true
+  },
+  {
+    "case_id": "TC03",
+    "title": "Open world reasoning cannot report a missing steward",
+    "symptom": "A data product without a steward passed OWL reasoning with an owl:minCardinality 1 restriction on okg:steward.",
+    "diagnosis": "Under the open world assumption a missing statement is unknown, not false. The reasoner assumes an unnamed steward exists and reports nothing.",
+    "fix": "Keep OWL for meaning and inference. State completeness requirements as SHACL shapes (sh:minCount) and run them as a closed world check after every load.",
+    "measure": "Data products reported as missing a steward",
+    "before": 0,
+    "after": 1,
+    "expected_after": 1,
+    "verified": true
+  },
+  {
+    "case_id": "TC04",
+    "title": "Glossary hierarchy modeled as OWL classes",
+    "symptom": "Asking for columns that implement Delinquent Loan or any narrower term missed the serious delinquency flag.",
+    "diagnosis": "Terms were OWL classes linked by rdfs:subClassOf while columns pointed at them as individuals (punning). Term navigation queries follow skos:broader and found nothing.",
+    "fix": "Model glossary terms as skos:Concept instances in a concept scheme with skos:broader. Keep OWL classes for the kinds of things in the enterprise.",
+    "measure": "Columns returned for the broader term and its narrower terms (2 expected)",
+    "before": 1,
+    "after": 2,
+    "expected_after": 2,
+    "verified": true
+  },
+  {
+    "case_id": "TC05",
+    "title": "Schema drift between export snapshots",
+    "symptom": "ORIGINATION_DB.CURATED.LOAN.ORIGINATION_YEAR carried both NUMBER and VARCHAR after a load taken during a column migration.",
+    "diagnosis": "The INFORMATION_SCHEMA export overlapped two snapshots. The mapping faithfully emitted both rows for one column IRI.",
+    "fix": "Normalize the export to the latest snapshot per column (LAST_ALTERED) before mapping, and keep the sh:maxCount 1 shape on okg:dataType as the alarm.",
+    "measure": "Columns violating the single data type shape",
+    "before": 1,
+    "after": 0,
+    "expected_after": 0,
+    "verified": true
+  },
+  {
+    "case_id": "TC06",
+    "title": "One definition per term hides disagreement",
+    "symptom": "A glossary lookup returned one definition of Days Past Due, while servicing and credit risk count from different events.",
+    "diagnosis": "The query collapsed definitions with SAMPLE, and an earlier model stored definitionText directly on the term, so the conflict had no place to live.",
+    "fix": "Hold each definition as its own DefinitionStatement node with the page version it came from. Report conflicts through a SHACL warning and have the agent return every current definition with its source.",
+    "measure": "Terms whose conflicting definitions are surfaced",
+    "before": 0,
+    "after": 2,
+    "expected_after": 2,
+    "verified": true
+  },
+  {
+    "case_id": "TC07",
+    "title": "Lineage cycle in a recursive traversal",
+    "symptom": "An upstream lineage function never returned for RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.",
+    "diagnosis": "Task T13 (charge-off reversal writeback) writes RISK_DB.CURATED.CHARGE_OFF back into SERVICING_DB.CURATED.LOAN, closing a cycle. Recursion without a visited set loops until a depth guard stops it.",
+    "fix": "Answer lineage with SPARQL property paths (okg:feeds+), which have set semantics and terminate, and report cycles with a SHACL SPARQL warning so the owner can decide whether the writeback is intended.",
+    "measure": "Naive traversal stopped by its depth guard (1 yes, 0 no); after: tables reported on a cycle",
+    "before": 1,
+    "after": 2,
+    "expected_after": 2,
+    "verified": true
+  },
+  {
+    "case_id": "TC08",
+    "title": "Origination year stored as a string",
+    "symptom": "Which loans were originated in 2025 returned nothing, although the servicing extract lists 10 loans originated in 2025.",
+    "diagnosis": "The origination year was mapped as an untyped string literal. In SPARQL \"2025\" and 2025 are different values, so the numeric filter matched nothing and raised no error.",
+    "fix": "Map origination year with datatype xsd:integer in the mapping specification and enforce sh:datatype xsd:integer with a range in the loan shape.",
+    "measure": "Loans returned by FILTER (?value = 2025) (10 expected)",
+    "before": 0,
+    "after": 10,
+    "expected_after": 10,
+    "verified": true
+  }
+]

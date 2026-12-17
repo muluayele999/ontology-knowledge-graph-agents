@@ -1,0 +1,1 @@
+Glossary page Policy and Underwriting Glossary version 2 (current). Term: Named Insured. Definition: Person or organization named in the policy declarations as the insured. Synonyms: Policyholder, Insured Name. Steward: Marcus Delgado. Physical columns: POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME.

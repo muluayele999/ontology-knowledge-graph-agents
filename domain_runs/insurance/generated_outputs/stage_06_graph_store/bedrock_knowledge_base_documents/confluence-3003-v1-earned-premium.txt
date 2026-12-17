@@ -1,0 +1,1 @@
+Glossary page Finance and Actuarial Glossary version 1 (current). Term: Earned Premium. Definition: Portion of written premium that corresponds to the expired part of the policy term. Synonyms: none. Steward: Owen Fitzgerald. Physical columns: FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT.

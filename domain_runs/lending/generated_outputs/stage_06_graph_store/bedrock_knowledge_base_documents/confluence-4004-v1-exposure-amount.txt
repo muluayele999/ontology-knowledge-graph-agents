@@ -1,0 +1,1 @@
+Glossary page Finance and Allowance Glossary version 1 (current). Term: Exposure Amount. Definition: Balance outstanding used as the exposure in the loss forecast. Synonyms: none. Steward: Michael Brennan. Physical columns: RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPOSURE_AMOUNT.

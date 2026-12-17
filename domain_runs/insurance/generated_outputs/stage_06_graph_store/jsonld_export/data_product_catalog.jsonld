@@ -1,0 +1,356 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dprod": "https://ekgf.github.io/dprod/",
+    "id": "https://data.example.org/okga/",
+    "ins": "https://example.org/okga/ontology/insurance#",
+    "lend": "https://example.org/okga/ontology/lending#",
+    "okg": "https://example.org/okga/ontology/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "pharma": "https://example.org/okga/ontology/pharma#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://data.example.org/okga/person/ravi.menon%40example-insurer.com",
+      "okg:emailAddress": "ravi.menon@example-insurer.com",
+      "rdfs:label": "Ravi Menon"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-05",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "ins:containsDataOnClaim": [
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200006"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200015"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200028"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200022"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200013"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200030"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200020"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200014"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200010"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200018"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200019"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200025"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200029"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200004"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200021"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200026"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200008"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200017"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200032"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200007"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200023"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200009"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200012"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200016"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200003"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200031"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200027"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200011"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200001"
+        }
+      ],
+      "okg:identifier": "DP-05",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/owen.fitzgerald%40example-insurer.com"
+      },
+      "rdfs:comment": "Incurred losses, earned premium and loss ratio by product and accounting period.",
+      "rdfs:label": "Loss Ratio by Product"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/marcus.delgado%40example-insurer.com",
+      "okg:emailAddress": "marcus.delgado@example-insurer.com",
+      "rdfs:label": "Marcus Delgado"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-06",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "okg:identifier": "DP-06",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY"
+      },
+      "rdfs:comment": "Dental providers and members by network, county and specialty.",
+      "rdfs:label": "Provider Network Adequacy"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-04",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "ins:containsDataOnClaim": [
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200027"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200028"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200030"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200029"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200032"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200031"
+        }
+      ],
+      "okg:identifier": "DP-04",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/claims_lakehouse.gold.dental_utilization"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/selam.gebru%40example-insurer.com"
+      },
+      "rdfs:comment": "Dental claim lines, members and paid amounts by procedure category and service year.",
+      "rdfs:label": "Dental Utilization"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/grace.holloway%40example-insurer.com",
+      "okg:emailAddress": "grace.holloway@example-insurer.com",
+      "rdfs:label": "Grace Holloway"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/selam.gebru%40example-insurer.com",
+      "okg:emailAddress": "selam.gebru@example-insurer.com",
+      "rdfs:label": "Selam Gebru"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/owen.fitzgerald%40example-insurer.com",
+      "okg:emailAddress": "owen.fitzgerald@example-insurer.com",
+      "rdfs:label": "Owen Fitzgerald"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-01",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "okg:identifier": "DP-01",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/POLICY_DB.PRODUCT.BOOK_OF_BUSINESS"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/marcus.delgado%40example-insurer.com"
+      },
+      "rdfs:comment": "Policy counts and written premium by product, policy year and state.",
+      "rdfs:label": "Book of Business"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-02",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "ins:containsDataOnClaim": [
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200008"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200024"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200019"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200005"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200007"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200004"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200021"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200026"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200017"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200012"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200023"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200009"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200001"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200002"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200016"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200003"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200011"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200006"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200015"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200013"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200020"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200022"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200014"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200010"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200018"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200025"
+        }
+      ],
+      "okg:identifier": "DP-02",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/claims_lakehouse.gold.claims_experience"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/grace.holloway%40example-insurer.com"
+      },
+      "rdfs:comment": "Claim counts, paid and incurred losses by line of business and accident year.",
+      "rdfs:label": "Claims Experience"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-03",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "ins:containsDataOnClaim": [
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200006"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200020"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200026"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200008"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200017"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200009"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200003"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200011"
+        },
+        {
+          "@id": "https://data.example.org/okga/claim/CLM-200016"
+        }
+      ],
+      "okg:identifier": "DP-03",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/warehouse/table/claims_lakehouse.gold.claim_triage_queue"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/ravi.menon%40example-insurer.com"
+      },
+      "rdfs:comment": "Open property and casualty claims with the work queue and triage rule that routed them.",
+      "rdfs:label": "Claim Triage Queue"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Run and deploy guide
 
-Author: Mulu Ayele, PhD (Statistical Genetics/Genomics; MSc Computer Science, AI/ML track)
+Author: Mulu Ayele, PhD (Statistical Genetics/Genomics; MSc Computer Science, AI/ML track). HealthMed Precision AI LLC.
 
 All commands referred to here are listed in the README under Commands. Run them from the repository home unless the README says otherwise.
 
@@ -9,16 +9,20 @@ All commands referred to here are listed in the README under Commands. Run them 
 Requirements: Python 3.11 or later. Node.js is only needed for the CDK synth test and for deploying; without it, `tests/test_cloud_infrastructure_synth.py` fails and the other tests still run.
 
 1. Create a virtual environment and install `requirements.txt`.
-2. Run `pipeline_stages/run_all_pipeline_stages.py`. A full run takes well under a minute on a laptop. Each stage prints its counts; stage 5 exits with an error if any troubleshooting case fails to verify, and stage 6 exits with an error if openCypher and SPARQL answers differ.
-3. Run the tests.
-4. Ask questions with `agent_interface/ask_the_knowledge_graph.py`.
+2. Run `pipeline_stages/run_all_pipeline_stages.py --domain all`. All three domains take about half a minute on a laptop. Each stage prints its counts; stage 5 exits with an error if any troubleshooting case fails to verify, and stage 6 exits with an error if openCypher and SPARQL answers differ or a JSON-LD export does not read back to the same triples.
+3. Run the tests. The end to end tests run for every domain whose workspace exists and skip the others.
+4. Ask questions with `agent_interface/ask_the_knowledge_graph.py`, adding `--domain insurance` or `--domain lending` for those domains.
+
+Each domain has its own workspace, `domain_runs/<domain>/`, holding `input_data/` and `generated_outputs/`. Deleting a workspace and rerunning that domain rebuilds it from the fixed seed.
 
 Outputs to look at first:
-- `docs/evaluation_results.md`
-- `docs/troubleshooting_casebook.md`
-- `generated_outputs/stage_07_agent/sample_transcripts_deterministic.md`
-- `generated_outputs/stage_05_validation/shacl_validation_report.txt`
-- `generated_outputs/stage_04_entity_resolution/steward_review_queue.csv`
+- `docs/generated_results/cross_domain_summary.md`
+- `docs/generated_results/<domain>/evaluation_results.md`
+- `docs/generated_results/<domain>/troubleshooting_casebook.md`
+- `domain_runs/<domain>/generated_outputs/stage_07_agent/sample_transcripts_deterministic.md`
+- `domain_runs/<domain>/generated_outputs/stage_05_validation/shacl_validation_report.txt`
+- `domain_runs/<domain>/generated_outputs/stage_04_entity_resolution/steward_review_queue.csv`
+- `domain_runs/<domain>/generated_outputs/stage_06_graph_store/jsonld_export/`
 
 ### Ollama
 
@@ -37,7 +41,7 @@ Set `OKGA_LANGUAGE_MODEL_PROVIDER=bedrock`, the Region and the model or inferenc
 - Neptune Database cluster (IAM authentication, encrypted) and one `db.t4g.medium` instance
 - Neptune bulk loader role associated with the cluster
 - S3 bucket for N-Quads loads and knowledge base documents
-- Lambda function in the VPC: the grounded agent with the deterministic router, used as the gateway tool and for starting bulk loads
+- Lambda function in the VPC: the grounded agent with the deterministic router for the deployed domain (`OKGA_DOMAIN`), used as the gateway tool and for starting bulk loads
 - Amazon Bedrock AgentCore Gateway (MCP protocol, IAM inbound auth) with the Lambda as a tool target exposing `answer_from_knowledge_graph` and `list_competency_templates`
 - AgentCore managed agent harness using the Bedrock model in `cdk.json` and the gateway tool
 
@@ -47,13 +51,13 @@ The agent tier uses AgentCore because Amazon Bedrock Agents, now called Agents C
 
 1. Install the CDK command line with npm and confirm AWS credentials with the AWS CLI.
 2. In `aws_infrastructure/cdk.json`, set `foundation_model_id` to a model or inference profile your account can use in the target Region.
-3. From `aws_infrastructure`, run `cdk bootstrap` once per account and Region, then `cdk deploy`. The CDK app installs `rdflib` and `requests` into the Lambda package with pip, so Docker is not needed.
+3. From `aws_infrastructure`, run `cdk bootstrap` once per account and Region, then `cdk deploy -c domain=<domain>`. The domain sets the Lambda's `OKGA_DOMAIN` and the scope sentence in the harness instructions; pharma is used when it is omitted. The CDK app installs `rdflib` and `requests` into the Lambda package with pip, so Docker is not needed.
 4. Note the stack outputs.
 
 ### Load and query Neptune
 
 Neptune has no public endpoint. The Lambda sits in the same VPC, so loads and test questions go through it:
-1. Copy `all_named_graphs.nq` to the bucket.
+1. Copy the domain's `all_named_graphs.nq` (under `domain_runs/<domain>/generated_outputs/stage_06_graph_store/neptune_rdf_bulk_load/`) to the bucket. Load the same domain the stack was deployed for.
 2. Invoke the Lambda with `bulk_load`, then poll with `load_status` until the status is `LOAD_COMPLETED`.
 3. Invoke the Lambda with `ask` and compare the answer with the local agent's answer to the same question.
 4. Open the harness in the AgentCore console and use its test window to put questions to the agent loop.
@@ -80,4 +84,4 @@ None of these is built in this repository. The notes below say what would change
 
 **GCP.** Spanner Graph holds property graphs queried with GQL, so it fits the projection, not the RDF record. The RDF store would again be GraphDB or Stardog on GKE. A Vertex AI adapter would implement `structured_call`.
 
-**Databricks.** Stages 1 to 8 are plain Python and run as a Databricks job; inputs and outputs would move to Unity Catalog volumes, and Snowflake metadata could be replaced by `system.information_schema` exports from Unity Catalog through a new mapping file. The graph store stays external (Neptune or a SPARQL server), and a Databricks model serving adapter would implement `structured_call`.
+**Databricks.** The insurance pack already reads Unity Catalog `information_schema` tables and `column_tags` through `mappings/insurance_policy_claims_and_dental_benefits/databricks_unity_catalog_mapping.yaml`, so Databricks as a metadata source is covered. To run the pipeline itself on Databricks: stages 1 to 8 are plain Python and run as a Databricks job, with each domain workspace on a Unity Catalog volume, and the exports read from `system.information_schema` with a SQL warehouse instead of from files. The graph store stays external (Neptune or a SPARQL server), and a Databricks model serving adapter would implement `structured_call`.

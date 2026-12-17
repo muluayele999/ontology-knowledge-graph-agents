@@ -1,0 +1,1 @@
+Data quality rule DQ-201 Loan identifier is never null (completeness) applies to SERVICING_DB.CURATED.LOAN.LOAN_ID.

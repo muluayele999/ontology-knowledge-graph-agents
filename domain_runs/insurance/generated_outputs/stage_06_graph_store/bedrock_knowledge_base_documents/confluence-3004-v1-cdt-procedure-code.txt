@@ -1,0 +1,1 @@
+Glossary page Dental Benefits Glossary version 1 (current). Term: CDT Procedure Code. Definition: Code that identifies the dental procedure performed on a claim line. Synonyms: Procedure Code. Steward: Selam Gebru. Physical columns: claims_lakehouse.silver.dental_claim_line.procedure_code.

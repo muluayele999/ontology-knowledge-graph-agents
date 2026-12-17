@@ -18,18 +18,20 @@ Checker sensitivity
     The checker must reject both, and must not reject the unmodified answer.
 
 EXPECTED INPUTS
-    generated_outputs/stage_07_agent/agent_transcripts_<provider>.jsonl
+    domain_runs/<domain>/generated_outputs/stage_07_agent/agent_transcripts_<provider>.jsonl
     Loaded graph store, competency question set, parsed Confluence output.
+    Optional --domain pharma | insurance | lending
 
 EXPECTED OUTPUTS
-    generated_outputs/stage_08_evaluation/approach_comparison.json
-    generated_outputs/stage_08_evaluation/per_question_results.csv
-    generated_outputs/stage_08_evaluation/groundedness_checker_sensitivity.json
-    docs/evaluation_results.md
+    domain_runs/<domain>/generated_outputs/stage_08_evaluation/approach_comparison.json
+    domain_runs/<domain>/generated_outputs/stage_08_evaluation/per_question_results.csv
+    domain_runs/<domain>/generated_outputs/stage_08_evaluation/groundedness_checker_sensitivity.json
+    domain_runs/<domain>/generated_outputs/stage_08_evaluation/evaluation_summary.json
+    docs/generated_results/<domain>/evaluation_results.md
 
 HOW TO RUN
     From the repository home:
-        python pipeline_stages/stage_08_compare_grounding_approaches.py
+        python pipeline_stages/stage_08_compare_grounding_approaches.py --domain insurance
 
 Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
 """
@@ -42,13 +44,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from knowledge_graph_library.competency_query_templates import COMPETENCY_TEMPLATES
+from knowledge_graph_library.competency_query_templates import competency_templates_for
 from knowledge_graph_library.evaluation_scoring import aggregate, score_answer
 from knowledge_graph_library.graph_store_adapters import open_graph_store
 from knowledge_graph_library.grounded_answer_agent import GroundedAnswerAgent
 from knowledge_graph_library.groundedness_checker import check_groundedness
 from knowledge_graph_library.language_model_adapters import open_language_model
-from knowledge_graph_library.paths_and_settings import RepositoryPaths, load_pipeline_settings
+from knowledge_graph_library.paths_and_settings import open_domain_run
 from knowledge_graph_library.retrieval_corpus_and_vector_baseline import VectorRetrievalBaseline, build_corpus
 from knowledge_graph_library.text_to_sparql_and_managed_graphrag_arms import (ManagedGraphRagArm,
                                                                                labels_from_free_text,
@@ -58,8 +60,8 @@ from knowledge_graph_library.text_to_sparql_and_managed_graphrag_arms import (Ma
 FABRICATED_DEFINITION = "A definition invented for the checker sensitivity test."
 
 
-def fabricate(transcript: dict, label_index) -> tuple[dict, dict] | None:
-    template = COMPETENCY_TEMPLATES[transcript["template_id"]]
+def fabricate(transcript: dict, label_index, templates: dict) -> tuple[dict, dict] | None:
+    template = templates[transcript["template_id"]]
     evidence_entities = {q["subject"] for q in transcript["evidence"]} | {q["object"] for q in transcript["evidence"]}
     slot_iris = set(v for v in transcript.get("slot_iris", {}).values() if isinstance(v, str))
     if not transcript["claims"]:
@@ -94,13 +96,13 @@ def fabricate(transcript: dict, label_index) -> tuple[dict, dict] | None:
 
 
 def main() -> None:
-    paths = RepositoryPaths()
-    settings = load_pipeline_settings(paths)
+    paths, settings, pack = open_domain_run()
+    templates = competency_templates_for(pack)
     output = paths.output_folder("stage_08_evaluation")
     store = open_graph_store(settings, paths.generated_outputs / "stage_06_graph_store" / "oxigraph_store")
-    language_model = open_language_model(settings)
+    language_model = open_language_model(settings, pack)
     provider = language_model.provider_name
-    agent = GroundedAnswerAgent(store, language_model, int(settings["agent"]["maximum_evidence_quads"]))
+    agent = GroundedAnswerAgent(store, language_model, pack, int(settings["agent"]["maximum_evidence_quads"]))
     questions = json.loads((paths.evaluation_inputs / "competency_question_set.json").read_text(encoding="utf-8"))["questions"]
     transcripts = {}
     with open(paths.generated_outputs / "stage_07_agent" / f"agent_transcripts_{provider}.jsonl", encoding="utf-8") as handle:
@@ -110,9 +112,9 @@ def main() -> None:
 
     results = {"curated_graph_templates": [], "vector_retrieval": [], "text_to_sparql": [], "managed_graphrag": []}
     not_run = {}
-    corpus = build_corpus(paths, paths.generated_outputs / "stage_03_mapping" / "parsed_confluence")
+    corpus = build_corpus(paths, pack, paths.generated_outputs / "stage_03_mapping" / "parsed_confluence")
     vector = VectorRetrievalBaseline(corpus, int(settings["agent"]["vector_baseline_top_k_chunks"]))
-    summary_text, declared = ontology_summary(paths.core_ontology_file, paths.pharma_ontology_file)
+    summary_text, declared = ontology_summary(paths.core_ontology_file, paths.domain_ontology_file(pack))
     text_to_sparql_enabled = provider != "deterministic"
     if not text_to_sparql_enabled:
         not_run["text_to_sparql"] = "needs language_model_provider ollama or bedrock"
@@ -131,7 +133,7 @@ def main() -> None:
         declined = template_id is None
         slot_iris, slot_hints, term_mention, answer_class = [], {}, "", ""
         if not declined:
-            template = COMPETENCY_TEMPLATES[template_id]
+            template = templates[template_id]
             answer_class = template.answer_class
             slot_values, slot_labels, problem = agent.link_slots(template, question["question_text"], routing["slot_mentions"])
             declined = bool(problem)
@@ -176,7 +178,7 @@ def main() -> None:
             row.update(managed_graphrag_answer=" | ".join(managed_labels), managed_graphrag_exact=managed_score["exact_match"])
         per_question_rows.append(row)
 
-    comparison = {"provider": provider, "graph_store_backend": store.backend_name, "arms": {}, "not_run": not_run}
+    comparison = {"domain": pack.key, "provider": provider, "graph_store_backend": store.backend_name, "arms": {}, "not_run": not_run}
     for arm, scores in results.items():
         if scores:
             comparison["arms"][arm] = aggregate(scores)
@@ -193,7 +195,7 @@ def main() -> None:
     for transcript in transcripts.values():
         if transcript["status"] != "answered" or transcript["groundedness"]["verdict"] != "grounded":
             continue
-        corrupted = fabricate(transcript, agent.label_index)
+        corrupted = fabricate(transcript, agent.label_index, templates)
         if corrupted is None:
             continue
         slot_iris = [v for v in transcript.get("slot_iris", {}).values() if isinstance(v, str)]
@@ -214,9 +216,11 @@ def main() -> None:
                                                                   "unsupported_mentions", "unsupported_quotations")}})
     (output / "groundedness_checker_sensitivity.json").write_text(json.dumps(sensitivity, indent=2), encoding="utf-8")
 
-    lines = ["# Evaluation results", "",
-             f"Generated by pipeline_stages/stage_08_compare_grounding_approaches.py. Provider: {provider}. "
-             f"Graph store: {store.backend_name}. Questions: {len(questions)} across 11 competency questions.", "",
+    competency_question_count = len({q["competency_question_id"] for q in questions})
+    lines = [f"# Evaluation results: {pack.display_name}", "",
+             f"Generated by pipeline_stages/stage_08_compare_grounding_approaches.py (--domain {pack.key}). "
+             f"Provider: {provider}. Graph store: {store.backend_name}. Questions: {len(questions)} across "
+             f"{competency_question_count} competency questions.", "",
              "## Answer accuracy by approach", "",
              "| Approach | Exact match rate | Mean precision | Mean recall |", "|---|---|---|---|"]
     for arm, aggregates in comparison["arms"].items():
@@ -229,7 +233,7 @@ def main() -> None:
     for template_id in sorted({q["competency_question_id"] for q in questions}):
         cells = [str(comparison["arms"][arm]["by_competency_question"].get(template_id, {}).get("exact_match_rate", ""))
                  for arm in comparison["arms"]]
-        title = COMPETENCY_TEMPLATES[template_id].title if template_id in COMPETENCY_TEMPLATES else "Questions the graph cannot answer"
+        title = templates[template_id].title if template_id in templates else "Questions the graph cannot answer"
         lines.append(f"| {template_id} {title} | " + " | ".join(cells) + " |")
     lines += ["", "## Groundedness checker sensitivity", "",
               f"- Grounded answers tested: {sensitivity['answers_tested']}",
@@ -242,9 +246,14 @@ def main() -> None:
               "extractive reading over this corpus.", ""]
     report = "\n".join(lines)
     (output / "evaluation_report.md").write_text(report, encoding="utf-8")
-    (paths.root / "docs" / "evaluation_results.md").write_text(report, encoding="utf-8")
+    (paths.generated_reports_folder / "evaluation_results.md").write_text(report, encoding="utf-8")
+    sensitivity_summary = {k: v for k, v in sensitivity.items() if k != "examples"}
+    (output / "evaluation_summary.json").write_text(json.dumps(
+        {"domain": pack.key, "questions": len(questions), "competency_questions": competency_question_count,
+         "arms": {arm: a["overall"] for arm, a in comparison["arms"].items()}, "not_run": not_run,
+         "checker_sensitivity": sensitivity_summary}, indent=2), encoding="utf-8")
 
-    print("Stage 8 complete: grounding approaches compared")
+    print(f"Stage 8 complete ({pack.key}): grounding approaches compared")
     for arm, aggregates in comparison["arms"].items():
         overall = aggregates["overall"]
         print(f"  {arm:26s} exact {overall['exact_match_rate']}  precision {overall['mean_precision']}  recall {overall['mean_recall']}")

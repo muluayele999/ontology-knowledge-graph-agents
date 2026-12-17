@@ -1,0 +1,769 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dprod": "https://ekgf.github.io/dprod/",
+    "id": "https://data.example.org/okga/",
+    "ins": "https://example.org/okga/ontology/insurance#",
+    "lend": "https://example.org/okga/ontology/lending#",
+    "okg": "https://example.org/okga/ontology/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "pharma": "https://example.org/okga/ontology/pharma#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "okg:statedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:DefinitionStatement"
+      },
+      "rdfs:label": "stated in",
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasDerivedFrom"
+      }
+    },
+    {
+      "@id": "lend:termMonths",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "term months",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "okg:inSchema",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "okg:DatabaseTable"
+      },
+      "rdfs:label": "in schema",
+      "rdfs:range": {
+        "@id": "okg:DatabaseSchema"
+      }
+    },
+    {
+      "@id": "okg:DataProduct",
+      "@type": "owl:Class",
+      "rdfs:comment": "A governed, consumable data asset with a steward and one or more output port tables.",
+      "rdfs:label": "Data product",
+      "rdfs:subClassOf": {
+        "@id": "dprod:DataProduct"
+      }
+    },
+    {
+      "@id": "lend:LoanProduct",
+      "@type": "owl:Class",
+      "rdfs:comment": "A credit product offered within one portfolio, for example 30 Year Fixed Mortgage.",
+      "rdfs:label": "Loan product"
+    },
+    {
+      "@id": "okg:ClassificationTag",
+      "@type": "owl:Class",
+      "rdfs:label": "Classification tag",
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      }
+    },
+    {
+      "@id": "okg:TableColumn",
+      "@type": "owl:Class",
+      "rdfs:label": "Table column",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "okg:DocumentPageVersion",
+      "@type": "owl:Class",
+      "rdfs:comment": "A specific version of a Confluence page.",
+      "rdfs:label": "Document page version",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "okg:BusinessGlossary",
+      "@type": "owl:Class",
+      "rdfs:label": "Business glossary",
+      "rdfs:subClassOf": {
+        "@id": "skos:ConceptScheme"
+      }
+    },
+    {
+      "@id": "okg:qualityDimension",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "quality dimension",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "lend:originatedFromApplication",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "originated from application",
+      "rdfs:range": {
+        "@id": "lend:LoanApplication"
+      }
+    },
+    {
+      "@id": "okg:emailAddress",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "email address",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:rowCount",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "row count",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "lend:LoanApplication",
+      "@type": "owl:Class",
+      "rdfs:comment": "A credit application and its underwriting decision.",
+      "rdfs:label": "Loan application",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      },
+      "skos:closeMatch": {
+        "@id": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoanApplications/LoanApplication"
+      }
+    },
+    {
+      "@id": "okg:IntegrationTask",
+      "@type": "owl:Class",
+      "rdfs:comment": "A mapping or load task, for example an IDMC mapping task, that reads tables and writes a table.",
+      "rdfs:label": "Integration task",
+      "rdfs:subClassOf": {
+        "@id": "prov:Activity"
+      }
+    },
+    {
+      "@id": "okg:inDatabase",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "okg:DatabaseSchema"
+      },
+      "rdfs:label": "in database",
+      "rdfs:range": {
+        "@id": "okg:Database"
+      }
+    },
+    {
+      "@id": "okg:hasColumn",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "okg:columnOf"
+      },
+      "rdfs:domain": {
+        "@id": "okg:DatabaseTable"
+      },
+      "rdfs:label": "has column",
+      "rdfs:range": {
+        "@id": "okg:TableColumn"
+      }
+    },
+    {
+      "@id": "dcat:Dataset",
+      "@type": "owl:Class",
+      "rdfs:label": "Dataset"
+    },
+    {
+      "@id": "okg:feeds",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "okg:derivedFromTable"
+      },
+      "rdfs:comment": "Direct table lineage. Materialized by rule from integration tasks. Deliberately not declared transitive; transitive questions use SPARQL property paths.",
+      "rdfs:domain": {
+        "@id": "okg:DatabaseTable"
+      },
+      "rdfs:label": "feeds",
+      "rdfs:range": {
+        "@id": "okg:DatabaseTable"
+      }
+    },
+    {
+      "@id": "prov:Entity",
+      "@type": "owl:Class",
+      "rdfs:label": "Entity"
+    },
+    {
+      "@id": "okg:ruleExpression",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "rule expression",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:resolutionMethod",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": "How a source term was linked to its canonical term: rule_exact_label, rule_normalized_label, rule_synonym or steward_decision.",
+      "rdfs:label": "resolution method",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:identifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "identifier",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "dct:identifier"
+      }
+    },
+    {
+      "@id": "okg:DatabaseTable",
+      "@type": "owl:Class",
+      "rdfs:comment": "A physical table or view. IRIs are minted from the fully qualified name database.schema.table.",
+      "rdfs:label": "Database table",
+      "rdfs:subClassOf": {
+        "@id": "dcat:Dataset"
+      }
+    },
+    {
+      "@id": "https://example.org/okga/ontology/lending",
+      "@type": "owl:Ontology",
+      "dct:creator": "Mulu Ayele",
+      "owl:imports": {
+        "@id": "https://example.org/okga/ontology/core"
+      },
+      "owl:versionInfo": "1.0.0",
+      "rdfs:label": "Consumer and commercial lending module"
+    },
+    {
+      "@id": "okg:hostedIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:Database"
+      },
+      "rdfs:label": "hosted in",
+      "rdfs:range": {
+        "@id": "okg:InformationSystem"
+      }
+    },
+    {
+      "@id": "okg:DatabaseSchema",
+      "@type": "owl:Class",
+      "rdfs:label": "Database schema",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "okg:columnOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "column of"
+    },
+    {
+      "@id": "lend:applicationForProduct",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "lend:LoanApplication"
+      },
+      "rdfs:label": "application for product",
+      "rdfs:range": {
+        "@id": "lend:LoanProduct"
+      }
+    },
+    {
+      "@id": "okg:implementsTerm",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:TableColumn"
+      },
+      "rdfs:label": "implements term",
+      "rdfs:range": {
+        "@id": "okg:BusinessTerm"
+      }
+    },
+    {
+      "@id": "okg:hasClassificationTag",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:TableColumn"
+      },
+      "rdfs:label": "has classification tag",
+      "rdfs:range": {
+        "@id": "okg:ClassificationTag"
+      }
+    },
+    {
+      "@id": "lend:Portfolio",
+      "@type": "owl:Class",
+      "rdfs:comment": "A group of loan products managed and reported together, for example Residential Mortgage or Commercial Real Estate.",
+      "rdfs:label": "Lending portfolio"
+    },
+    {
+      "@id": "https://example.org/okga/ontology/core",
+      "@type": "owl:Ontology",
+      "dct:creator": "Mulu Ayele",
+      "owl:versionInfo": "1.0.0",
+      "rdfs:comment": "Represents enterprise data assets and their meaning so that agent answers can be grounded in graph content.",
+      "rdfs:label": "Core enterprise metadata ontology"
+    },
+    {
+      "@id": "dprod:DataProduct",
+      "@type": "owl:Class",
+      "rdfs:label": "Data product (DPROD)"
+    },
+    {
+      "@id": "okg:DataQualityRule",
+      "@type": "owl:Class",
+      "rdfs:label": "Data quality rule"
+    },
+    {
+      "@id": "prov:Activity",
+      "@type": "owl:Class",
+      "rdfs:label": "Activity"
+    },
+    {
+      "@id": "okg:BusinessTerm",
+      "@type": "owl:Class",
+      "rdfs:comment": "A glossary term. Source specific terms are linked to one canonical term with skos:exactMatch.",
+      "rdfs:label": "Business term",
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      }
+    },
+    {
+      "@id": "lend:containsDataOnLoan",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": "Bridge between the enterprise metadata core and the domain module.",
+      "rdfs:domain": {
+        "@id": "okg:DataProduct"
+      },
+      "rdfs:label": "contains data on loan",
+      "rdfs:range": {
+        "@id": "lend:Loan"
+      }
+    },
+    {
+      "@id": "okg:definitionText",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "okg:DefinitionStatement"
+      },
+      "rdfs:label": "definition text",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:InformationSystem",
+      "@type": "owl:Class",
+      "rdfs:comment": "A platform or application that holds or produces data, for example Snowflake, a CTMS or a safety database.",
+      "rdfs:label": "Information system"
+    },
+    {
+      "@id": "okg:ordinalPosition",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "ordinal position",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "okg:writesTo",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:IntegrationTask"
+      },
+      "rdfs:label": "writes to",
+      "rdfs:range": {
+        "@id": "okg:DatabaseTable"
+      }
+    },
+    {
+      "@id": "lend:applicationDecision",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:LoanApplication"
+      },
+      "rdfs:label": "application decision",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:steward",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "steward",
+      "rdfs:range": {
+        "@id": "okg:Person"
+      }
+    },
+    {
+      "@id": "okg:sourceSystemName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "source system name",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "lend:originationYear",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "origination year",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "okg:dataType",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "okg:TableColumn"
+      },
+      "rdfs:label": "data type",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "skos:ConceptScheme",
+      "@type": "owl:Class",
+      "rdfs:label": "Concept scheme"
+    },
+    {
+      "@id": "okg:Person",
+      "@type": "owl:Class",
+      "rdfs:label": "Person",
+      "rdfs:subClassOf": {
+        "@id": "prov:Agent"
+      }
+    },
+    {
+      "@id": "okg:CanonicalBusinessTerm",
+      "@type": "owl:Class",
+      "rdfs:comment": "The resolved term that groups equivalent source terms after entity resolution.",
+      "rdfs:label": "Canonical business term",
+      "rdfs:subClassOf": {
+        "@id": "okg:BusinessTerm"
+      }
+    },
+    {
+      "@id": "lend:loanOfProduct",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "loan of product",
+      "rdfs:range": {
+        "@id": "lend:LoanProduct"
+      }
+    },
+    {
+      "@id": "okg:pageStatus",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": "current, historical or archived.",
+      "rdfs:label": "page status",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "lend:minimumDaysPastDue",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:DelinquencyStatus"
+      },
+      "rdfs:label": "minimum days past due",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "lend:Loan",
+      "@type": "owl:Class",
+      "rdfs:comment": "A funded loan, from origination through servicing, collections and any charge-off.",
+      "rdfs:label": "Loan",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      },
+      "skos:closeMatch": {
+        "@id": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan"
+      }
+    },
+    {
+      "@id": "okg:isNullable",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "is nullable",
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      }
+    },
+    {
+      "@id": "lend:productInPortfolio",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:domain": {
+        "@id": "lend:LoanProduct"
+      },
+      "rdfs:label": "product in portfolio",
+      "rdfs:range": {
+        "@id": "lend:Portfolio"
+      }
+    },
+    {
+      "@id": "okg:derivedFromTable",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "derived from table",
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasDerivedFrom"
+      }
+    },
+    {
+      "@id": "lend:loanInPortfolio",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": "Held directly on the loan because portfolio reporting is cut this way; it must agree with the portfolio of the loan's product.",
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "loan in portfolio",
+      "rdfs:range": {
+        "@id": "lend:Portfolio"
+      }
+    },
+    {
+      "@id": "lend:DelinquencyStatus",
+      "@type": "owl:Class",
+      "rdfs:comment": "A servicing status bucket, for example Performing, 30 Days Past Due or Charged Off.",
+      "rdfs:label": "Delinquency status"
+    },
+    {
+      "@id": "okg:outputPortTable",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:DataProduct"
+      },
+      "rdfs:label": "output port table",
+      "rdfs:range": {
+        "@id": "okg:DatabaseTable"
+      }
+    },
+    {
+      "@id": "lend:submittedYear",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:LoanApplication"
+      },
+      "rdfs:label": "submitted year",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "prov:Agent",
+      "@type": "owl:Class",
+      "rdfs:label": "Agent"
+    },
+    {
+      "@id": "okg:appliesToColumn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:DataQualityRule"
+      },
+      "rdfs:label": "applies to column",
+      "rdfs:range": {
+        "@id": "okg:TableColumn"
+      }
+    },
+    {
+      "@id": "lend:RiskGrade",
+      "@type": "owl:Class",
+      "rdfs:comment": "An internal credit grade assigned from the probability of default.",
+      "rdfs:label": "Risk grade"
+    },
+    {
+      "@id": "lend:probabilityOfDefaultCeiling",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:RiskGrade"
+      },
+      "rdfs:label": "probability of default ceiling",
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "okg:readsFrom",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:IntegrationTask"
+      },
+      "rdfs:label": "reads from",
+      "rdfs:range": {
+        "@id": "okg:DatabaseTable"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:used"
+      }
+    },
+    {
+      "@id": "lend:principalAmount",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "principal amount",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": "owl:Class",
+      "rdfs:label": "Concept"
+    },
+    {
+      "@id": "okg:pageVersionNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "page version number",
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      }
+    },
+    {
+      "@id": "okg:inGlossary",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "in glossary",
+      "rdfs:subPropertyOf": {
+        "@id": "skos:inScheme"
+      }
+    },
+    {
+      "@id": "okg:DefinitionStatement",
+      "@type": "owl:Class",
+      "rdfs:comment": "One definition of a term as stated by one source at one version. Kept as a node so conflicting definitions coexist with provenance.",
+      "rdfs:label": "Definition statement",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "okg:columnFeeds",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:TableColumn"
+      },
+      "rdfs:label": "column feeds",
+      "rdfs:range": {
+        "@id": "okg:TableColumn"
+      }
+    },
+    {
+      "@id": "lend:currentDelinquencyStatus",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "current delinquency status",
+      "rdfs:range": {
+        "@id": "lend:DelinquencyStatus"
+      }
+    },
+    {
+      "@id": "okg:fullyQualifiedName",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "fully qualified name",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:ingestedFromSystem",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:DatabaseTable"
+      },
+      "rdfs:label": "ingested from system",
+      "rdfs:range": {
+        "@id": "okg:InformationSystem"
+      }
+    },
+    {
+      "@id": "lend:assignedRiskGrade",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "lend:Loan"
+      },
+      "rdfs:label": "assigned risk grade",
+      "rdfs:range": {
+        "@id": "lend:RiskGrade"
+      }
+    },
+    {
+      "@id": "okg:department",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "department",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "okg:hasDefinitionStatement",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "okg:BusinessTerm"
+      },
+      "rdfs:label": "has definition statement",
+      "rdfs:range": {
+        "@id": "okg:DefinitionStatement"
+      }
+    },
+    {
+      "@id": "okg:Database",
+      "@type": "owl:Class",
+      "rdfs:label": "Database",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    }
+  ]
+}

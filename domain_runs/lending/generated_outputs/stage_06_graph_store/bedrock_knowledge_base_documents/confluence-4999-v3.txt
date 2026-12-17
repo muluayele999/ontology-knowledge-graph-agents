@@ -1,0 +1,1 @@
+Confluence page Legacy Loan Data Mart Notes (archived). Legacy Loan Data Mart NotesThe LOAN_DM.LN_MASTER table held one row per loan per month until the servicing conversion. Roll rates were computed from LOAN_DM.LN_HIST. The mart was retired when SERVICING_DB went live.

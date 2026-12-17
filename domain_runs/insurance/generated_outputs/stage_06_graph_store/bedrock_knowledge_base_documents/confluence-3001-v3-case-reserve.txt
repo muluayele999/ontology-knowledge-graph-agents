@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 3 (historical). Term: Case Reserve. Definition: Total reserve on a claim including expense reserves. Synonyms: none. Steward: Grace Holloway. Physical columns: none.

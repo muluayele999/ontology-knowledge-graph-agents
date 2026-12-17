@@ -1,0 +1,26 @@
+{
+  "domain": "pharma",
+  "graph_store_backend": "oxigraph",
+  "assembled_quads": 3448,
+  "loaded_quads": 3448,
+  "property_graph": {
+    "node_labels": 20,
+    "nodes": 436,
+    "edges": 723
+  },
+  "parity_checks": 25,
+  "parity_matches": 25,
+  "jsonld_exports": [
+    {
+      "file": "ontology_core_and_domain_module.jsonld",
+      "triples": 256,
+      "round_trip_identical": true
+    },
+    {
+      "file": "data_product_catalog.jsonld",
+      "triples": 59,
+      "round_trip_identical": true
+    }
+  ],
+  "knowledge_base_documents": 114
+}

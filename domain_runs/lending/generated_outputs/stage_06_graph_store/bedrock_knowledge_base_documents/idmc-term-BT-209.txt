@@ -1,0 +1,1 @@
+IDMC business term Borrower (Servicing). Term: Borrower. Definition: Person or business obligated to repay the loan. Linked columns: SERVICING_DB.CURATED.LOAN.BORROWER_NAME, SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME.

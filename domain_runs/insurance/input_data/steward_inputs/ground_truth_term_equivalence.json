@@ -1,0 +1,69 @@
+{
+  "purpose": "Used only to score entity resolution and to build gold answers. The pipeline itself never reads this file.",
+  "groups": {
+    "policy-number": [
+      "idmc:BT-101",
+      "confluence:3002:Policy ID"
+    ],
+    "named-insured": [
+      "idmc:BT-102",
+      "confluence:3002:Named Insured"
+    ],
+    "policy-year": [
+      "idmc:BT-103",
+      "confluence:3002:Policy Year"
+    ],
+    "claim-number": [
+      "idmc:BT-104",
+      "confluence:3001:Claim ID",
+      "confluence:3001v3:Claim ID"
+    ],
+    "date-of-loss": [
+      "idmc:BT-105",
+      "confluence:3001:Loss Date",
+      "confluence:3003:Date of Loss"
+    ],
+    "incurred-loss": [
+      "idmc:BT-106",
+      "confluence:3003:Incurred Losses"
+    ],
+    "loss-ratio": [
+      "idmc:BT-107",
+      "confluence:3003:Loss Ratio"
+    ],
+    "earned-premium": [
+      "idmc:BT-108",
+      "confluence:3003:Earned Premium"
+    ],
+    "case-reserve": [
+      "idmc:BT-109",
+      "confluence:3001:Case Reserve",
+      "confluence:3001v3:Case Reserve"
+    ],
+    "subscriber": [
+      "idmc:BT-110",
+      "confluence:3004:Subscriber"
+    ],
+    "member": [
+      "idmc:BT-111",
+      "confluence:3004:Member"
+    ],
+    "procedure-code": [
+      "idmc:BT-112",
+      "confluence:3004:CDT Procedure Code"
+    ],
+    "work-queue": [
+      "idmc:BT-113",
+      "confluence:3001:Work Queue"
+    ],
+    "member-count": [
+      "idmc:BT-114"
+    ],
+    "claimant": [
+      "confluence:3001:Claimant"
+    ],
+    "risk-score": [
+      "confluence:3002:Risk Score"
+    ]
+  }
+}

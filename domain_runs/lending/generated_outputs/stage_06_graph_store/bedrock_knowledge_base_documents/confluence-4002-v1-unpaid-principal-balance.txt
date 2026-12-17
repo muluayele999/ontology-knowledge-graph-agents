@@ -1,0 +1,1 @@
+Glossary page Servicing and Collections Glossary version 1 (current). Term: Unpaid Principal Balance. Definition: Unpaid principal on the loan as of the latest servicing cycle. Synonyms: UPB, Outstanding Principal Balance. Steward: Daniel Osei. Physical columns: SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE.

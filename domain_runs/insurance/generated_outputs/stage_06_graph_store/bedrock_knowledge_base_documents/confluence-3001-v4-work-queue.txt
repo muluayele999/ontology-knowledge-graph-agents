@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 4 (current). Term: Work Queue. Definition: Claims handling queue to which a triage rule routes an open claim. Synonyms: Triage Queue. Steward: Ravi Menon. Physical columns: claims_lakehouse.gold.claim_triage_queue.work_queue_code.

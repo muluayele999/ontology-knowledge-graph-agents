@@ -1,0 +1,1 @@
+Claim CLM-200011 against policy POL-100020, line of business Homeowners, coverage HO-DWELL, accident year 2024, status Open. Routed to work queue Fast Track by triage rule Default fast track.

@@ -1,0 +1,1 @@
+IDMC integration task T08 Publish claims experience reads claims_lakehouse.silver.claim_header, claims_lakehouse.silver.claim_payment, claims_lakehouse.silver.claim_reserve and writes claims_lakehouse.gold.claims_experience.

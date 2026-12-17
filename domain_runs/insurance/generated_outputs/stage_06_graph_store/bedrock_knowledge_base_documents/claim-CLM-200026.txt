@@ -1,0 +1,1 @@
+Claim CLM-200026 against policy POL-100049, line of business Workers Compensation, coverage WC-MED, accident year 2024, status Reopened. Routed to work queue Large Loss by triage rule High reserve claim.

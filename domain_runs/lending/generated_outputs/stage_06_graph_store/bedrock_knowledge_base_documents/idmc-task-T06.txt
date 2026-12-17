@@ -1,0 +1,1 @@
+IDMC integration task T06 Open collections cases for delinquent loans reads SERVICING_DB.CURATED.LOAN, SERVICING_DB.CURATED.PAYMENT and writes SERVICING_DB.CURATED.COLLECTIONS_CASE.

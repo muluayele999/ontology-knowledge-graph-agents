@@ -1,0 +1,1 @@
+<h1>Book of Business</h1><p>Data product DP-01. Steward: <ac:link><ri:user ri:account-id="acc-102"/></ac:link>.</p><p>Policy counts and written premium by product, policy year and state.</p><p>Output table: <code>POLICY_DB.PRODUCT.BOOK_OF_BUSINESS</code></p><p>Covered claims: none</p>

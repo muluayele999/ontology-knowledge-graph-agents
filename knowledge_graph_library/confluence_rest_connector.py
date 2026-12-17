@@ -19,8 +19,8 @@ EXPECTED INPUTS
     The two credential environment variables
 
 EXPECTED OUTPUTS
-    input_data/source_exports/confluence_live/page_index.json
-    input_data/source_exports/confluence_live/pages/*.xml
+    domain_runs/<domain>/input_data/source_exports/confluence_live/page_index.json
+    domain_runs/<domain>/input_data/source_exports/confluence_live/pages/*.xml
 
 HOW TO RUN
     From the repository home:

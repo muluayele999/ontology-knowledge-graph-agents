@@ -1,0 +1,13 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/confluence/page/2001/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2001/version/1,Data product: Book of Business version 1
+https://data.example.org/okga/confluence/page/2002/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2002/version/1,Data product: Claims Experience version 1
+https://data.example.org/okga/confluence/page/2003/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2003/version/1,Data product: Claim Triage Queue version 1
+https://data.example.org/okga/confluence/page/2004/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2004/version/1,Data product: Dental Utilization version 1
+https://data.example.org/okga/confluence/page/2005/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2005/version/1,Data product: Loss Ratio by Product version 1
+https://data.example.org/okga/confluence/page/2006/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2006/version/1,Data product: Provider Network Adequacy version 1
+https://data.example.org/okga/confluence/page/3001/version/3,DocumentPageVersion,https://data.example.org/okga/confluence/page/3001/version/3,Claims Data Glossary version 3
+https://data.example.org/okga/confluence/page/3001/version/4,DocumentPageVersion,https://data.example.org/okga/confluence/page/3001/version/4,Claims Data Glossary version 4
+https://data.example.org/okga/confluence/page/3002/version/2,DocumentPageVersion,https://data.example.org/okga/confluence/page/3002/version/2,Policy and Underwriting Glossary version 2
+https://data.example.org/okga/confluence/page/3003/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/3003/version/1,Finance and Actuarial Glossary version 1
+https://data.example.org/okga/confluence/page/3004/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/3004/version/1,Dental Benefits Glossary version 1
+https://data.example.org/okga/confluence/page/3999/version/5,DocumentPageVersion,https://data.example.org/okga/confluence/page/3999/version/5,Legacy Claims Warehouse Notes version 5

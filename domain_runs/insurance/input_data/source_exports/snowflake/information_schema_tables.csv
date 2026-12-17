@@ -1,0 +1,17 @@
+TABLE_CATALOG,TABLE_SCHEMA,TABLE_NAME,TABLE_TYPE,ROW_COUNT,COMMENT,TABLE_OWNER
+POLICY_DB,RAW,PAS_POLICY_EXTRACT,BASE TABLE,115735,Daily extract of policy records from the policy administration system.,POLICY_DB_OWNER_ROLE
+POLICY_DB,RAW,PAS_COVERAGE_EXTRACT,BASE TABLE,247205,Daily extract of coverage records from the policy administration system.,POLICY_DB_OWNER_ROLE
+POLICY_DB,RAW,UW_SUBMISSION_EXTRACT,BASE TABLE,99477,Submission and decision extract from the underwriting workbench.,POLICY_DB_OWNER_ROLE
+POLICY_DB,CURATED,POLICY,BASE TABLE,136243,Conformed policy table for property and casualty lines.,POLICY_DB_OWNER_ROLE
+POLICY_DB,CURATED,COVERAGE,BASE TABLE,191384,Conformed policy coverage table.,POLICY_DB_OWNER_ROLE
+POLICY_DB,CURATED,UNDERWRITING_DECISION,BASE TABLE,20415,Conformed underwriting decisions with risk scores.,POLICY_DB_OWNER_ROLE
+POLICY_DB,PRODUCT,BOOK_OF_BUSINESS,BASE TABLE,126257,Output port of the Book of Business data product.,POLICY_DB_OWNER_ROLE
+DENTAL_DB,RAW,BENEFITS_ENROLLMENT_EXTRACT,BASE TABLE,79316,Enrollment extract from the benefits administration system.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,RAW,GROUP_POLICY_EXTRACT,BASE TABLE,166229,Employer group policy extract from the benefits administration system.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,RAW,PROVIDER_NETWORK_EXTRACT,BASE TABLE,155725,Provider directory extract with network participation.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,CURATED,POLICY,BASE TABLE,203179,Conformed employer group dental policy table. Same table name as the P&C policy table.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,CURATED,MEMBER_ELIGIBILITY,BASE TABLE,155108,Conformed dental member eligibility spans.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,CURATED,PROVIDER,BASE TABLE,235109,Conformed dental provider table.,DENTAL_DB_OWNER_ROLE
+DENTAL_DB,PRODUCT,PROVIDER_NETWORK_ADEQUACY,BASE TABLE,51326,Output port of the Provider Network Adequacy data product.,DENTAL_DB_OWNER_ROLE
+FINANCE_DB,CURATED,EARNED_PREMIUM,BASE TABLE,85295,Earned premium by policy and accounting period.,FINANCE_DB_OWNER_ROLE
+FINANCE_DB,PRODUCT,LOSS_RATIO_BY_PRODUCT,BASE TABLE,92173,Output port of the Loss Ratio by Product data product.,FINANCE_DB_OWNER_ROLE

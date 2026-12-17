@@ -1,0 +1,1 @@
+Confluence page Data product: Dental Utilization (current). Dental UtilizationData product DP-04. Steward: .Dental claim lines, members and paid amounts by procedure category and service year.Output table: claims_lakehouse.gold.dental_utilizationCovered claims: CLM-200027, CLM-200028, CLM-200029, CLM-200030, CLM-200031, CLM-200032

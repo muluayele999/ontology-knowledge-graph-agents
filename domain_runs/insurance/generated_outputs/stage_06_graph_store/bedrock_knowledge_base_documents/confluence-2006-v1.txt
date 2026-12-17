@@ -1,0 +1,1 @@
+Confluence page Data product: Provider Network Adequacy (current). Provider Network AdequacyData product DP-06. Steward: to be assigned.Dental providers and members by network, county and specialty.Output table: DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACYCovered claims: none

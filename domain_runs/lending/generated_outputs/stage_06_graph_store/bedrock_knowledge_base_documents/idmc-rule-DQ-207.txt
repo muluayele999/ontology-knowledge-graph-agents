@@ -1,0 +1,1 @@
+Data quality rule DQ-207 Application identifier is unique (uniqueness) applies to ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID.

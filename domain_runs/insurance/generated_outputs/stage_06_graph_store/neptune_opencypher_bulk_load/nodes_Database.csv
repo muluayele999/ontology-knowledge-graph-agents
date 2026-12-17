@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/warehouse/database/DENTAL_DB,Database,https://data.example.org/okga/warehouse/database/DENTAL_DB,DENTAL_DB
+https://data.example.org/okga/warehouse/database/FINANCE_DB,Database,https://data.example.org/okga/warehouse/database/FINANCE_DB,FINANCE_DB
+https://data.example.org/okga/warehouse/database/POLICY_DB,Database,https://data.example.org/okga/warehouse/database/POLICY_DB,POLICY_DB
+https://data.example.org/okga/warehouse/database/claims_lakehouse,Database,https://data.example.org/okga/warehouse/database/claims_lakehouse,claims_lakehouse

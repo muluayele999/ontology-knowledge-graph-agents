@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/delinquency-status/CO,DelinquencyStatus,https://data.example.org/okga/delinquency-status/CO,Charged Off
+https://data.example.org/okga/delinquency-status/DPD30,DelinquencyStatus,https://data.example.org/okga/delinquency-status/DPD30,30 Days Past Due
+https://data.example.org/okga/delinquency-status/DPD60,DelinquencyStatus,https://data.example.org/okga/delinquency-status/DPD60,60 Days Past Due
+https://data.example.org/okga/delinquency-status/DPD90,DelinquencyStatus,https://data.example.org/okga/delinquency-status/DPD90,90 Days Past Due
+https://data.example.org/okga/delinquency-status/PERF,DelinquencyStatus,https://data.example.org/okga/delinquency-status/PERF,Performing

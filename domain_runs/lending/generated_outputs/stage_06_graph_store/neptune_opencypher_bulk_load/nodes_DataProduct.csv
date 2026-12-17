@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/data-product/DP-01,DataProduct,https://data.example.org/okga/data-product/DP-01,Origination Funnel
+https://data.example.org/okga/data-product/DP-02,DataProduct,https://data.example.org/okga/data-product/DP-02,Delinquency Roll Rate
+https://data.example.org/okga/data-product/DP-03,DataProduct,https://data.example.org/okga/data-product/DP-03,Collections Worklist
+https://data.example.org/okga/data-product/DP-04,DataProduct,https://data.example.org/okga/data-product/DP-04,Credit Loss Forecast
+https://data.example.org/okga/data-product/DP-05,DataProduct,https://data.example.org/okga/data-product/DP-05,Portfolio Risk Summary

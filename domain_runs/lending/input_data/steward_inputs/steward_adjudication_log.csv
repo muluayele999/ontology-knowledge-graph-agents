@@ -1,0 +1,3 @@
+LABEL_A,LABEL_B,DECISION,DECIDED_BY,RATIONALE
+Expected Credit Losses,Expected Credit Loss,accept,P04,Same measure. The finance page uses the plural form.
+Loan Amount,Loan Count,reject,P02,An amount of credit on one loan and a count of loans are different concepts.

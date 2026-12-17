@@ -1,0 +1,444 @@
+[
+  {
+    "question_id": "Q001",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Marcus Delgado"
+    ],
+    "opencypher_answers": [
+      "Marcus Delgado"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q002",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Grace Holloway"
+    ],
+    "opencypher_answers": [
+      "Grace Holloway"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q003",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Ravi Menon"
+    ],
+    "opencypher_answers": [
+      "Ravi Menon"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q004",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q005",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+      "DENTAL_DB.CURATED.POLICY",
+      "DENTAL_DB.CURATED.PROVIDER",
+      "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+      "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+      "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+      "FINANCE_DB.CURATED.EARNED_PREMIUM",
+      "POLICY_DB.CURATED.COVERAGE",
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.bronze.dental_claim_line_extract",
+      "claims_lakehouse.gold.claims_experience",
+      "claims_lakehouse.silver.claim_header",
+      "claims_lakehouse.silver.claim_payment",
+      "claims_lakehouse.silver.claim_reserve",
+      "claims_lakehouse.silver.dental_claim_line"
+    ],
+    "opencypher_answers": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+      "DENTAL_DB.CURATED.POLICY",
+      "DENTAL_DB.CURATED.PROVIDER",
+      "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+      "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+      "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+      "FINANCE_DB.CURATED.EARNED_PREMIUM",
+      "POLICY_DB.CURATED.COVERAGE",
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.bronze.dental_claim_line_extract",
+      "claims_lakehouse.gold.claims_experience",
+      "claims_lakehouse.silver.claim_header",
+      "claims_lakehouse.silver.claim_payment",
+      "claims_lakehouse.silver.claim_reserve",
+      "claims_lakehouse.silver.dental_claim_line"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q006",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.CURATED.UNDERWRITING_DECISION",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.silver.claim_header",
+      "claims_lakehouse.silver.claim_reserve"
+    ],
+    "opencypher_answers": [
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.CURATED.UNDERWRITING_DECISION",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "POLICY_DB.RAW.UW_SUBMISSION_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.silver.claim_header",
+      "claims_lakehouse.silver.claim_reserve"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q007",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+      "DENTAL_DB.CURATED.POLICY",
+      "DENTAL_DB.CURATED.PROVIDER",
+      "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+      "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+      "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+      "claims_lakehouse.bronze.dental_claim_line_extract",
+      "claims_lakehouse.silver.dental_claim_line"
+    ],
+    "opencypher_answers": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY",
+      "DENTAL_DB.CURATED.POLICY",
+      "DENTAL_DB.CURATED.PROVIDER",
+      "DENTAL_DB.RAW.BENEFITS_ENROLLMENT_EXTRACT",
+      "DENTAL_DB.RAW.GROUP_POLICY_EXTRACT",
+      "DENTAL_DB.RAW.PROVIDER_NETWORK_EXTRACT",
+      "claims_lakehouse.bronze.dental_claim_line_extract",
+      "claims_lakehouse.silver.dental_claim_line"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q008",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.silver.claim_reserve"
+    ],
+    "opencypher_answers": [
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT",
+      "claims_lakehouse.bronze.claim_center_extract",
+      "claims_lakehouse.silver.claim_reserve"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q009",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "POLICY_DB.CURATED.COVERAGE",
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "POLICY_DB.CURATED.COVERAGE",
+      "POLICY_DB.CURATED.POLICY",
+      "POLICY_DB.RAW.PAS_COVERAGE_EXTRACT",
+      "POLICY_DB.RAW.PAS_POLICY_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q010",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "opencypher_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q011",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Claim Triage Queue"
+    ],
+    "opencypher_answers": [
+      "Claim Triage Queue"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q012",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Dental Utilization",
+      "Loss Ratio by Product",
+      "Provider Network Adequacy"
+    ],
+    "opencypher_answers": [
+      "Dental Utilization",
+      "Loss Ratio by Product",
+      "Provider Network Adequacy"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q013",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Book of Business",
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "opencypher_answers": [
+      "Book of Business",
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q018",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME"
+    ],
+    "opencypher_answers": [
+      "POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q019",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q020",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "claims_lakehouse.gold.claim_triage_queue.claimant_name"
+    ],
+    "opencypher_answers": [
+      "claims_lakehouse.gold.claim_triage_queue.claimant_name"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q021",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "claims_lakehouse.gold.dental_utilization.member_birth_date"
+    ],
+    "opencypher_answers": [
+      "claims_lakehouse.gold.dental_utilization.member_birth_date"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q026",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (p:Policy)-[:policyOfProduct]->(x:InsuranceProduct {iri: $iri}) WHERE p.policyYear = $policy_year RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "POL-100023"
+    ],
+    "opencypher_answers": [
+      "POL-100023"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q027",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (p:Policy)-[:policyOfProduct]->(x:InsuranceProduct {iri: $iri}) WHERE p.policyYear = $policy_year RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "POL-100003",
+      "POL-100004",
+      "POL-100005"
+    ],
+    "opencypher_answers": [
+      "POL-100003",
+      "POL-100004",
+      "POL-100005"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q028",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (p:Policy)-[:policyOfProduct]->(x:InsuranceProduct {iri: $iri}) WHERE p.policyYear = $policy_year RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "POL-100060"
+    ],
+    "opencypher_answers": [
+      "POL-100060"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q029",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (p:Policy)-[:policyOfProduct]->(x:InsuranceProduct {iri: $iri}) WHERE p.policyYear = $policy_year RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q034",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnClaim]->(c:Claim)-[:claimUnderLineOfBusiness]->(l:LineOfBusiness {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "opencypher_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q035",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnClaim]->(c:Claim)-[:claimUnderLineOfBusiness]->(l:LineOfBusiness {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Dental Utilization",
+      "Loss Ratio by Product"
+    ],
+    "opencypher_answers": [
+      "Dental Utilization",
+      "Loss Ratio by Product"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q036",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnClaim]->(c:Claim)-[:claimUnderLineOfBusiness]->(l:LineOfBusiness {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "opencypher_answers": [
+      "Claim Triage Queue",
+      "Claims Experience",
+      "Loss Ratio by Product"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q037",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (p:DataProduct)-[:containsDataOnClaim]->(c:Claim)-[:claimUnderLineOfBusiness]->(l:LineOfBusiness {iri: $iri}) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q038",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (c:Claim)-[:routedToWorkQueue]->(q:WorkQueue {iri: $iri}) RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLM-200006",
+      "CLM-200016",
+      "CLM-200020"
+    ],
+    "opencypher_answers": [
+      "CLM-200006",
+      "CLM-200016",
+      "CLM-200020"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q039",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (c:Claim)-[:routedToWorkQueue]->(q:WorkQueue {iri: $iri}) RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLM-200017",
+      "CLM-200026"
+    ],
+    "opencypher_answers": [
+      "CLM-200017",
+      "CLM-200026"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q040",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (c:Claim)-[:routedToWorkQueue]->(q:WorkQueue {iri: $iri}) RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLM-200008"
+    ],
+    "opencypher_answers": [
+      "CLM-200008"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q041",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (c:Claim)-[:routedToWorkQueue]->(q:WorkQueue {iri: $iri}) RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "CLM-200003",
+      "CLM-200009",
+      "CLM-200011"
+    ],
+    "opencypher_answers": [
+      "CLM-200003",
+      "CLM-200009",
+      "CLM-200011"
+    ],
+    "match": true
+  }
+]

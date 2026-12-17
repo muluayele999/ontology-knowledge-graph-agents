@@ -1,7 +1,7 @@
 [
   {
     "name": "answer_from_knowledge_graph",
-    "description": "Answer a question about enterprise data assets from the Neptune knowledge graph: data product stewards, upstream table lineage, data products affected by a table change, business term definitions with their sources, personal data columns, columns implementing a business term, data quality rules on a table, clinical studies by compound and phase, and data products covering an indication. Returns status (answered or declined), answer_text, answer_labels, groundedness_verdict and the evidence quads.",
+    "description": "Answer a question about enterprise data assets from the Neptune knowledge graph: data product stewards, upstream table lineage, data products affected by a table change, business term definitions with their sources, personal data columns, columns implementing a business term, data quality rules on a table, and {domain_scope}. Returns status (answered or declined), answer_text, answer_labels, groundedness_verdict and the evidence quads.",
     "inputSchema": {
       "type": "object",
       "properties": {

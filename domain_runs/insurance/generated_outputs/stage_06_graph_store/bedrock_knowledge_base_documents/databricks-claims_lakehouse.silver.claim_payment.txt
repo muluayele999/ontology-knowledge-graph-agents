@@ -1,0 +1,1 @@
+Databricks Unity Catalog table claims_lakehouse.silver.claim_payment. Conformed claim payments. Columns: claims_lakehouse.silver.claim_payment.claim_id STRING Claim identifier; claims_lakehouse.silver.claim_payment.payment_date DATE Payment date; claims_lakehouse.silver.claim_payment.paid_amount DECIMAL(14,2) Amount paid.

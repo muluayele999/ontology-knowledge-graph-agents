@@ -1,0 +1,1 @@
+IDMC integration task T16 Compute earned premium reads POLICY_DB.CURATED.POLICY, POLICY_DB.CURATED.COVERAGE and writes FINANCE_DB.CURATED.EARNED_PREMIUM.

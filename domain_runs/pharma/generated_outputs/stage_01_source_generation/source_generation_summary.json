@@ -1,0 +1,14 @@
+{
+  "domain": "pharma",
+  "studies": 28,
+  "study_sites": 100,
+  "tables": 23,
+  "databricks_tables": 0,
+  "columns": 113,
+  "mapping_tasks": 15,
+  "business_terms": 12,
+  "data_quality_rules": 10,
+  "data_products": 4,
+  "confluence_pages": 9,
+  "evaluation_questions": 43
+}

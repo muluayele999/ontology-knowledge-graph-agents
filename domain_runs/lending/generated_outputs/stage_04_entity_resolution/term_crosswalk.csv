@@ -1,0 +1,33 @@
+canonical_label,canonical_iri,source_term_key,source_label,source,resolution_method,is_current
+Application Identifier,https://data.example.org/okga/term/canonical/application-identifier,confluence:4001:Application ID,Application ID,CONFLUENCE page 4001 version 3,rule_normalized_label,True
+Application Identifier,https://data.example.org/okga/term/canonical/application-identifier,idmc:BT-211,Application Identifier,IDMC,rule_normalized_label,True
+Credit Score,https://data.example.org/okga/term/canonical/credit-score,confluence:4001:Bureau Score,Bureau Score,CONFLUENCE page 4001 version 3,rule_synonym,True
+Credit Score,https://data.example.org/okga/term/canonical/credit-score,idmc:BT-210,Credit Score,IDMC,rule_synonym,True
+Principal Amount,https://data.example.org/okga/term/canonical/principal-amount,confluence:4001:Loan Amount,Loan Amount,CONFLUENCE page 4001 version 3,rule_exact_label,True
+Principal Amount,https://data.example.org/okga/term/canonical/principal-amount,confluence:4001v2:Loan Amount,Loan Amount,CONFLUENCE page 4001 version 2,rule_exact_label,False
+Principal Amount,https://data.example.org/okga/term/canonical/principal-amount,idmc:BT-204,Principal Amount,IDMC,rule_synonym,True
+Origination Date,https://data.example.org/okga/term/canonical/origination-date,confluence:4001:Origination Date,Origination Date,CONFLUENCE page 4001 version 3,rule_exact_label,True
+Origination Date,https://data.example.org/okga/term/canonical/origination-date,confluence:4001v2:Origination Date,Origination Date,CONFLUENCE page 4001 version 2,rule_exact_label,False
+Origination Date,https://data.example.org/okga/term/canonical/origination-date,confluence:4004:Origination Date,Origination Date,CONFLUENCE page 4004 version 1,rule_exact_label,True
+Origination Date,https://data.example.org/okga/term/canonical/origination-date,idmc:BT-202,Origination Date,IDMC,rule_exact_label,True
+Collections Strategy,https://data.example.org/okga/term/canonical/collections-strategy,confluence:4002:Collections Strategy,Collections Strategy,CONFLUENCE page 4002 version 1,rule_exact_label,True
+Collections Strategy,https://data.example.org/okga/term/canonical/collections-strategy,idmc:BT-213,Collections Strategy,IDMC,rule_exact_label,True
+Days Past Due,https://data.example.org/okga/term/canonical/days-past-due,confluence:4002:DPD,DPD,CONFLUENCE page 4002 version 1,rule_synonym,True
+Days Past Due,https://data.example.org/okga/term/canonical/days-past-due,confluence:4003:Days Past Due,Days Past Due,CONFLUENCE page 4003 version 2,rule_exact_label,True
+Days Past Due,https://data.example.org/okga/term/canonical/days-past-due,idmc:BT-203,Days Past Due,IDMC,rule_exact_label,True
+Loan Number,https://data.example.org/okga/term/canonical/loan-number,confluence:4002:Loan ID,Loan ID,CONFLUENCE page 4002 version 1,rule_synonym,True
+Loan Number,https://data.example.org/okga/term/canonical/loan-number,idmc:BT-201,Loan Number,IDMC,rule_synonym,True
+Promise to Pay,https://data.example.org/okga/term/canonical/promise-to-pay,confluence:4002:Promise to Pay,Promise to Pay,CONFLUENCE page 4002 version 1,singleton,True
+Outstanding Principal Balance,https://data.example.org/okga/term/canonical/outstanding-principal-balance,confluence:4002:Unpaid Principal Balance,Unpaid Principal Balance,CONFLUENCE page 4002 version 1,rule_synonym,True
+Outstanding Principal Balance,https://data.example.org/okga/term/canonical/outstanding-principal-balance,idmc:BT-205,Outstanding Principal Balance,IDMC,rule_synonym,True
+Charge-Off,https://data.example.org/okga/term/canonical/charge-off,confluence:4003:Charge Off,Charge Off,CONFLUENCE page 4003 version 2,rule_normalized_label,True
+Charge-Off,https://data.example.org/okga/term/canonical/charge-off,idmc:BT-208,Charge-Off,IDMC,rule_normalized_label,True
+Probability of Default,https://data.example.org/okga/term/canonical/probability-of-default,confluence:4003:PD,PD,CONFLUENCE page 4003 version 2,rule_synonym,True
+Probability of Default,https://data.example.org/okga/term/canonical/probability-of-default,idmc:BT-207,Probability of Default,IDMC,rule_synonym,True
+Risk Grade,https://data.example.org/okga/term/canonical/risk-grade,confluence:4003:Risk Grade,Risk Grade,CONFLUENCE page 4003 version 2,rule_exact_label,True
+Risk Grade,https://data.example.org/okga/term/canonical/risk-grade,idmc:BT-206,Risk Grade,IDMC,rule_exact_label,True
+Expected Credit Loss,https://data.example.org/okga/term/canonical/expected-credit-loss,confluence:4004:Expected Credit Losses,Expected Credit Losses,CONFLUENCE page 4004 version 1,steward_decision,True
+Expected Credit Loss,https://data.example.org/okga/term/canonical/expected-credit-loss,idmc:BT-212,Expected Credit Loss,IDMC,steward_decision,True
+Exposure Amount,https://data.example.org/okga/term/canonical/exposure-amount,confluence:4004:Exposure Amount,Exposure Amount,CONFLUENCE page 4004 version 1,singleton,True
+Borrower,https://data.example.org/okga/term/canonical/borrower,idmc:BT-209,Borrower,IDMC,singleton,True
+Loan Count,https://data.example.org/okga/term/canonical/loan-count,idmc:BT-214,Loan Count,IDMC,singleton,True

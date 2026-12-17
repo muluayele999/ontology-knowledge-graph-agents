@@ -1,0 +1,33 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/confluence/4001/v2/loan-amount,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v2/loan-amount,Loan Amount
+https://data.example.org/okga/term/confluence/4001/v2/origination-date,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v2/origination-date,Origination Date
+https://data.example.org/okga/term/confluence/4001/v3/application-id,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v3/application-id,Application ID
+https://data.example.org/okga/term/confluence/4001/v3/bureau-score,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v3/bureau-score,Bureau Score
+https://data.example.org/okga/term/confluence/4001/v3/loan-amount,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v3/loan-amount,Loan Amount
+https://data.example.org/okga/term/confluence/4001/v3/origination-date,BusinessTerm,https://data.example.org/okga/term/confluence/4001/v3/origination-date,Origination Date
+https://data.example.org/okga/term/confluence/4002/v1/collections-strategy,BusinessTerm,https://data.example.org/okga/term/confluence/4002/v1/collections-strategy,Collections Strategy
+https://data.example.org/okga/term/confluence/4002/v1/dpd,BusinessTerm,https://data.example.org/okga/term/confluence/4002/v1/dpd,DPD
+https://data.example.org/okga/term/confluence/4002/v1/loan-id,BusinessTerm,https://data.example.org/okga/term/confluence/4002/v1/loan-id,Loan ID
+https://data.example.org/okga/term/confluence/4002/v1/promise-to-pay,BusinessTerm,https://data.example.org/okga/term/confluence/4002/v1/promise-to-pay,Promise to Pay
+https://data.example.org/okga/term/confluence/4002/v1/unpaid-principal-balance,BusinessTerm,https://data.example.org/okga/term/confluence/4002/v1/unpaid-principal-balance,Unpaid Principal Balance
+https://data.example.org/okga/term/confluence/4003/v2/charge-off,BusinessTerm,https://data.example.org/okga/term/confluence/4003/v2/charge-off,Charge Off
+https://data.example.org/okga/term/confluence/4003/v2/days-past-due,BusinessTerm,https://data.example.org/okga/term/confluence/4003/v2/days-past-due,Days Past Due
+https://data.example.org/okga/term/confluence/4003/v2/pd,BusinessTerm,https://data.example.org/okga/term/confluence/4003/v2/pd,PD
+https://data.example.org/okga/term/confluence/4003/v2/risk-grade,BusinessTerm,https://data.example.org/okga/term/confluence/4003/v2/risk-grade,Risk Grade
+https://data.example.org/okga/term/confluence/4004/v1/expected-credit-losses,BusinessTerm,https://data.example.org/okga/term/confluence/4004/v1/expected-credit-losses,Expected Credit Losses
+https://data.example.org/okga/term/confluence/4004/v1/exposure-amount,BusinessTerm,https://data.example.org/okga/term/confluence/4004/v1/exposure-amount,Exposure Amount
+https://data.example.org/okga/term/confluence/4004/v1/origination-date,BusinessTerm,https://data.example.org/okga/term/confluence/4004/v1/origination-date,Origination Date
+https://data.example.org/okga/term/idmc/BT-201,BusinessTerm,https://data.example.org/okga/term/idmc/BT-201,Loan Number
+https://data.example.org/okga/term/idmc/BT-202,BusinessTerm,https://data.example.org/okga/term/idmc/BT-202,Origination Date
+https://data.example.org/okga/term/idmc/BT-203,BusinessTerm,https://data.example.org/okga/term/idmc/BT-203,Days Past Due
+https://data.example.org/okga/term/idmc/BT-204,BusinessTerm,https://data.example.org/okga/term/idmc/BT-204,Principal Amount
+https://data.example.org/okga/term/idmc/BT-205,BusinessTerm,https://data.example.org/okga/term/idmc/BT-205,Outstanding Principal Balance
+https://data.example.org/okga/term/idmc/BT-206,BusinessTerm,https://data.example.org/okga/term/idmc/BT-206,Risk Grade
+https://data.example.org/okga/term/idmc/BT-207,BusinessTerm,https://data.example.org/okga/term/idmc/BT-207,Probability of Default
+https://data.example.org/okga/term/idmc/BT-208,BusinessTerm,https://data.example.org/okga/term/idmc/BT-208,Charge-Off
+https://data.example.org/okga/term/idmc/BT-209,BusinessTerm,https://data.example.org/okga/term/idmc/BT-209,Borrower
+https://data.example.org/okga/term/idmc/BT-210,BusinessTerm,https://data.example.org/okga/term/idmc/BT-210,Credit Score
+https://data.example.org/okga/term/idmc/BT-211,BusinessTerm,https://data.example.org/okga/term/idmc/BT-211,Application Identifier
+https://data.example.org/okga/term/idmc/BT-212,BusinessTerm,https://data.example.org/okga/term/idmc/BT-212,Expected Credit Loss
+https://data.example.org/okga/term/idmc/BT-213,BusinessTerm,https://data.example.org/okga/term/idmc/BT-213,Collections Strategy
+https://data.example.org/okga/term/idmc/BT-214,BusinessTerm,https://data.example.org/okga/term/idmc/BT-214,Loan Count

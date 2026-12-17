@@ -1,0 +1,1 @@
+IDMC business term Application Identifier (Origination). Term: Application Identifier. Definition: Identifier the origination system assigns to a credit application. Linked columns: ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID, ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT.APPLICATION_ID.

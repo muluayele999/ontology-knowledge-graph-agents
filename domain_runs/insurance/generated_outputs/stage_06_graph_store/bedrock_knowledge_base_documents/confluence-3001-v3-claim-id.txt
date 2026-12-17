@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 3 (historical). Term: Claim ID. Definition: Identifier of a claim in the legacy claim system. Synonyms: none. Steward: Grace Holloway. Physical columns: none.

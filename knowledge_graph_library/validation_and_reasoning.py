@@ -7,11 +7,11 @@ output of the rules before it), writes the derived triples to the named graph "i
 and validates the result against the SHACL shapes.
 
 EXPECTED INPUTS
-    generated_outputs/stage_02_ontology/ontology_named_graphs.nq
-    generated_outputs/stage_03_mapping/source_named_graphs.nq
-    generated_outputs/stage_04_entity_resolution/entity_resolution_named_graph.nq
+    domain_runs/<domain>/generated_outputs/stage_02_ontology/ontology_named_graphs.nq
+    domain_runs/<domain>/generated_outputs/stage_03_mapping/source_named_graphs.nq
+    domain_runs/<domain>/generated_outputs/stage_04_entity_resolution/entity_resolution_named_graph.nq
     ontology/materialization_rules.yaml
-    ontology/shacl_shapes/*.ttl
+    ontology/shacl_shapes/enterprise_metadata_shapes.ttl and the domain pack's shapes file
 
 EXPECTED OUTPUTS
     Union rdflib Graph, inferred Dataset graph, SHACL result summary.
@@ -68,9 +68,9 @@ def apply_materialization_rules(union: Graph, rules_file: Path) -> tuple[Dataset
     return inferred_dataset, report
 
 
-def load_shapes(shapes_folder: Path) -> Graph:
+def load_shapes(shape_files: list[Path]) -> Graph:
     shapes = Graph()
-    for shape_file in sorted(shapes_folder.glob("*.ttl")):
+    for shape_file in shape_files:
         shapes.parse(shape_file, format="turtle")
     return shapes
 

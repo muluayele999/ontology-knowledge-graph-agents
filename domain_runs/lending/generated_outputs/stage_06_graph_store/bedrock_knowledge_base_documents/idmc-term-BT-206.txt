@@ -1,0 +1,1 @@
+IDMC business term Risk Grade (Credit Risk). Term: Risk Grade. Definition: Internal credit grade from A to E assigned from the probability of default. Linked columns: RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.RISK_GRADE, RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY.RISK_GRADE.

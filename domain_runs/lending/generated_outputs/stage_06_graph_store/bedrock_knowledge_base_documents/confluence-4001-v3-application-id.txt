@@ -1,0 +1,1 @@
+Glossary page Origination Glossary version 3 (current). Term: Application ID. Definition: Identifier the origination system assigns to a credit application. Synonyms: none. Steward: Hannah Whitaker. Physical columns: ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID.

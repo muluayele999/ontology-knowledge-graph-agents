@@ -1,0 +1,1 @@
+Confluence page Data product: Book of Business (current). Book of BusinessData product DP-01. Steward: .Policy counts and written premium by product, policy year and state.Output table: POLICY_DB.PRODUCT.BOOK_OF_BUSINESSCovered claims: none

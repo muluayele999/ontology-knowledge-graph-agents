@@ -1,0 +1,11 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/dq-rule/DQ-201,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-201,Loan identifier is never null
+https://data.example.org/okga/idmc/dq-rule/DQ-202,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-202,Days past due is non negative
+https://data.example.org/okga/idmc/dq-rule/DQ-203,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-203,Delinquency status agrees with days past due
+https://data.example.org/okga/idmc/dq-rule/DQ-204,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-204,Principal amount is positive
+https://data.example.org/okga/idmc/dq-rule/DQ-205,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-205,Origination year within plausible range
+https://data.example.org/okga/idmc/dq-rule/DQ-206,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-206,Credit score between 300 and 850
+https://data.example.org/okga/idmc/dq-rule/DQ-207,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-207,Application identifier is unique
+https://data.example.org/okga/idmc/dq-rule/DQ-208,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-208,Probability of default between 0 and 1
+https://data.example.org/okga/idmc/dq-rule/DQ-209,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-209,Recovery does not exceed charge-off
+https://data.example.org/okga/idmc/dq-rule/DQ-210,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-210,Servicing extract loaded by 6 a.m.

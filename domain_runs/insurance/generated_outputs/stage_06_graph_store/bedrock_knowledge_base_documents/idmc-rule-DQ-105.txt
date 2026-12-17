@@ -1,0 +1,1 @@
+Data quality rule DQ-105 Reserve amount is non negative (validity) applies to claims_lakehouse.silver.claim_reserve.reserve_amount.

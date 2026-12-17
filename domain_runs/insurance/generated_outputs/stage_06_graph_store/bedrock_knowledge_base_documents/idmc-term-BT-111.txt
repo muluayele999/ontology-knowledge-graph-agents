@@ -1,0 +1,1 @@
+IDMC business term Member (Dental). Term: Member. Definition: Any person covered under a dental plan, including the subscriber and enrolled dependents. Linked columns: DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_ID, claims_lakehouse.silver.dental_claim_line.member_id.

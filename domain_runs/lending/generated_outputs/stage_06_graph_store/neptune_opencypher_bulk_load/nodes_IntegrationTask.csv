@@ -1,0 +1,14 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/task/T01,IntegrationTask,https://data.example.org/okga/idmc/task/T01,Conform applications with bureau scores
+https://data.example.org/okga/idmc/task/T02,IntegrationTask,https://data.example.org/okga/idmc/task/T02,Conform originated loans
+https://data.example.org/okga/idmc/task/T03,IntegrationTask,https://data.example.org/okga/idmc/task/T03,Publish origination funnel
+https://data.example.org/okga/idmc/task/T04,IntegrationTask,https://data.example.org/okga/idmc/task/T04,Conform serviced loans
+https://data.example.org/okga/idmc/task/T05,IntegrationTask,https://data.example.org/okga/idmc/task/T05,Conform payments
+https://data.example.org/okga/idmc/task/T06,IntegrationTask,https://data.example.org/okga/idmc/task/T06,Open collections cases for delinquent loans
+https://data.example.org/okga/idmc/task/T07,IntegrationTask,https://data.example.org/okga/idmc/task/T07,Publish collections worklist
+https://data.example.org/okga/idmc/task/T08,IntegrationTask,https://data.example.org/okga/idmc/task/T08,Publish delinquency roll rate
+https://data.example.org/okga/idmc/task/T09,IntegrationTask,https://data.example.org/okga/idmc/task/T09,Assign risk grades
+https://data.example.org/okga/idmc/task/T10,IntegrationTask,https://data.example.org/okga/idmc/task/T10,Record charge-offs
+https://data.example.org/okga/idmc/task/T11,IntegrationTask,https://data.example.org/okga/idmc/task/T11,Forecast credit losses
+https://data.example.org/okga/idmc/task/T12,IntegrationTask,https://data.example.org/okga/idmc/task/T12,Publish portfolio risk summary
+https://data.example.org/okga/idmc/task/T13,IntegrationTask,https://data.example.org/okga/idmc/task/T13,Charge-off reversal writeback

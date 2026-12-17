@@ -1,0 +1,35 @@
+{
+  "domain": "pharma",
+  "confluence_source": "synthetic",
+  "confluence_parse": {
+    "pages": 9,
+    "glossary_rows": 17
+  },
+  "mappings": [
+    {
+      "mapping_file": "snowflake_metadata_mapping.yaml",
+      "named_graph": "https://data.example.org/okga/graph/snowflake",
+      "records": 147,
+      "triples_added": 1120
+    },
+    {
+      "mapping_file": "idmc_catalog_mapping.yaml",
+      "named_graph": "https://data.example.org/okga/graph/idmc",
+      "records": 88,
+      "triples_added": 422
+    },
+    {
+      "mapping_file": "ctms_reference_mapping.yaml",
+      "named_graph": "https://data.example.org/okga/graph/ctms_reference",
+      "records": 160,
+      "triples_added": 752
+    },
+    {
+      "mapping_file": "confluence_glossary_mapping.yaml",
+      "named_graph": "https://data.example.org/okga/graph/confluence",
+      "records": 26,
+      "triples_added": 274
+    }
+  ],
+  "total_quads": 2591
+}

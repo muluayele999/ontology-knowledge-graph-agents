@@ -1,0 +1,1 @@
+IDMC business term Loan Count (Credit Risk). Term: Loan Count. Definition: Number of loans in a portfolio segment. Linked columns: RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY.LOAN_COUNT, SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE.LOAN_COUNT.

@@ -1,0 +1,10 @@
+PRODUCT_CODE,PRODUCT_NAME,LOB_CODE
+PA-STD,Personal Auto Standard,PA
+PA-PREF,Personal Auto Preferred,PA
+HO-3,Homeowners HO-3,HO
+HO-6,Condominium HO-6,HO
+CP-BOP,Businessowners Package,CP
+WC-STD,Workers Compensation Standard,WC
+CA-FLEET,Commercial Auto Fleet,CA
+DEN-PPO,Dental PPO Group,GD
+DEN-HMO,Dental HMO Group,GD

@@ -1,0 +1,69 @@
+# SHACL shapes for the insurance policy, claims and dental benefits module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix ins:   <https://example.org/okga/ontology/insurance#> .
+@prefix insh:  <https://example.org/okga/shapes/insurance#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+insh:insurance_prefixes
+    sh:declare [ sh:prefix "ins" ; sh:namespace "https://example.org/okga/ontology/insurance#"^^xsd:anyURI ] .
+
+insh:PolicyShape a sh:NodeShape ;
+    sh:targetClass ins:Policy ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ins:policyOfProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:InsuranceProduct ] ;
+    sh:property [ sh:path ins:policyYear ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1990 ; sh:maxInclusive 2100 ;
+                  sh:message "Policy year must be a typed integer. A string literal here silently breaks year filters." ] ;
+    sh:property [ sh:path ins:policyStatus ; sh:minCount 1 ;
+                  sh:in ( "In Force" "Expired" "Cancelled" "Pending Renewal" ) ] .
+
+insh:PolicyCoverageShape a sh:NodeShape ;
+    sh:targetClass ins:PolicyCoverage ;
+    sh:property [ sh:path ins:coverageOfPolicy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:Policy ] ;
+    sh:property [ sh:path ins:coverageOfType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:CoverageType ] ;
+    sh:property [ sh:path ins:limitAmount ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ins:deductibleAmount ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+insh:ClaimShape a sh:NodeShape ;
+    sh:targetClass ins:Claim ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ins:claimAgainstPolicy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:Policy ] ;
+    sh:property [ sh:path ins:claimUnderLineOfBusiness ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:LineOfBusiness ] ;
+    sh:property [ sh:path ins:accidentYear ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path ins:claimStatus ; sh:minCount 1 ; sh:in ( "Open" "Reopened" "Closed" "Denied" ) ] .
+
+insh:ClaimLineAgreesWithPolicyShape a sh:NodeShape ;
+    sh:targetClass ins:Claim ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The claim's line of business differs from the line of the product its policy was written under." ;
+        sh:prefixes insh:insurance_prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this ins:claimUnderLineOfBusiness ?claimLine ;
+                      ins:claimAgainstPolicy/ins:policyOfProduct/ins:productInLineOfBusiness ?productLine .
+                FILTER (?claimLine != ?productLine)
+            }
+        """ ] .
+
+insh:TriageDecisionProvenanceShape a sh:NodeShape ;
+    sh:targetClass ins:Claim ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A routed claim must name the triage rule that routed it, and that rule must target the same work queue." ;
+        sh:prefixes insh:insurance_prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this ins:routedToWorkQueue ?queue .
+                FILTER NOT EXISTS { $this ins:routedByTriageRule ?rule . ?rule ins:triageRuleTargetsQueue ?queue . }
+            }
+        """ ] .
+
+insh:TriageRuleShape a sh:NodeShape ;
+    sh:targetClass ins:TriageRule ;
+    sh:property [ sh:path ins:triageRuleTargetsQueue ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ins:WorkQueue ] ;
+    sh:property [ sh:path ins:triageRuleExpression ; sh:minCount 1 ] ;
+    sh:property [ sh:path ins:triageRulePriority ; sh:minCount 1 ; sh:datatype xsd:integer ] .

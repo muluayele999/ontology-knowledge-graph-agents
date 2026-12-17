@@ -1,0 +1,158 @@
+{
+  "space_key": "DATAGOV",
+  "users": [
+    {
+      "account_id": "acc-201",
+      "display_name": "Hannah Whitaker",
+      "email": "hannah.whitaker@example-bank.com"
+    },
+    {
+      "account_id": "acc-202",
+      "display_name": "Daniel Osei",
+      "email": "daniel.osei@example-bank.com"
+    },
+    {
+      "account_id": "acc-203",
+      "display_name": "Priyanka Shah",
+      "email": "priyanka.shah@example-bank.com"
+    },
+    {
+      "account_id": "acc-204",
+      "display_name": "Michael Brennan",
+      "email": "michael.brennan@example-bank.com"
+    },
+    {
+      "account_id": "acc-205",
+      "display_name": "Lucia Moreno",
+      "email": "lucia.moreno@example-bank.com"
+    },
+    {
+      "account_id": "acc-206",
+      "display_name": "Ethan Park",
+      "email": "ethan.park@example-bank.com"
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "4001",
+      "version": 3,
+      "status": "current",
+      "title": "Origination Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Origination",
+      "last_modified": "2026-10-30T14:00:00Z",
+      "file_name": "page_4001_v3.xml"
+    },
+    {
+      "page_id": "4001",
+      "version": 2,
+      "status": "historical",
+      "title": "Origination Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Origination",
+      "last_modified": "2024-05-21T09:30:00Z",
+      "file_name": "page_4001_v2.xml"
+    },
+    {
+      "page_id": "4002",
+      "version": 1,
+      "status": "current",
+      "title": "Servicing and Collections Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Servicing",
+      "last_modified": "2026-11-18T16:45:00Z",
+      "file_name": "page_4002_v1.xml"
+    },
+    {
+      "page_id": "4003",
+      "version": 2,
+      "status": "current",
+      "title": "Credit Risk Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Credit Risk",
+      "last_modified": "2026-09-09T08:20:00Z",
+      "file_name": "page_4003_v2.xml"
+    },
+    {
+      "page_id": "4004",
+      "version": 1,
+      "status": "current",
+      "title": "Finance and Allowance Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Finance",
+      "last_modified": "2026-12-01T10:10:00Z",
+      "file_name": "page_4004_v1.xml"
+    },
+    {
+      "page_id": "2001",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Origination Funnel",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2001_v1.xml"
+    },
+    {
+      "page_id": "2002",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Delinquency Roll Rate",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2002_v1.xml"
+    },
+    {
+      "page_id": "2003",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Collections Worklist",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2003_v1.xml"
+    },
+    {
+      "page_id": "2004",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Credit Loss Forecast",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2004_v1.xml"
+    },
+    {
+      "page_id": "2005",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Portfolio Risk Summary",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2005_v1.xml"
+    },
+    {
+      "page_id": "4999",
+      "version": 3,
+      "status": "archived",
+      "title": "Legacy Loan Data Mart Notes",
+      "space_key": "DATAGOV",
+      "page_type": "notes",
+      "glossary_domain": "",
+      "last_modified": "2022-02-11T12:00:00Z",
+      "file_name": "page_4999_v3.xml"
+    }
+  ]
+}

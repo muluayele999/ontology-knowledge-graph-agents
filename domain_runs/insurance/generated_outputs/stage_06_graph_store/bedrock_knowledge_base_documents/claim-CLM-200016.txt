@@ -1,0 +1,1 @@
+Claim CLM-200016 against policy POL-100034, line of business Homeowners, coverage HO-DWELL, accident year 2026, status Reopened. Routed to work queue Special Investigations Unit by triage rule Late reported claim.

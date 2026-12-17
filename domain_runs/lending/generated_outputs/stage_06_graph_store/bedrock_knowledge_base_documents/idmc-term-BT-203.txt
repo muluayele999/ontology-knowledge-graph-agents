@@ -1,0 +1,1 @@
+IDMC business term Days Past Due (Servicing). Term: Days Past Due. Definition: Number of days since the oldest unpaid scheduled payment was due. Linked columns: SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE, SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.DAYS_PAST_DUE.

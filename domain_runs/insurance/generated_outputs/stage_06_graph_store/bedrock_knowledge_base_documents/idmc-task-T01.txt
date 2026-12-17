@@ -1,0 +1,1 @@
+IDMC integration task T01 Conform policies reads POLICY_DB.RAW.PAS_POLICY_EXTRACT and writes POLICY_DB.CURATED.POLICY.

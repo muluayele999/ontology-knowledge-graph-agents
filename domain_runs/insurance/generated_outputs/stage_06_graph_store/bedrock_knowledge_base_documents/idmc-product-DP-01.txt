@@ -1,0 +1,1 @@
+Data product Book of Business (DP-01). Steward: Marcus Delgado. Output table: POLICY_DB.PRODUCT.BOOK_OF_BUSINESS. Policy counts and written premium by product, policy year and state. Covered claims: none.

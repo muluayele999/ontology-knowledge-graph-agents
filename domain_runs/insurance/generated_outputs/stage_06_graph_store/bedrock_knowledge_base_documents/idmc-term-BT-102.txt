@@ -1,0 +1,1 @@
+IDMC business term Named Insured (Policy). Term: Named Insured. Definition: Person or organization named in the policy declarations as the insured. Linked columns: POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME, POLICY_DB.PRODUCT.BOOK_OF_BUSINESS.NAMED_INSURED_NAME.

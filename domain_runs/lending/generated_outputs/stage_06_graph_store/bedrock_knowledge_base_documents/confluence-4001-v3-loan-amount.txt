@@ -1,0 +1,1 @@
+Glossary page Origination Glossary version 3 (current). Term: Loan Amount. Definition: Amount of credit advanced to the borrower at origination. Synonyms: Principal Amount, Original Principal. Steward: Hannah Whitaker. Physical columns: ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT.

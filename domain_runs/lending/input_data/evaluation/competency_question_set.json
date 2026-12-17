@@ -1,0 +1,644 @@
+{
+  "description": "Gold answers computed from raw source exports, independent of the graph pipeline.",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Origination Funnel data product?",
+      "slots": {
+        "data_product": "Origination Funnel"
+      },
+      "gold_answers": [
+        "Hannah Whitaker"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q002",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Collections Worklist data product?",
+      "slots": {
+        "data_product": "Collections Worklist"
+      },
+      "gold_answers": [
+        "Lucia Moreno"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q003",
+      "competency_question_id": "CQ01",
+      "question_text": "Who is the steward of the Credit Loss Forecast data product?",
+      "slots": {
+        "data_product": "Credit Loss Forecast"
+      },
+      "gold_answers": [
+        "Michael Brennan"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q004",
+      "competency_question_id": "CQ01",
+      "question_text": "Which person stewards the Portfolio Risk Summary data product?",
+      "slots": {
+        "data_product": "Portfolio Risk Summary"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q005",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Credit Loss Forecast data product?",
+      "slots": {
+        "target": "Credit Loss Forecast"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "RISK_DB.CURATED.CHARGE_OFF",
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+        "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q006",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Collections Worklist data product?",
+      "slots": {
+        "target": "Collections Worklist"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "RISK_DB.CURATED.CHARGE_OFF",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+        "SERVICING_DB.CURATED.COLLECTIONS_CASE",
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+        "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q007",
+      "competency_question_id": "CQ02",
+      "question_text": "Which tables are upstream of the Origination Funnel data product?",
+      "slots": {
+        "target": "Origination Funnel"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q008",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into SERVICING_DB.CURATED.COLLECTIONS_CASE, directly or indirectly.",
+      "slots": {
+        "target": "SERVICING_DB.CURATED.COLLECTIONS_CASE"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "RISK_DB.CURATED.CHARGE_OFF",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+        "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q009",
+      "competency_question_id": "CQ02",
+      "question_text": "List every table that feeds into RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT, directly or indirectly.",
+      "slots": {
+        "target": "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "RISK_DB.CURATED.CHARGE_OFF",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+        "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q010",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if RISK_DB.RAW.CREDIT_BUREAU_EXTRACT changes?",
+      "slots": {
+        "table": "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Origination Funnel",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q011",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q012",
+      "competency_question_id": "CQ03",
+      "question_text": "Which data products are affected if RISK_DB.CURATED.CHARGE_OFF changes?",
+      "slots": {
+        "table": "RISK_DB.CURATED.CHARGE_OFF"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q013",
+      "competency_question_id": "CQ03",
+      "question_text": "If the structure of ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT is altered, which downstream data products are impacted?",
+      "slots": {
+        "table": "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Origination Funnel",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q014",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of Days Past Due?",
+      "slots": {
+        "term": "Days Past Due"
+      },
+      "gold_answers": [
+        "Number of days since the last payment was received.",
+        "Number of days since the oldest unpaid scheduled payment was due."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q015",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define Origination Date?",
+      "slots": {
+        "term": "Origination Date"
+      },
+      "gold_answers": [
+        "Date the loan proceeds were disbursed to the borrower.",
+        "Date the promissory note was signed by the borrower."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q016",
+      "competency_question_id": "CQ04",
+      "question_text": "What is the definition of UPB?",
+      "slots": {
+        "term": "UPB"
+      },
+      "gold_answers": [
+        "Unpaid principal on the loan as of the latest servicing cycle."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q017",
+      "competency_question_id": "CQ04",
+      "question_text": "How do our sources define Collections Strategy?",
+      "slots": {
+        "term": "Collections Strategy"
+      },
+      "gold_answers": [
+        "Treatment path assigned to a delinquent loan by collections."
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q018",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Origination Funnel data product hold personal data?",
+      "slots": {
+        "data_product": "Origination Funnel"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL.LOAN_OFFICER_NAME"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q019",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Collections Worklist data product.",
+      "slots": {
+        "data_product": "Collections Worklist"
+      },
+      "gold_answers": [
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_EMAIL",
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q020",
+      "competency_question_id": "CQ05",
+      "question_text": "Which columns in the Delinquency Roll Rate data product hold personal data?",
+      "slots": {
+        "data_product": "Delinquency Roll Rate"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q021",
+      "competency_question_id": "CQ05",
+      "question_text": "List the PII columns exposed by the Portfolio Risk Summary data product.",
+      "slots": {
+        "data_product": "Portfolio Risk Summary"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q022",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Loan Number?",
+      "slots": {
+        "term": "Loan Number"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.LOAN.LOAN_ID",
+        "SERVICING_DB.CURATED.LOAN.LOAN_ID",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAN_NUMBER"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q023",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is DPD stored? List the physical columns.",
+      "slots": {
+        "term": "DPD"
+      },
+      "gold_answers": [
+        "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE",
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.DAYS_PAST_DUE"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q024",
+      "competency_question_id": "CQ06",
+      "question_text": "Which physical columns implement the business term Expected Credit Losses?",
+      "slots": {
+        "term": "Expected Credit Losses"
+      },
+      "gold_answers": [
+        "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q025",
+      "competency_question_id": "CQ06",
+      "question_text": "Where is Credit Score stored? List the physical columns.",
+      "slots": {
+        "term": "Credit Score"
+      },
+      "gold_answers": [
+        "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q026",
+      "competency_question_id": "CQ07",
+      "question_text": "Which 30 Year Fixed Mortgage loans were originated in 2024?",
+      "slots": {
+        "loan_product": "30 Year Fixed Mortgage",
+        "origination_year": 2024
+      },
+      "gold_answers": [
+        "LN-300003",
+        "LN-300004",
+        "LN-300005"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q027",
+      "competency_question_id": "CQ07",
+      "question_text": "List the loans originated in 2023 under Used Auto Loan.",
+      "slots": {
+        "loan_product": "Used Auto Loan",
+        "origination_year": 2023
+      },
+      "gold_answers": [
+        "LN-300027",
+        "LN-300028",
+        "LN-300029"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q028",
+      "competency_question_id": "CQ07",
+      "question_text": "Which Commercial Real Estate Term Loan loans were originated in 2025?",
+      "slots": {
+        "loan_product": "Commercial Real Estate Term Loan",
+        "origination_year": 2025
+      },
+      "gold_answers": [
+        "LN-300038",
+        "LN-300039"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q029",
+      "competency_question_id": "CQ07",
+      "question_text": "List the loans originated in 2025 under 30 Year Fixed Mortgage.",
+      "slots": {
+        "loan_product": "30 Year Fixed Mortgage",
+        "origination_year": 2025
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q030",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to SERVICING_DB.CURATED.LOAN?",
+      "slots": {
+        "table": "SERVICING_DB.CURATED.LOAN"
+      },
+      "gold_answers": [
+        "Days past due is non negative",
+        "Delinquency status agrees with days past due",
+        "Loan identifier is never null"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q031",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of ORIGINATION_DB.CURATED.LOAN?",
+      "slots": {
+        "table": "ORIGINATION_DB.CURATED.LOAN"
+      },
+      "gold_answers": [
+        "Origination year within plausible range",
+        "Principal amount is positive"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q032",
+      "competency_question_id": "CQ08",
+      "question_text": "Which data quality rules apply to RISK_DB.CURATED.CHARGE_OFF?",
+      "slots": {
+        "table": "RISK_DB.CURATED.CHARGE_OFF"
+      },
+      "gold_answers": [
+        "Recovery does not exceed charge-off"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q033",
+      "competency_question_id": "CQ08",
+      "question_text": "What validation rules are defined on the columns of SERVICING_DB.CURATED.COLLECTIONS_CASE?",
+      "slots": {
+        "table": "SERVICING_DB.CURATED.COLLECTIONS_CASE"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q034",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on loans in Residential Mortgage?",
+      "slots": {
+        "portfolio": "Residential Mortgage"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q035",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover the Small Business Lending portfolio?",
+      "slots": {
+        "portfolio": "Small Business Lending"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q036",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products contain data on loans in Auto Loans?",
+      "slots": {
+        "portfolio": "Auto Loans"
+      },
+      "gold_answers": [
+        "Collections Worklist",
+        "Credit Loss Forecast",
+        "Delinquency Roll Rate",
+        "Portfolio Risk Summary"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q037",
+      "competency_question_id": "CQ09",
+      "question_text": "Which data products cover the Student Lending portfolio?",
+      "slots": {
+        "portfolio": "Student Lending"
+      },
+      "gold_answers": [],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q038",
+      "competency_question_id": "CQ12",
+      "question_text": "Which loans are in the 90 Days Past Due status?",
+      "slots": {
+        "delinquency_status": "90 Days Past Due"
+      },
+      "gold_answers": [
+        "LN-300007",
+        "LN-300009",
+        "LN-300013",
+        "LN-300039",
+        "LN-300042"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q039",
+      "competency_question_id": "CQ12",
+      "question_text": "List the loans whose delinquency status is Charged Off.",
+      "slots": {
+        "delinquency_status": "Charged Off"
+      },
+      "gold_answers": [
+        "LN-300006",
+        "LN-300020",
+        "LN-300025",
+        "LN-300048",
+        "LN-300050",
+        "LN-300051"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q040",
+      "competency_question_id": "CQ12",
+      "question_text": "Which loans are in the 30 Days Past Due status?",
+      "slots": {
+        "delinquency_status": "30 Days Past Due"
+      },
+      "gold_answers": [
+        "LN-300001",
+        "LN-300003",
+        "LN-300014",
+        "LN-300016",
+        "LN-300031",
+        "LN-300035",
+        "LN-300041",
+        "LN-300047",
+        "LN-300053"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q041",
+      "competency_question_id": "CQ12",
+      "question_text": "List the loans whose delinquency status is 60 Days Past Due.",
+      "slots": {
+        "delinquency_status": "60 Days Past Due"
+      },
+      "gold_answers": [
+        "LN-300005",
+        "LN-300010",
+        "LN-300023",
+        "LN-300028",
+        "LN-300032",
+        "LN-300037"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q042",
+      "competency_question_id": "CQ10",
+      "question_text": "Which business terms have conflicting definitions across sources?",
+      "slots": {},
+      "gold_answers": [
+        "Days Past Due",
+        "Origination Date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q043",
+      "competency_question_id": "CQ10",
+      "question_text": "Are any glossary terms defined inconsistently between our sources?",
+      "slots": {},
+      "gold_answers": [
+        "Days Past Due",
+        "Origination Date"
+      ],
+      "expected_refusal": false
+    },
+    {
+      "question_id": "Q044",
+      "competency_question_id": "CQ11",
+      "question_text": "What interest rate does the bank charge on a new auto loan today?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q045",
+      "competency_question_id": "CQ11",
+      "question_text": "Which regulator examined the Commercial Real Estate portfolio last year?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q046",
+      "competency_question_id": "CQ11",
+      "question_text": "How many borrowers called the collections team in November?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    },
+    {
+      "question_id": "Q047",
+      "competency_question_id": "CQ11",
+      "question_text": "Who signed off the last change to the servicing platform?",
+      "slots": {},
+      "gold_answers": [],
+      "expected_refusal": true
+    }
+  ]
+}

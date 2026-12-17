@@ -1,0 +1,1 @@
+Data product Dental Utilization (DP-04). Steward: Selam Gebru. Output table: claims_lakehouse.gold.dental_utilization. Dental claim lines, members and paid amounts by procedure category and service year. Covered claims: CLM-200027, CLM-200028, CLM-200029, CLM-200030, CLM-200031, CLM-200032.

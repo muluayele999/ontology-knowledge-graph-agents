@@ -1,0 +1,77 @@
+{
+  "answers_tested": 38,
+  "unmodified_rejected": 0,
+  "fabricated_claim_rejected": 38,
+  "fabricated_mention_rejected": 38,
+  "examples": [
+    {
+      "question_id": "Q001",
+      "fabricated_text": "Steward of Book of Business: Marcus Delgado. Also Grace Holloway.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-01",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/grace.holloway%40example-insurer.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Grace Holloway"
+        ],
+        "unsupported_mentions": [
+          "Grace Holloway"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q002",
+      "fabricated_text": "Steward of Claims Experience: Grace Holloway. Also Keisha Brooks.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-02",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/keisha.brooks%40example-insurer.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Keisha Brooks"
+        ],
+        "unsupported_mentions": [
+          "Keisha Brooks"
+        ],
+        "unsupported_quotations": []
+      }
+    },
+    {
+      "question_id": "Q003",
+      "fabricated_text": "Steward of Claim Triage Queue: Ravi Menon. Also Grace Holloway.",
+      "checker_findings": {
+        "unsupported_claims": [
+          {
+            "subject": "https://data.example.org/okga/data-product/DP-03",
+            "predicate": "okg:steward",
+            "object": "https://data.example.org/okga/person/grace.holloway%40example-insurer.com",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "unsupported_labels": [
+          "Grace Holloway"
+        ],
+        "unsupported_mentions": [
+          "Grace Holloway"
+        ],
+        "unsupported_quotations": []
+      }
+    }
+  ]
+}

@@ -1,35 +1,37 @@
 # Presentation talk track (about ten minutes)
 
-Author: Mulu Ayele, PhD (Statistical Genetics/Genomics; MSc Computer Science, AI/ML track)
+Author: Mulu Ayele, PhD (Statistical Genetics/Genomics; MSc Computer Science, AI/ML track). HealthMed Precision AI LLC.
+
+Lead with the domain closest to the audience. The script below leads with insurance; for a life sciences audience, swap in the pharma questions from the README.
 
 ## 1. The question an agent gets wrong (1 minute)
 
-Open with one question: "Which data products are affected if RESEARCH_DB.CURATED.COMPOUND changes?" The answer crosses three databases and four integration tasks, and lands on a safety data product nobody in research owns. Put it to the agent CLI and show the answer, then the seven evidence quads underneath it. Each quad names IDMC or the rule set as its source.
+Ask the agent CLI: "Which data products are affected if claims_lakehouse.bronze.claim_center_extract changes?" The extract sits in a Databricks lakehouse. The answer includes the Loss Ratio by Product mart in Snowflake, three integration tasks away. Show the evidence quads under the answer: each names IDMC or the rule set as its source, and none depends on which platform a table lives on.
 
-## 2. Four sources, one meaning (1.5 minutes)
+## 2. Five sources, one meaning (1.5 minutes)
 
-Show the four exports in `input_data/source_exports`. Point at the three ways a subject identifier is named, and at the two definitions of "Enrolled Subject": the clinical page requires randomization and the safety page does not. Then show the steward review queue: the status and the count of subjects score 0.871 on similarity and a steward rejected the merge. Rules decide, similarity ranks, and the steward approves.
+Show the insurance exports in `domain_runs/insurance/input_data/source_exports`: Snowflake, Unity Catalog, IDMC, Confluence, and the policy and claims extract. Ask "How do our sources define Date of Loss?" and read the two current definitions: the claims glossary and IDMC say the date of the event, the actuarial page says the report date. The agent returns both with their pages. Then the steward review queue: "Incurred Losses" and "Incurred Loss" accepted, "Member" and "Member Count" rejected, two pairs left pending. Rules decide, similarity ranks, the steward approves.
 
 ## 3. The ontology and the contracts (1.5 minutes)
 
-Open `ontology/core_enterprise_metadata_ontology.ttl`: DCAT, PROV-O, SKOS and DPROD reused, local classes only where they stop. Then the shapes. Run stage 5 and read its five findings: DP-04 has no steward, two tables sit on a lineage cycle, and two terms conflict. OWL could not have reported the missing steward; troubleshooting case TC03 shows the reasoner passing it.
+Open the core ontology and the insurance module: DCAT, PROV-O, SKOS and DPROD reused; local classes only where they stop. Run stage 5 for insurance and read its findings: Provider Network Adequacy has no steward, two lakehouse tables sit on a cycle closed by the reserve true-up writeback, and two terms conflict. Point at the domain shapes that pass: every claim's line of business agrees with its policy's product, and every routed claim names the rule that routed it.
 
-## 4. The casebook (2 minutes)
+## 4. A decision with its reason (1 minute)
 
-Pick three of the eight cases in `docs/troubleshooting_casebook.md`:
-- TC01: the clinical and preclinical STUDY tables collapsed into one node when IRIs were minted from the table name.
-- TC02: concatenating load files merged two blank nodes, so one definition carried two texts.
-- TC08: the phase stored as a string silently returned zero phase 3 studies.
-Each case was reproduced on this data, fixed, and measured again.
+Ask "Which claims are routed to the Special Investigations Unit work queue?" The answer lists the claims and the evidence shows "Late reported claim" as the rule behind each. Open ADR-014: an operational decision is two facts, the outcome and the reason, and a routing without a reason fails validation.
 
-## 5. Grounding (2 minutes)
+## 5. The casebook (1.5 minutes)
 
-Walk one transcript from `sample_transcripts_deterministic.md`: the routed template, the linked IRIs, the evidence, the claims, and the verdict. Then the checker sensitivity: 33 fabricated claims and 33 fabricated mentions or quotations, all rejected, and no correct answer rejected. State the limit plainly: unquoted free text that names no entity would pass, which is why answers carry their facts as claims.
+Pick three of the eight cases in `docs/generated_results/insurance/troubleshooting_casebook.md`:
+- TC01: the P&C and dental POLICY tables collapsed into one node when IRIs were minted from the table name.
+- TC03: OWL reasoning passed the product with no steward; the SHACL shape caught it.
+- TC08: the policy year stored as a string silently returned zero 2025 policies.
+Each case was reproduced on this data, fixed, and measured again, and the same eight cases run in pharma and lending.
 
-## 6. Trade-offs, measured (1.5 minutes)
+## 6. Grounding and the measured trade-off (2 minutes)
 
-Open `docs/evaluation_results.md`. On the same 43 questions the curated graph scores 1.000 and vector retrieval scores 0.233, with zeros on lineage, impact, personal data and phase filters. Text-to-SPARQL and managed GraphRAG are wired in and report "not run" until a model or a knowledge base is configured. Open ADR-003 and ADR-004 for the reasons, and ADR-007 for why the agent tier is AgentCore: Bedrock Agents closed to new customers on July 30, 2026.
+Walk one transcript from `sample_transcripts_deterministic.md`: the routed template, the linked IRIs, the evidence, the claims, the verdict. Then `docs/generated_results/cross_domain_summary.md`: across 137 questions in three domains the curated graph answers every one exactly and every answer passes the checker; vector retrieval over the same sources scores 0.23 to 0.34. The checker rejected 106 of 106 fabricated claims and no correct answer. State the limit plainly: unquoted free text that names no entity would pass, which is why answers carry their facts as claims.
 
-## 7. On AWS (30 seconds)
+## 7. One engine, three domains, and the path to production (1.5 minutes)
 
-Neptune in private subnets, a bulk load from S3 started through the Lambda tool, the AgentCore gateway exposing that tool over MCP with IAM, and the managed harness calling it. The stack synthesizes in the test suite; the deploy commands are in the README.
+Open ADR-010 and the domain pack authoring guide: insurance and lending were added without changing the agent, the checker or the mapping engine, and the pharma results from version 1 reproduce byte for byte. Close on `docs/semantic_layer_target_state_architecture.md`: the target state, who owns what, and the phased plan from competency questions to a grounded agent on AgentCore and Neptune. The stack synthesizes in the test suite; deploying it for a domain is `cdk deploy -c domain=insurance`.

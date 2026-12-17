@@ -1,0 +1,69 @@
+{
+  "purpose": "Used only to score entity resolution and to build gold answers. The pipeline itself never reads this file.",
+  "groups": {
+    "loan-number": [
+      "idmc:BT-201",
+      "confluence:4002:Loan ID"
+    ],
+    "origination-date": [
+      "idmc:BT-202",
+      "confluence:4001:Origination Date",
+      "confluence:4001v2:Origination Date",
+      "confluence:4004:Origination Date"
+    ],
+    "days-past-due": [
+      "idmc:BT-203",
+      "confluence:4002:DPD",
+      "confluence:4003:Days Past Due"
+    ],
+    "principal-amount": [
+      "idmc:BT-204",
+      "confluence:4001:Loan Amount",
+      "confluence:4001v2:Loan Amount"
+    ],
+    "outstanding-principal-balance": [
+      "idmc:BT-205",
+      "confluence:4002:Unpaid Principal Balance"
+    ],
+    "risk-grade": [
+      "idmc:BT-206",
+      "confluence:4003:Risk Grade"
+    ],
+    "probability-of-default": [
+      "idmc:BT-207",
+      "confluence:4003:PD"
+    ],
+    "charge-off": [
+      "idmc:BT-208",
+      "confluence:4003:Charge Off"
+    ],
+    "borrower": [
+      "idmc:BT-209"
+    ],
+    "credit-score": [
+      "idmc:BT-210",
+      "confluence:4001:Bureau Score"
+    ],
+    "application-identifier": [
+      "idmc:BT-211",
+      "confluence:4001:Application ID"
+    ],
+    "expected-credit-loss": [
+      "idmc:BT-212",
+      "confluence:4004:Expected Credit Losses"
+    ],
+    "collections-strategy": [
+      "idmc:BT-213",
+      "confluence:4002:Collections Strategy"
+    ],
+    "loan-count": [
+      "idmc:BT-214"
+    ],
+    "promise-to-pay": [
+      "confluence:4002:Promise to Pay"
+    ],
+    "exposure-amount": [
+      "confluence:4004:Exposure Amount"
+    ]
+  }
+}

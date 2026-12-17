@@ -1,0 +1,5 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/triage-rule/TR-01,TriageRule,https://data.example.org/okga/triage-rule/TR-01,Late reported claim
+https://data.example.org/okga/triage-rule/TR-02,TriageRule,https://data.example.org/okga/triage-rule/TR-02,High reserve claim
+https://data.example.org/okga/triage-rule/TR-03,TriageRule,https://data.example.org/okga/triage-rule/TR-03,Liability coverage claim
+https://data.example.org/okga/triage-rule/TR-04,TriageRule,https://data.example.org/okga/triage-rule/TR-04,Default fast track

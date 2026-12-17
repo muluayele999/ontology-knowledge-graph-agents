@@ -1,0 +1,10 @@
+{
+  "domain": "insurance",
+  "core_triples": 198,
+  "domain_module_triples": 128,
+  "declared_terms": 87,
+  "terms_used_by_mappings": 75,
+  "terms_used_by_templates": 23,
+  "unused_classes": [],
+  "problems": []
+}

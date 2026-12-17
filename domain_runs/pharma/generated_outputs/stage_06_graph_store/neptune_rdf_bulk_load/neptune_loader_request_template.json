@@ -1,0 +1,9 @@
+{
+  "source": "s3://<bucket>/<prefix>/all_named_graphs.nq",
+  "format": "nquads",
+  "iamRoleArn": "<neptune loader role arn from the CDK stack output>",
+  "region": "us-east-1",
+  "failOnError": "TRUE",
+  "parallelism": "MEDIUM",
+  "queueRequest": "TRUE"
+}

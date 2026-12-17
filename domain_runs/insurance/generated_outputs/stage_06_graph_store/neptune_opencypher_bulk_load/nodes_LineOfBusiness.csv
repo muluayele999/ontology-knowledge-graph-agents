@@ -1,0 +1,7 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/line-of-business/CA,LineOfBusiness,https://data.example.org/okga/line-of-business/CA,Commercial Auto
+https://data.example.org/okga/line-of-business/CP,LineOfBusiness,https://data.example.org/okga/line-of-business/CP,Commercial Property
+https://data.example.org/okga/line-of-business/GD,LineOfBusiness,https://data.example.org/okga/line-of-business/GD,Group Dental
+https://data.example.org/okga/line-of-business/HO,LineOfBusiness,https://data.example.org/okga/line-of-business/HO,Homeowners
+https://data.example.org/okga/line-of-business/PA,LineOfBusiness,https://data.example.org/okga/line-of-business/PA,Personal Auto
+https://data.example.org/okga/line-of-business/WC,LineOfBusiness,https://data.example.org/okga/line-of-business/WC,Workers Compensation

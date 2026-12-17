@@ -121,8 +121,11 @@ class LanguageModel:
 class DeterministicStandIn(LanguageModel):
     provider_name = "deterministic"
 
+    def __init__(self, routing_rules: list):
+        self.routing_rules = routing_rules
+
     def classify_question(self, question: str, template_catalog: list[dict]) -> dict:
-        return {"template_id": classify_question_by_rules(question), "slot_mentions": {}}
+        return {"template_id": classify_question_by_rules(question, self.routing_rules), "slot_mentions": {}}
 
     def write_grounded_answer(self, question: str, evidence_bundle: dict) -> dict | None:
         return None
@@ -181,10 +184,10 @@ class BedrockLanguageModel(LanguageModel):
         raise RuntimeError("Bedrock response did not contain the forced tool call")
 
 
-def open_language_model(settings: dict) -> LanguageModel:
+def open_language_model(settings: dict, pack) -> LanguageModel:
     provider = settings.get("language_model_provider", "deterministic")
     if provider == "deterministic":
-        return DeterministicStandIn()
+        return DeterministicStandIn(pack.routing_rules)
     if provider == "ollama":
         ollama = settings["ollama"]
         return OllamaLanguageModel(ollama["base_url"], ollama["model_name"], int(ollama.get("request_timeout_seconds", 180)))

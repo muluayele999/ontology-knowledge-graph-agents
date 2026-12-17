@@ -1,0 +1,1 @@
+Glossary page Claims Data Glossary version 4 (current). Term: Claimant. Definition: Person who presents a claim for payment under a policy. Synonyms: none. Steward: Grace Holloway. Physical columns: claims_lakehouse.silver.claim_header.claimant_name.

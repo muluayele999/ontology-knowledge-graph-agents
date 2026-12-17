@@ -1,0 +1,5 @@
+cluster_a_labels,cluster_b_labels,similarity_score,decision,decided_by,rationale
+incurred losses,incurred loss,0.834,accept,P03,Same measure. The actuarial page uses the plural form.
+member,member count,0.674,reject,P07,A covered person and a count of covered people are different concepts.
+policy identifier; policy number,policy year,0.602,pending,,
+claim identifier; claim number,claimant,0.457,pending,,

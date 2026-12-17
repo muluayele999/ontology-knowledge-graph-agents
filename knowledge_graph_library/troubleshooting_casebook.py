@@ -13,10 +13,14 @@ when the after measurement equals its expected value.
     TC05 Schema drift between export snapshots gives a column two data types
     TC06 A one-definition-per-term query hides conflicting definitions
     TC07 Lineage cycle sends a naive recursive traversal into a loop
-    TC08 Phase stored as a string silently defeats a numeric filter
+    TC08 A numeric field stored as a string silently defeats a numeric filter
+         (study phase for pharma, policy year for insurance, origination year for lending)
+
+The cases are the same in every domain. The domain pack supplies the tables, terms and
+wording each case uses, through its CasebookSettings.
 
 EXPECTED INPUTS
-    Repository paths, the union graph built in stage 5, the SHACL shapes graph.
+    Repository paths, the active DomainPack, the union graph built in stage 5, the SHACL shapes graph.
 
 EXPECTED OUTPUTS
     List of case result dicts and a markdown casebook report.
@@ -39,7 +43,7 @@ from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD
 
 from knowledge_graph_library.declarative_mapping_engine import DeclarativeMappingEngine
-from knowledge_graph_library.namespaces import CORE, PHARMA, SPARQL_PREFIX_BLOCK, instance_iri
+from knowledge_graph_library.namespaces import CORE, SPARQL_PREFIX_BLOCK, expand_prefixed_name, instance_iri
 from knowledge_graph_library.validation_and_reasoning import run_shacl
 
 EXAMPLE = Namespace("https://example.org/okga/casebook#")
@@ -51,25 +55,28 @@ def _case(case_id, title, symptom, diagnosis, fix, measure, before, after, expec
             "verified": after == expected_after}
 
 
-def case_iri_collision(paths) -> dict:
+def case_iri_collision(paths, settings) -> dict:
+    table_path = settings.table_iri_path
+    schema_path = table_path.rsplit("/", 1)[0] + "/schema"
+
     def collisions(subject_template):
         specification = {"named_graph": "casebook", "mappings": [{
             "source": {"file": "input_data/source_exports/snowflake/information_schema_tables.csv", "format": "csv"},
             "rules": [{"subject": subject_template, "classes": ["okg:DatabaseTable"], "properties": [
-                {"predicate": "okg:inSchema", "object": "snowflake/schema/{TABLE_CATALOG}.{TABLE_SCHEMA}"}]}]}]}
+                {"predicate": "okg:inSchema", "object": schema_path + "/{TABLE_CATALOG}.{TABLE_SCHEMA}"}]}]}]}
         dataset = Dataset()
-        DeclarativeMappingEngine(paths.root).run_specification(specification, dataset)
+        DeclarativeMappingEngine(paths.workspace).run_specification(specification, dataset)
         schemas = defaultdict(set)
         for s, _, o, _ in dataset.quads((None, CORE.inSchema, None, None)):
             schemas[s].add(o)
         return sum(1 for values in schemas.values() if len(values) > 1)
     return _case("TC01", "IRI collision from table name minting",
-                 "Questions about the clinical STUDY table returned preclinical columns, and the table shape reported two schemas for one table.",
-                 "The table IRI was minted from TABLE_NAME. CLINICAL_DB.CURATED.STUDY and RESEARCH_DB.CURATED.STUDY became one node.",
+                 settings.collision_symptom,
+                 settings.collision_diagnosis,
                  "Mint table and column IRIs from the fully qualified name DATABASE.SCHEMA.TABLE[.COLUMN], in every mapping that references them.",
                  "Table IRIs attached to more than one schema",
-                 collisions("snowflake/table/{TABLE_NAME}"),
-                 collisions("snowflake/table/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"), 0)
+                 collisions(table_path + "/{TABLE_NAME}"),
+                 collisions(table_path + "/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}"), 0)
 
 
 def case_blank_node_merge() -> dict:
@@ -129,9 +136,9 @@ def case_open_world_missing_steward(union: Graph, shapes: Graph) -> dict:
                  owl_errors, missing, 1)
 
 
-def case_glossary_hierarchy_as_classes() -> dict:
-    ae, sae = EXAMPLE.AdverseEvent, EXAMPLE.SeriousAdverseEvent
-    column_one, column_two = EXAMPLE.AE_TERM, EXAMPLE.SERIOUS_AE_FLAG
+def case_glossary_hierarchy_as_classes(settings) -> dict:
+    ae, sae = EXAMPLE[settings.hierarchy_broad_label], EXAMPLE[settings.hierarchy_narrow_label]
+    column_one, column_two = EXAMPLE[settings.hierarchy_broad_column], EXAMPLE[settings.hierarchy_narrow_column]
     query = SPARQL_PREFIX_BLOCK + f"""
         SELECT DISTINCT ?column WHERE {{ ?term skos:broader* <{ae}> . ?column okg:implementsTerm ?term . }}"""
     as_classes = Graph()
@@ -147,19 +154,20 @@ def case_glossary_hierarchy_as_classes() -> dict:
     as_concepts.add((column_one, CORE.implementsTerm, ae))
     as_concepts.add((column_two, CORE.implementsTerm, sae))
     return _case("TC04", "Glossary hierarchy modeled as OWL classes",
-                 "Asking for columns that implement Adverse Event or any narrower term missed the serious adverse event flag.",
+                 settings.hierarchy_symptom,
                  "Terms were OWL classes linked by rdfs:subClassOf while columns pointed at them as individuals (punning). Term navigation queries follow skos:broader and found nothing.",
                  "Model glossary terms as skos:Concept instances in a concept scheme with skos:broader. Keep OWL classes for the kinds of things in the enterprise.",
-                 "Columns returned for Adverse Event and narrower terms (2 expected)",
+                 "Columns returned for the broader term and its narrower terms (2 expected)",
                  len(list(as_classes.query(query))), len(list(as_concepts.query(query))), 2)
 
 
-def case_schema_drift(paths, shapes: Graph) -> dict:
+def case_schema_drift(paths, settings, shapes: Graph) -> dict:
     case_folder = paths.output_folder("stage_05_validation/troubleshooting_case_files")
     with open(paths.snowflake_exports / "information_schema_columns.csv", newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     drifted = [dict(r, LAST_ALTERED="2026-12-01T00:00:00Z") for r in rows]
-    stale = next(r for r in drifted if r["TABLE_NAME"] == "STUDY" and r["COLUMN_NAME"] == "PHASE_NUMBER")
+    stale = next(r for r in drifted if r["TABLE_NAME"] == settings.drift_table_name
+                 and r["COLUMN_NAME"] == settings.drift_column_name)
     drifted.append(dict(stale, DATA_TYPE="VARCHAR", LAST_ALTERED="2026-06-30T00:00:00Z"))
     drift_file = case_folder / "columns_export_during_migration.csv"
     with open(drift_file, "w", newline="", encoding="utf-8") as handle:
@@ -179,27 +187,27 @@ def case_schema_drift(paths, shapes: Graph) -> dict:
 
     def violations(csv_file: Path):
         specification = {"named_graph": "casebook", "mappings": [{
-            "source": {"file": str(csv_file.relative_to(paths.root)), "format": "csv"},
-            "rules": [{"subject": "snowflake/column/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}",
+            "source": {"file": str(csv_file.relative_to(paths.workspace)), "format": "csv"},
+            "rules": [{"subject": settings.column_iri_path + "/{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}",
                        "classes": ["okg:TableColumn"],
                        "properties": [{"predicate": "rdfs:label", "literal": "{TABLE_CATALOG}.{TABLE_SCHEMA}.{TABLE_NAME}.{COLUMN_NAME}"},
                                       {"predicate": "okg:dataType", "literal": "{DATA_TYPE}"}]}]}]}
         dataset = Dataset()
-        DeclarativeMappingEngine(paths.root).run_specification(specification, dataset)
+        DeclarativeMappingEngine(paths.workspace).run_specification(specification, dataset)
         graph = Graph()
         for s, p, o, _ in dataset.quads((None, None, None, None)):
             graph.add((s, p, o))
         result = run_shacl(graph, shapes)
         return sum(1 for r in result["results"] if r["path"].endswith("#dataType"))
     return _case("TC05", "Schema drift between export snapshots",
-                 "CLINICAL_DB.CURATED.STUDY.PHASE_NUMBER carried both NUMBER and VARCHAR after a load taken during a column migration.",
+                 settings.drift_symptom,
                  "The INFORMATION_SCHEMA export overlapped two snapshots. The mapping faithfully emitted both rows for one column IRI.",
                  "Normalize the export to the latest snapshot per column (LAST_ALTERED) before mapping, and keep the sh:maxCount 1 shape on okg:dataType as the alarm.",
                  "Columns violating the single data type shape",
                  violations(drift_file), violations(fixed_file), 0)
 
 
-def case_hidden_conflicting_definitions(union: Graph) -> dict:
+def case_hidden_conflicting_definitions(settings, union: Graph) -> dict:
     naive = SPARQL_PREFIX_BLOCK + """
         SELECT ?term (SAMPLE(?text) AS ?definition) WHERE {
             ?term a okg:CanonicalBusinessTerm ; skos:exactMatch/okg:hasDefinitionStatement/okg:definitionText ?text .
@@ -215,15 +223,15 @@ def case_hidden_conflicting_definitions(union: Graph) -> dict:
     surfaced = len(list(union.query(conflicts)))
     shown_by_naive = sum(1 for _ in naive_rows) - len({r[0] for r in naive_rows})
     return _case("TC06", "One definition per term hides disagreement",
-                 "A glossary lookup returned one definition of Enrolled Subject, while clinical and safety pages disagree on whether randomization is required.",
+                 settings.conflict_symptom,
                  "The query collapsed definitions with SAMPLE, and an earlier model stored definitionText directly on the term, so the conflict had no place to live.",
                  "Hold each definition as its own DefinitionStatement node with the page version it came from. Report conflicts through a SHACL warning and have the agent return every current definition with its source.",
                  "Terms whose conflicting definitions are surfaced",
-                 shown_by_naive, surfaced, 2)
+                 shown_by_naive, surfaced, settings.expected_conflicting_terms)
 
 
-def case_lineage_cycle(union: Graph) -> dict:
-    target = URIRef(instance_iri("snowflake/table/CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE"))
+def case_lineage_cycle(settings, union: Graph) -> dict:
+    target = URIRef(instance_iri(f"{settings.table_iri_path}/{settings.cycle_target_table}"))
     incoming = defaultdict(list)
     for source, _, destination in union.triples((None, CORE.feeds, None)):
         incoming[destination].append(source)
@@ -240,46 +248,49 @@ def case_lineage_cycle(union: Graph) -> dict:
     naive_walk(target, 0)
     cycle_tables = union.query(SPARQL_PREFIX_BLOCK + "SELECT DISTINCT ?t WHERE { ?t okg:feeds+ ?t . }")
     return _case("TC07", "Lineage cycle in a recursive traversal",
-                 "An upstream lineage function never returned for SUBJECT_VISIT_TIMELINE.",
-                 "Task T14 (visit backfill writeback) writes CLINICAL_DB.CURATED.VISIT back into CLINICAL_DB.RAW.EDC_VISIT_EXTRACT, closing a cycle. Recursion without a visited set loops until a depth guard stops it.",
+                 settings.cycle_symptom,
+                 settings.cycle_diagnosis,
                  "Answer lineage with SPARQL property paths (okg:feeds+), which have set semantics and terminate, and report cycles with a SHACL SPARQL warning so the owner can decide whether the writeback is intended.",
                  "Naive traversal stopped by its depth guard (1 yes, 0 no); after: tables reported on a cycle",
-                 int(depth_limit_hit), len(list(cycle_tables)), 2)
+                 int(depth_limit_hit), len(list(cycle_tables)), settings.expected_cycle_tables)
 
 
-def case_phase_as_string(paths, shapes: Graph) -> dict:
-    with open(paths.ctms_reference_exports / "studies.csv", newline="", encoding="utf-8") as handle:
-        studies = list(csv.DictReader(handle))
-    expected = sum(1 for s in studies if s["PHASE"] == "3")
+def case_number_as_string(paths, pack) -> dict:
+    case = pack.casebook.typed_literal
+    with open(paths.reference_exports(pack) / case.reference_file, newline="", encoding="utf-8") as handle:
+        records = list(csv.DictReader(handle))
+    expected = sum(1 for r in records if r[case.value_column] == str(case.filter_value))
+    entity_class = URIRef(expand_prefixed_name(case.class_compact))
+    number_property = URIRef(expand_prefixed_name(case.property_compact))
 
-    def phase_three_count(typed: bool):
+    def matching_count(typed: bool):
         graph = Graph()
-        for study in studies:
-            node = URIRef(instance_iri(f"study/{study['STUDY_ID']}"))
-            graph.add((node, RDF.type, PHARMA.ClinicalStudy))
-            graph.add((node, PHARMA.phaseNumber,
-                       Literal(int(study["PHASE"]), datatype=XSD.integer) if typed else Literal(study["PHASE"])))
-        rows = graph.query(SPARQL_PREFIX_BLOCK + "SELECT ?s WHERE { ?s pharma:phaseNumber ?p . FILTER (?p = 3) }")
+        for record in records:
+            node = URIRef(instance_iri(case.instance_path_template.format(identifier=record[case.identifier_column])))
+            graph.add((node, RDF.type, entity_class))
+            value = record[case.value_column]
+            graph.add((node, number_property, Literal(int(value), datatype=XSD.integer) if typed else Literal(value)))
+        rows = graph.query(SPARQL_PREFIX_BLOCK + f"SELECT ?s WHERE {{ ?s {case.property_compact} ?value . "
+                                                 f"FILTER (?value = {case.filter_value}) }}")
         return len(list(rows))
-    before = phase_three_count(False)
-    after = phase_three_count(True)
-    return _case("TC08", "Phase stored as a string",
-                 f"Which phase 3 studies investigate a compound returned nothing, although the CTMS extract lists {expected} phase 3 studies.",
-                 "The phase was mapped as an untyped string literal. In SPARQL \"3\" and 3 are different values, so the numeric filter matched nothing and raised no error.",
-                 "Map phase with datatype xsd:integer in the mapping specification and enforce sh:datatype xsd:integer with a range in the study shape.",
-                 f"Phase 3 studies returned by FILTER (?phase = 3) ({expected} expected)",
-                 before, after, expected)
+    before = matching_count(False)
+    after = matching_count(True)
+    return _case("TC08", case.title, case.symptom.format(expected=expected), case.diagnosis, case.fix,
+                 case.measure.format(expected=expected), before, after, expected)
 
 
-def run_casebook(paths, union: Graph, shapes: Graph) -> list[dict]:
-    return [case_iri_collision(paths), case_blank_node_merge(), case_open_world_missing_steward(union, shapes),
-            case_glossary_hierarchy_as_classes(), case_schema_drift(paths, shapes),
-            case_hidden_conflicting_definitions(union), case_lineage_cycle(union), case_phase_as_string(paths, shapes)]
+def run_casebook(paths, pack, union: Graph, shapes: Graph) -> list[dict]:
+    settings = pack.casebook
+    return [case_iri_collision(paths, settings), case_blank_node_merge(), case_open_world_missing_steward(union, shapes),
+            case_glossary_hierarchy_as_classes(settings), case_schema_drift(paths, settings, shapes),
+            case_hidden_conflicting_definitions(settings, union), case_lineage_cycle(settings, union),
+            case_number_as_string(paths, pack)]
 
 
-def casebook_markdown(cases: list[dict]) -> str:
-    lines = ["# Ontology and knowledge graph troubleshooting casebook", "",
-             "Generated by pipeline_stages/stage_05_validate_reason_and_troubleshoot.py from this repository's data.", "",
+def casebook_markdown(cases: list[dict], pack) -> str:
+    lines = [f"# Ontology and knowledge graph troubleshooting casebook: {pack.display_name}", "",
+             "Generated by pipeline_stages/stage_05_validate_reason_and_troubleshoot.py "
+             f"(--domain {pack.key}) from this repository's synthetic data.", "",
              "| Case | Title | Before | After | Expected after | Verified |", "|---|---|---|---|---|---|"]
     for case in cases:
         lines.append(f"| {case['case_id']} | {case['title']} | {case['before']} | {case['after']} | "

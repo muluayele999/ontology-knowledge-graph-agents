@@ -1,0 +1,158 @@
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-113> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2000/01/rdf-schema#label> "Date of Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-110> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v4/work-queue> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2004/02/skos/core#prefLabel> "Policy Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/2004/02/skos/core#altLabel> "Claimant" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-103> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/2004/02/skos/core#prefLabel> "Earned Premium" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2004/02/skos/core#altLabel> "Work Queue" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-110> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#prefLabel> "Date of Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3004/v1/subscriber> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-111> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v4/work-queue> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-108> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2004/02/skos/core#prefLabel> "Policy Year" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3003/v1/loss-ratio> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v3/case-reserve> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/2000/01/rdf-schema#label> "Claimant" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v3/claim-id> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v3/claim-id> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/2004/02/skos/core#altLabel> "Member Count" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v4/case-reserve> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-102> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-112> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3003/v1/earned-premium> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2000/01/rdf-schema#label> "Incurred Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3003/v1/date-of-loss> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2000/01/rdf-schema#label> "Procedure Code" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3004/v1/subscriber> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2004/02/skos/core#altLabel> "Policy Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#altLabel> "Reserve" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-114> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3003/v1/loss-ratio> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/2004/02/skos/core#prefLabel> "Member Count" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/2004/02/skos/core#altLabel> "Risk Score" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#altLabel> "Policyholder" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-107> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3004/v1/member> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2004/02/skos/core#altLabel> "Policy Year" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2004/02/skos/core#altLabel> "Member" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v4/claimant> <https://example.org/okga/ontology/core#resolutionMethod> "singleton" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/2004/02/skos/core#prefLabel> "Loss Ratio" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/2000/01/rdf-schema#label> "Risk Score" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3002/v2/risk-score> <https://example.org/okga/ontology/core#resolutionMethod> "singleton" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2000/01/rdf-schema#label> "Work Queue" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3003/v1/date-of-loss> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-108> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-112> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#prefLabel> "Case Reserve" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2000/01/rdf-schema#label> "Policy Year" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v4/loss-date> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2004/02/skos/core#prefLabel> "Member" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#altLabel> "Loss Date" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3002/v2/policy-id> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#prefLabel> "Claim Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-105> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3004/v1/cdt-procedure-code> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3002/v2/policy-year> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v3/case-reserve> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3002/v2/named-insured> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3002/v2/policy-id> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2004/02/skos/core#altLabel> "Covered Person" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v4/claim-id> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2004/02/skos/core#prefLabel> "Subscriber" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/2000/01/rdf-schema#label> "Member Count" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3002/v2/policy-year> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-106> <https://example.org/okga/ontology/core#resolutionMethod> "steward_decision" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2000/01/rdf-schema#label> "Policy Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/2004/02/skos/core#altLabel> "Loss Ratio" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/2000/01/rdf-schema#label> "Earned Premium" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2004/02/skos/core#altLabel> "Incurred Losses" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#altLabel> "Case Reserve" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-101> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3003/v1/incurred-losses> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#altLabel> "Claim Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2004/02/skos/core#altLabel> "Incurred Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/2004/02/skos/core#prefLabel> "Claimant" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3003/v1/earned-premium> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-113> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#altLabel> "Accident Date" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-104> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3001/v4/claimant> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2004/02/skos/core#altLabel> "Subscriber" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-106> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3002/v2/named-insured> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-104> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/2004/02/skos/core#altLabel> "Underwriting Year" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-114> <https://example.org/okga/ontology/core#resolutionMethod> "singleton" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/2004/02/skos/core#prefLabel> "Incurred Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2004/02/skos/core#prefLabel> "Procedure Code" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#altLabel> "Date of Loss" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-111> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#prefLabel> "Named Insured" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3003/v1/incurred-losses> <https://example.org/okga/ontology/core#resolutionMethod> "steward_decision" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v4/case-reserve> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-109> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2004/02/skos/core#altLabel> "CDT Procedure Code" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3004/v1/member> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#altLabel> "Insured Name" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3004/v1/cdt-procedure-code> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/2000/01/rdf-schema#label> "Loss Ratio" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-year> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member-count> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/2004/02/skos/core#prefLabel> "Risk Score" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2004/02/skos/core#altLabel> "Claim ID" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2004/02/skos/core#prefLabel> "Work Queue" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-103> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-102> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v4/loss-date> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/case-reserve> <http://www.w3.org/2000/01/rdf-schema#label> "Case Reserve" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-105> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/risk-score> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/confluence/3002/v2/risk-score> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2004/02/skos/core#altLabel> "Named Insured" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/2000/01/rdf-schema#label> "Member" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/member> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/procedure-code> <http://www.w3.org/2004/02/skos/core#altLabel> "Procedure Code" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claim-number> <http://www.w3.org/2000/01/rdf-schema#label> "Claim Number" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/claimant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/work-queue> <http://www.w3.org/2004/02/skos/core#altLabel> "Triage Queue" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/date-of-loss> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/incurred-loss> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#CanonicalBusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://data.example.org/okga/term/idmc/BT-107> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/loss-ratio> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-101> <https://example.org/okga/ontology/core#resolutionMethod> "rule_synonym" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2004/02/skos/core#altLabel> "Primary Enrollee" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/policy-number> <http://www.w3.org/2004/02/skos/core#altLabel> "Policy ID" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/2004/02/skos/core#altLabel> "Earned Premium" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/earned-premium> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/okga/ontology/core#BusinessTerm> <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/subscriber> <http://www.w3.org/2000/01/rdf-schema#label> "Subscriber" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/canonical/named-insured> <http://www.w3.org/2000/01/rdf-schema#label> "Named Insured" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/idmc/BT-109> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+<https://data.example.org/okga/term/confluence/3001/v4/claim-id> <https://example.org/okga/ontology/core#resolutionMethod> "rule_exact_label" <https://data.example.org/okga/graph/entity_resolution> .
+

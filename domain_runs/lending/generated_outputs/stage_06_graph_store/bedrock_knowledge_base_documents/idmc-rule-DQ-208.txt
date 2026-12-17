@@ -1,0 +1,1 @@
+Data quality rule DQ-208 Probability of default between 0 and 1 (validity) applies to RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT.

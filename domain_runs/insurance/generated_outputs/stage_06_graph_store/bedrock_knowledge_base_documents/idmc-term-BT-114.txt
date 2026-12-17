@@ -1,0 +1,1 @@
+IDMC business term Member Count (Dental). Term: Member Count. Definition: Number of distinct members with eligibility in a period. Linked columns: DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY.MEMBER_COUNT, claims_lakehouse.gold.dental_utilization.member_count.

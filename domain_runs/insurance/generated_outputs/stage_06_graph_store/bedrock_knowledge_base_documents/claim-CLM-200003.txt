@@ -1,0 +1,1 @@
+Claim CLM-200003 against policy POL-100004, line of business Personal Auto, coverage PA-COMP, accident year 2024, status Open. Routed to work queue Fast Track by triage rule Default fast track.

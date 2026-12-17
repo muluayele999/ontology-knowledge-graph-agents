@@ -1,0 +1,1 @@
+Data quality rule DQ-204 Principal amount is positive (validity) applies to ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT.

@@ -1,30 +1,30 @@
 """
 evaluation_question_builder.py
 
-Builds the competency question evaluation set and computes every gold answer directly
-from the raw source export files with plain Python. It does not import the mapping
-engine, the graph store, the query templates or the agent, so a gold answer that
-matches an agent answer is an independent agreement and a mismatch is a real defect.
+Builds the competency question evaluation set for one domain and computes every gold answer
+directly from the raw source export files with plain Python. It does not import the mapping
+engine, the graph store, the query templates or the agent, so a gold answer that matches an
+agent answer is an independent agreement and a mismatch is a real defect.
 
-Competency questions:
+Domain neutral competency questions, asked about the entities the pack names:
     CQ01 steward of a data product
     CQ02 tables upstream of a data product or table (transitive lineage)
     CQ03 data products affected by a change to a table (impact analysis)
     CQ04 current definitions of a business term across sources
     CQ05 personal data columns exposed by a data product
     CQ06 physical columns that implement a business term
-    CQ07 studies of a compound in a given phase
     CQ08 data quality rules on the columns of a table
-    CQ09 data products that carry data on studies in an indication
     CQ10 business terms with conflicting current definitions
     CQ11 questions the graph cannot answer, where the correct behavior is to decline
+Domain questions (CQ07, CQ09 and, for insurance, CQ12) and their gold answers come from
+the domain pack, which reads its own reference extract.
 
 EXPECTED INPUTS
-    input_data/source_exports/** written by stage 1
-    input_data/steward_inputs/ground_truth_term_equivalence.json
+    domain_runs/<domain>/input_data/source_exports/** written by stage 1
+    domain_runs/<domain>/input_data/steward_inputs/ground_truth_term_equivalence.json
 
 EXPECTED OUTPUTS
-    input_data/evaluation/competency_question_set.json
+    domain_runs/<domain>/input_data/evaluation/competency_question_set.json
 
 HOW TO RUN
     Called by pipeline_stages/stage_01_generate_synthetic_sources.py.
@@ -40,6 +40,7 @@ import json
 import re
 from collections import defaultdict, deque
 
+from knowledge_graph_library.domain_pack_contract import DATABRICKS_UNITY_CATALOG, SNOWFLAKE
 from knowledge_graph_library.paths_and_settings import RepositoryPaths
 
 
@@ -50,6 +51,20 @@ def normalize_text(text: str) -> str:
 def _read_csv(path):
     with open(path, newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
+
+
+def read_column_tags(paths: RepositoryPaths, platform) -> list[dict]:
+    """Column tags from either warehouse layout, as dicts with table, column, tag_name and tag_value."""
+    folder = paths.warehouse_exports(platform)
+    if platform.platform_key == SNOWFLAKE.platform_key:
+        return [{"table": f"{t['OBJECT_DATABASE']}.{t['OBJECT_SCHEMA']}.{t['OBJECT_NAME']}", "column": t["COLUMN_NAME"],
+                 "tag_name": t["TAG_NAME"], "tag_value": t["TAG_VALUE"]}
+                for t in _read_csv(folder / "tag_references.csv")]
+    if platform.platform_key == DATABRICKS_UNITY_CATALOG.platform_key:
+        return [{"table": f"{t['catalog_name']}.{t['schema_name']}.{t['table_name']}", "column": t["column_name"],
+                 "tag_name": t["tag_name"], "tag_value": t["tag_value"]}
+                for t in _read_csv(folder / "column_tags.csv")]
+    raise ValueError(f"Unknown warehouse platform {platform.platform_key}")
 
 
 def _glossary_rows_from_storage_format(xml_text: str) -> list[dict]:
@@ -68,16 +83,18 @@ def _glossary_rows_from_storage_format(xml_text: str) -> list[dict]:
 class SourceFacts:
     """Plain Python view of the exports used to compute gold answers."""
 
-    def __init__(self, paths: RepositoryPaths, confluence_folder=None):
+    def __init__(self, paths: RepositoryPaths, pack, confluence_folder=None):
         self.paths = paths
+        self.pack = pack
         confluence_folder = confluence_folder or paths.confluence_synthetic_exports
         with open(paths.idmc_exports / "idmc_catalog_export.json", encoding="utf-8") as handle:
             self.idmc = json.load(handle)
-        self.tags = _read_csv(paths.snowflake_exports / "tag_references.csv")
-        self.columns = _read_csv(paths.snowflake_exports / "information_schema_columns.csv")
-        self.studies = _read_csv(paths.ctms_reference_exports / "studies.csv")
-        self.compounds = _read_csv(paths.ctms_reference_exports / "compounds.csv")
-        self.indications = _read_csv(paths.ctms_reference_exports / "indications.csv")
+        self.personal_data_columns_by_table = defaultdict(set)
+        for platform in pack.warehouse_platforms:
+            for tag in read_column_tags(paths, platform):
+                if tag["tag_name"] == "DATA_CLASSIFICATION" and tag["tag_value"] == "PERSONAL_DATA":
+                    self.personal_data_columns_by_table[tag["table"]].add(f"{tag['table']}.{tag['column']}")
+        self.reference = pack.load_reference_facts(paths.reference_exports(pack))
         with open(confluence_folder / "page_index.json", encoding="utf-8") as handle:
             self.page_index = json.load(handle)
         with open(paths.steward_inputs / "ground_truth_term_equivalence.json", encoding="utf-8") as handle:
@@ -185,111 +202,84 @@ class SourceFacts:
         return sorted(p["name"] for p in self.products.values() if reachable & set(p["output_tables"]))
 
     def gold_personal_columns(self, product_name):
-        outputs = set(self.products[product_name]["output_tables"])
-        return sorted(f"{t['OBJECT_DATABASE']}.{t['OBJECT_SCHEMA']}.{t['OBJECT_NAME']}.{t['COLUMN_NAME']}"
-                      for t in self.tags
-                      if t["TAG_NAME"] == "DATA_CLASSIFICATION" and t["TAG_VALUE"] == "PERSONAL_DATA"
-                      and f"{t['OBJECT_DATABASE']}.{t['OBJECT_SCHEMA']}.{t['OBJECT_NAME']}" in outputs)
-
-    def gold_compound_phase(self, compound_name, phase):
-        codes = {c["COMPOUND_CODE"] for c in self.compounds
-                 if c["COMPOUND_NAME"] == compound_name or c["COMPOUND_CODE"] == compound_name}
-        return sorted(s["STUDY_ID"] for s in self.studies if s["COMPOUND_CODE"] in codes and int(s["PHASE"]) == phase)
+        columns = set()
+        for table in self.products[product_name]["output_tables"]:
+            columns |= self.personal_data_columns_by_table[table]
+        return sorted(columns)
 
     def gold_quality_rules(self, table):
         prefix = table + "."
         return sorted(r["name"] for r in self.idmc["data_quality_rules"]
                       if any(c.startswith(prefix) and c.count(".") == 3 for c in r["applies_to"]))
 
-    def gold_products_for_indication(self, indication_name):
-        code = next(i["INDICATION_CODE"] for i in self.indications if i["INDICATION_NAME"] == indication_name)
-        study_ids = {s["STUDY_ID"] for s in self.studies if s["INDICATION_CODE"] == code}
-        return sorted(p["name"] for p in self.products.values() if study_ids & set(p["covered_study_ids"]))
-
     def gold_conflicting_terms(self):
         return sorted(self.canonical_label(g) for g in self.term_groups if len(self.current_definitions(g)) > 1)
 
 
-def build_question_set(paths: RepositoryPaths) -> list[dict]:
-    facts = SourceFacts(paths)
+def build_question_set(paths: RepositoryPaths, pack) -> list[dict]:
+    facts = SourceFacts(paths, pack)
+    slots = pack.question_slots
     questions = []
 
-    def add(cq, text, gold, slots, refusal=False):
+    def add(cq, text, gold, slot_values, refusal=False):
         questions.append({"question_id": f"Q{len(questions) + 1:03d}", "competency_question_id": cq,
-                          "question_text": text, "slots": slots, "gold_answers": gold,
+                          "question_text": text, "slots": slot_values, "gold_answers": gold,
                           "expected_refusal": refusal})
 
-    products = ["Study Enrollment Summary", "Subject Visit Timeline", "Adverse Event Signal Input",
-                "Compound Potency Panel"]
-    for index, product in enumerate(products):
-        text = (f"Who is the steward of the {product} data product?" if index % 2 == 0
-                else f"Which person stewards the {product} data product?")
-        add("CQ01", text, facts.gold_steward(product), {"data_product": product})
-
-    for index, target in enumerate(["Study Enrollment Summary", "Subject Visit Timeline", "Compound Potency Panel",
-                                    "CLINICAL_DB.CURATED.STUDY_SITE_ENROLLMENT", "SAFETY_DB.CURATED.ADVERSE_EVENT"]):
-        if target in facts.products:
-            text = f"Which tables are upstream of the {target} data product?"
+    for competency_question_id in pack.question_plan:
+        if competency_question_id == "CQ01":
+            for index, product in enumerate(slots.steward_products):
+                text = (f"Who is the steward of the {product} data product?" if index % 2 == 0
+                        else f"Which person stewards the {product} data product?")
+                add("CQ01", text, facts.gold_steward(product), {"data_product": product})
+        elif competency_question_id == "CQ02":
+            for target in slots.upstream_targets:
+                if target in facts.products:
+                    text = f"Which tables are upstream of the {target} data product?"
+                else:
+                    text = f"List every table that feeds into {target}, directly or indirectly."
+                add("CQ02", text, facts.gold_upstream(target), {"target": target})
+        elif competency_question_id == "CQ03":
+            for index, table in enumerate(slots.impact_tables):
+                text = (f"Which data products are affected if {table} changes?" if index % 2 == 0
+                        else f"If the structure of {table} is altered, which downstream data products are impacted?")
+                add("CQ03", text, facts.gold_impact(table), {"table": table})
+        elif competency_question_id == "CQ04":
+            for index, term in enumerate(slots.definition_terms):
+                group = facts.group_of_label(term)
+                text = f"What is the definition of {term}?" if index % 2 == 0 else f"How do our sources define {term}?"
+                add("CQ04", text, facts.current_definitions(group), {"term": term})
+        elif competency_question_id == "CQ05":
+            for index, product in enumerate(slots.personal_data_products):
+                text = (f"Which columns in the {product} data product hold personal data?" if index % 2 == 0
+                        else f"List the PII columns exposed by the {product} data product.")
+                add("CQ05", text, facts.gold_personal_columns(product), {"data_product": product})
+        elif competency_question_id == "CQ06":
+            for index, term in enumerate(slots.column_terms):
+                group = facts.group_of_label(term)
+                text = (f"Which physical columns implement the business term {term}?" if index % 2 == 0
+                        else f"Where is {term} stored? List the physical columns.")
+                add("CQ06", text, facts.term_columns(group), {"term": term})
+        elif competency_question_id == "CQ08":
+            for index, table in enumerate(slots.quality_tables):
+                text = (f"Which data quality rules apply to {table}?" if index % 2 == 0
+                        else f"What validation rules are defined on the columns of {table}?")
+                add("CQ08", text, facts.gold_quality_rules(table), {"table": table})
+        elif competency_question_id == "CQ10":
+            add("CQ10", "Which business terms have conflicting definitions across sources?",
+                facts.gold_conflicting_terms(), {})
+            add("CQ10", "Are any glossary terms defined inconsistently between our sources?",
+                facts.gold_conflicting_terms(), {})
+        elif competency_question_id == "CQ11":
+            for text in pack.refusal_questions:
+                add("CQ11", text, [], {}, refusal=True)
         else:
-            text = f"List every table that feeds into {target}, directly or indirectly."
-        add("CQ02", text, facts.gold_upstream(target), {"target": target})
-
-    for index, table in enumerate(["RESEARCH_DB.CURATED.COMPOUND", "CLINICAL_DB.RAW.EDC_SUBJECT_EXTRACT",
-                                   "SAFETY_DB.RAW.ARGUS_EVENT_EXTRACT", "CLINICAL_DB.RAW.EDC_VISIT_EXTRACT"]):
-        text = (f"Which data products are affected if {table} changes?" if index % 2 == 0
-                else f"If the structure of {table} is altered, which downstream data products are impacted?")
-        add("CQ03", text, facts.gold_impact(table), {"table": table})
-
-    for index, term in enumerate(["Enrolled Subject", "DOB", "Randomization Date", "SAE"]):
-        group = facts.group_of_label(term)
-        text = f"What is the definition of {term}?" if index % 2 == 0 else f"How do our sources define {term}?"
-        add("CQ04", text, facts.current_definitions(group), {"term": term})
-
-    for index, product in enumerate(products):
-        text = (f"Which columns in the {product} data product hold personal data?" if index % 2 == 0
-                else f"List the PII columns exposed by the {product} data product.")
-        add("CQ05", text, facts.gold_personal_columns(product), {"data_product": product})
-
-    for index, term in enumerate(["Subject Identifier", "SAE", "Enrolment Count", "Compound ID"]):
-        group = facts.group_of_label(term)
-        text = (f"Which physical columns implement the business term {term}?" if index % 2 == 0
-                else f"Where is {term} stored? List the physical columns.")
-        add("CQ06", text, facts.term_columns(group), {"term": term})
-
-    for index, (compound, phase) in enumerate([("Alderinib", 3), ("Borelizumab", 2), ("Hiloparib", 2),
-                                               ("Doxivalant", 4)]):
-        text = (f"Which phase {phase} studies investigate {compound}?" if index % 2 == 0
-                else f"List the phase {phase} studies of {compound}.")
-        add("CQ07", text, facts.gold_compound_phase(compound, phase), {"compound": compound, "phase": phase})
-
-    for index, table in enumerate(["CLINICAL_DB.CURATED.SUBJECT", "CLINICAL_DB.CURATED.STUDY",
-                                   "SAFETY_DB.CURATED.ADVERSE_EVENT", "RESEARCH_DB.CURATED.STUDY"]):
-        text = (f"Which data quality rules apply to {table}?" if index % 2 == 0
-                else f"What validation rules are defined on the columns of {table}?")
-        add("CQ08", text, facts.gold_quality_rules(table), {"table": table})
-
-    for index, indication in enumerate(["Non-small cell lung cancer", "Narcolepsy",
-                                        "Relapsing multiple sclerosis",
-                                        "Chronic obstructive pulmonary disease"]):
-        text = (f"Which data products contain data on studies in {indication}?" if index % 2 == 0
-                else f"Which data products cover {indication} studies?")
-        add("CQ09", text, facts.gold_products_for_indication(indication), {"indication": indication})
-
-    add("CQ10", "Which business terms have conflicting definitions across sources?",
-        facts.gold_conflicting_terms(), {})
-    add("CQ10", "Are any glossary terms defined inconsistently between our sources?",
-        facts.gold_conflicting_terms(), {})
-
-    for text in ["What was the total budget approved for STUDY-1004?",
-                 "Which vendor hosts the EDC system?",
-                 "How many subjects withdrew from STUDY-1010 because of an adverse event?",
-                 "When was the Snowflake account last audited?"]:
-        add("CQ11", text, [], {}, refusal=True)
+            pack.add_domain_questions(competency_question_id, facts, add)
     return questions
 
 
-def write_question_set(paths: RepositoryPaths) -> int:
-    questions = build_question_set(paths)
+def write_question_set(paths: RepositoryPaths, pack) -> int:
+    questions = build_question_set(paths, pack)
     paths.evaluation_inputs.mkdir(parents=True, exist_ok=True)
     with open(paths.evaluation_inputs / "competency_question_set.json", "w", encoding="utf-8") as handle:
         json.dump({"description": "Gold answers computed from raw source exports, independent of the graph pipeline.",

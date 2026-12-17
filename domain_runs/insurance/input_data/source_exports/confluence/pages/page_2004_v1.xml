@@ -1,0 +1,1 @@
+<h1>Dental Utilization</h1><p>Data product DP-04. Steward: <ac:link><ri:user ri:account-id="acc-107"/></ac:link>.</p><p>Dental claim lines, members and paid amounts by procedure category and service year.</p><p>Output table: <code>claims_lakehouse.gold.dental_utilization</code></p><p>Covered claims: CLM-200027, CLM-200028, CLM-200029, CLM-200030, CLM-200031, CLM-200032</p>

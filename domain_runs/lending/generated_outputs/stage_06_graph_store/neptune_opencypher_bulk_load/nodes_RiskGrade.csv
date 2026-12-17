@@ -1,0 +1,6 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/risk-grade/A,RiskGrade,https://data.example.org/okga/risk-grade/A,Grade A
+https://data.example.org/okga/risk-grade/B,RiskGrade,https://data.example.org/okga/risk-grade/B,Grade B
+https://data.example.org/okga/risk-grade/C,RiskGrade,https://data.example.org/okga/risk-grade/C,Grade C
+https://data.example.org/okga/risk-grade/D,RiskGrade,https://data.example.org/okga/risk-grade/D,Grade D
+https://data.example.org/okga/risk-grade/E,RiskGrade,https://data.example.org/okga/risk-grade/E,Grade E

@@ -1,0 +1,1 @@
+Glossary page Policy and Underwriting Glossary version 2 (current). Term: Risk Score. Definition: Underwriting score from 0 to 100 that summarizes the risk of a submission. Synonyms: none. Steward: Tomas Iversen. Physical columns: POLICY_DB.CURATED.UNDERWRITING_DECISION.RISK_SCORE.

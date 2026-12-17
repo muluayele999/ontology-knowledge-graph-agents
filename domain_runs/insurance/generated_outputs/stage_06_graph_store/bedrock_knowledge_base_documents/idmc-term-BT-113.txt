@@ -1,0 +1,1 @@
+IDMC business term Work Queue (Claims). Term: Work Queue. Definition: Claims handling queue to which a triage rule routes an open claim. Linked columns: claims_lakehouse.gold.claim_triage_queue.work_queue_code.

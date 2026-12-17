@@ -1,0 +1,1 @@
+Loan LN-300002 from application APP-500003: product 30 Year Fixed Mortgage (MTG-30), portfolio Residential Mortgage. Originated in 2023. Principal 250000. Risk grade A. Delinquency status Performing.

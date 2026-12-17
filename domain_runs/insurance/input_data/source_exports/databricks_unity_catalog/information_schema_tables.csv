@@ -1,0 +1,10 @@
+table_catalog,table_schema,table_name,table_type,comment,table_owner
+claims_lakehouse,bronze,claim_center_extract,MANAGED,Raw claim records landed from the claim system.,claims_lakehouse_owners
+claims_lakehouse,bronze,dental_claim_line_extract,MANAGED,Raw dental claim lines from the dental adjudication system.,claims_lakehouse_owners
+claims_lakehouse,silver,claim_header,MANAGED,Conformed claim header for property and casualty claims.,claims_lakehouse_owners
+claims_lakehouse,silver,claim_payment,MANAGED,Conformed claim payments.,claims_lakehouse_owners
+claims_lakehouse,silver,claim_reserve,MANAGED,Conformed case reserve history.,claims_lakehouse_owners
+claims_lakehouse,silver,dental_claim_line,MANAGED,Conformed dental claim lines with allowed and paid amounts.,claims_lakehouse_owners
+claims_lakehouse,gold,claims_experience,MANAGED,Output port of the Claims Experience data product.,claims_lakehouse_owners
+claims_lakehouse,gold,claim_triage_queue,MANAGED,Output port of the Claim Triage Queue data product.,claims_lakehouse_owners
+claims_lakehouse,gold,dental_utilization,MANAGED,Output port of the Dental Utilization data product.,claims_lakehouse_owners

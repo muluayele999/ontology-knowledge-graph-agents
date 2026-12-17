@@ -6,9 +6,9 @@ sources the graph was built from.
 
 Corpus (one chunk per unit a document index would hold)
     one chunk per Confluence glossary row, data product page and notes page
-    one table card per Snowflake table: comment, columns, data types, tags
+    one table card per Snowflake or Databricks table: comment, columns, data types, tags
     one card per IDMC integration task, data product, business term and data quality rule
-    one card per CTMS study
+    one card per domain entity in the pack's reference extract (study, policy, claim, loan)
 Retrieval is TF-IDF cosine similarity over word unigrams and bigrams, top k chunks.
 
 Readers
@@ -24,7 +24,8 @@ The same corpus is exported as text documents for the Bedrock Knowledge Bases ma
 GraphRAG arm, which needs an S3 data source.
 
 EXPECTED INPUTS
-    input_data/source_exports/**, parsed Confluence output from stage 3.
+    domain_runs/<domain>/input_data/source_exports/**, parsed Confluence output from stage 3,
+    and the active DomainPack.
 
 EXPECTED OUTPUTS
     list of chunk dicts; exported .txt documents.
@@ -52,7 +53,43 @@ def _read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def build_corpus(paths, parsed_confluence_folder: Path) -> list[dict]:
+def _warehouse_table_cards(paths, platform) -> list[dict]:
+    folder = paths.warehouse_exports(platform)
+    if platform.platform_key == "snowflake":
+        tables = [{"key": (r["TABLE_CATALOG"], r["TABLE_SCHEMA"], r["TABLE_NAME"]), "comment": r["COMMENT"]}
+                  for r in _read_csv(folder / "information_schema_tables.csv")]
+        column_rows = [((r["TABLE_CATALOG"], r["TABLE_SCHEMA"], r["TABLE_NAME"]), r["COLUMN_NAME"], r["DATA_TYPE"],
+                        r["COMMENT"]) for r in _read_csv(folder / "information_schema_columns.csv")]
+        tag_rows = [((r["OBJECT_DATABASE"], r["OBJECT_SCHEMA"], r["OBJECT_NAME"], r["COLUMN_NAME"]),
+                     f"{r['TAG_NAME']}={r['TAG_VALUE']}") for r in _read_csv(folder / "tag_references.csv")]
+        noun, prefix = "Snowflake table", "snowflake"
+    else:
+        tables = [{"key": (r["table_catalog"], r["table_schema"], r["table_name"]), "comment": r["comment"]}
+                  for r in _read_csv(folder / "information_schema_tables.csv")]
+        column_rows = [((r["table_catalog"], r["table_schema"], r["table_name"]), r["column_name"], r["data_type"],
+                        r["comment"]) for r in _read_csv(folder / "information_schema_columns.csv")]
+        tag_rows = [((r["catalog_name"], r["schema_name"], r["table_name"], r["column_name"]),
+                     f"{r['tag_name']}={r['tag_value']}") for r in _read_csv(folder / "column_tags.csv")]
+        noun, prefix = "Databricks Unity Catalog table", "databricks"
+    columns = defaultdict(list)
+    for key, name, data_type, comment in column_rows:
+        columns[key].append((name, data_type, comment))
+    tags = defaultdict(list)
+    for key, text in tag_rows:
+        tags[key].append(text)
+    cards = []
+    for table in tables:
+        key = table["key"]
+        fqn = ".".join(key)
+        column_text = "; ".join(
+            f"{fqn}.{name} {data_type} {comment}"
+            + (f" tags {', '.join(tags[key + (name,)])}" if tags[key + (name,)] else "")
+            for name, data_type, comment in columns[key])
+        cards.append({"chunk_id": f"{prefix}-{fqn}", "text": f"{noun} {fqn}. {table['comment']} Columns: {column_text}."})
+    return cards
+
+
+def build_corpus(paths, pack, parsed_confluence_folder: Path) -> list[dict]:
     chunks = []
     pages = json.loads((parsed_confluence_folder / "pages.json").read_text(encoding="utf-8"))
     rows = json.loads((parsed_confluence_folder / "glossary_rows.json").read_text(encoding="utf-8"))
@@ -69,23 +106,8 @@ def build_corpus(paths, parsed_confluence_folder: Path) -> list[dict]:
         if page["page_type"] != "glossary":
             chunks.append({"chunk_id": f"confluence-{page['page_id']}-v{page['version']}",
                            "text": f"Confluence page {page['title']} ({page['status']}). {page['plain_text']}"})
-    tables = _read_csv(paths.snowflake_exports / "information_schema_tables.csv")
-    columns = defaultdict(list)
-    for column in _read_csv(paths.snowflake_exports / "information_schema_columns.csv"):
-        columns[(column["TABLE_CATALOG"], column["TABLE_SCHEMA"], column["TABLE_NAME"])].append(column)
-    tags = defaultdict(list)
-    for tag in _read_csv(paths.snowflake_exports / "tag_references.csv"):
-        tags[(tag["OBJECT_DATABASE"], tag["OBJECT_SCHEMA"], tag["OBJECT_NAME"], tag["COLUMN_NAME"])].append(
-            f"{tag['TAG_NAME']}={tag['TAG_VALUE']}")
-    for table in tables:
-        key = (table["TABLE_CATALOG"], table["TABLE_SCHEMA"], table["TABLE_NAME"])
-        fqn = ".".join(key)
-        column_text = "; ".join(
-            f"{fqn}.{c['COLUMN_NAME']} {c['DATA_TYPE']} {c['COMMENT']}"
-            + (f" tags {', '.join(tags[key + (c['COLUMN_NAME'],)])}" if tags[key + (c['COLUMN_NAME'],)] else "")
-            for c in columns[key])
-        chunks.append({"chunk_id": f"snowflake-{fqn}",
-                       "text": f"Snowflake table {fqn}. {table['COMMENT']} Columns: {column_text}."})
+    for platform in pack.warehouse_platforms:
+        chunks.extend(_warehouse_table_cards(paths, platform))
     for task in idmc["mapping_tasks"]:
         chunks.append({"chunk_id": f"idmc-task-{task['task_id']}",
                        "text": (f"IDMC integration task {task['task_id']} {task['name']} reads "
@@ -95,7 +117,8 @@ def build_corpus(paths, parsed_confluence_folder: Path) -> list[dict]:
                        "text": (f"Data product {product['name']} ({product['data_product_id']}). "
                                 f"Steward: {name_by_email.get(product['steward_email'], 'not assigned')}. "
                                 f"Output table: {', '.join(product['output_tables'])}. {product['description']} "
-                                f"Covered studies: {', '.join(product['covered_study_ids']) or 'none'}.")})
+                                f"Covered {pack.covered_entities_noun}: "
+                                f"{', '.join(product[pack.covered_entities_field]) or 'none'}.")})
     for term in idmc["business_terms"]:
         chunks.append({"chunk_id": f"idmc-term-{term['term_id']}",
                        "text": (f"IDMC business term {term['name']} ({term['domain']}). Term: {term['name']}. "
@@ -104,14 +127,7 @@ def build_corpus(paths, parsed_confluence_folder: Path) -> list[dict]:
         chunks.append({"chunk_id": f"idmc-rule-{rule['rule_id']}",
                        "text": (f"Data quality rule {rule['rule_id']} {rule['name']} ({rule['dimension']}) "
                                 f"applies to {', '.join(rule['applies_to'])}.")})
-    compounds = {c["COMPOUND_CODE"]: c["COMPOUND_NAME"] for c in _read_csv(paths.ctms_reference_exports / "compounds.csv")}
-    indications = {i["INDICATION_CODE"]: i["INDICATION_NAME"] for i in _read_csv(paths.ctms_reference_exports / "indications.csv")}
-    for study in _read_csv(paths.ctms_reference_exports / "studies.csv"):
-        chunks.append({"chunk_id": f"ctms-{study['STUDY_ID']}",
-                       "text": (f"Study {study['STUDY_ID']}: {study['STUDY_TITLE']}. Phase {study['PHASE']}. "
-                                f"Status {study['STATUS']}. Compound {compounds[study['COMPOUND_CODE']]} "
-                                f"({study['COMPOUND_CODE']}). Indication {indications[study['INDICATION_CODE']]} "
-                                f"({study['INDICATION_CODE']}).")})
+    chunks.extend(pack.reference_retrieval_cards(paths.reference_exports(pack)))
     return chunks
 
 

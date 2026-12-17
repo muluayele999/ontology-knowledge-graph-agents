@@ -1,0 +1,11 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/dq-rule/DQ-101,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-101,Policy identifier is never null
+https://data.example.org/okga/idmc/dq-rule/DQ-102,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-102,Policy year within plausible range
+https://data.example.org/okga/idmc/dq-rule/DQ-103,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-103,Loss date on or before reported date
+https://data.example.org/okga/idmc/dq-rule/DQ-104,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-104,Paid amount is non negative
+https://data.example.org/okga/idmc/dq-rule/DQ-105,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-105,Reserve amount is non negative
+https://data.example.org/okga/idmc/dq-rule/DQ-106,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-106,Claim identifier is unique
+https://data.example.org/okga/idmc/dq-rule/DQ-107,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-107,Eligibility ends after it starts
+https://data.example.org/okga/idmc/dq-rule/DQ-108,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-108,Procedure code is a D followed by four digits
+https://data.example.org/okga/idmc/dq-rule/DQ-109,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-109,Earned premium is non negative
+https://data.example.org/okga/idmc/dq-rule/DQ-110,DataQualityRule,https://data.example.org/okga/idmc/dq-rule/DQ-110,Claim header loaded within one day of report

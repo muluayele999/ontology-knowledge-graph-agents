@@ -1,0 +1,1 @@
+Glossary page Servicing and Collections Glossary version 1 (current). Term: Loan ID. Definition: Identifier the servicing system assigns to a funded loan. Synonyms: Loan Number. Steward: Daniel Osei. Physical columns: SERVICING_DB.CURATED.LOAN.LOAN_ID.

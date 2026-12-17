@@ -1,0 +1,105 @@
+# Consumer and commercial lending domain module (T-box)
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Imports the core ontology and adds the lending lifecycle entities that data products carry
+# data about: portfolios, loan products, applications, loans, risk grades and delinquency
+# statuses, covering origination, underwriting, servicing, credit risk and collections.
+#
+# FIBO alignment. The two classes that FIBO models directly are aligned with skos:closeMatch
+# to the FIBO LOAN domain (MIT licensed, EDM Council). FIBO is not imported: its closure is
+# large, and the enterprise questions here need a small, governed vocabulary. A production
+# module would decide per class between closeMatch, subclassing or importing.
+
+@prefix lend: <https://example.org/okga/ontology/lending#> .
+@prefix okg:  <https://example.org/okga/ontology/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/okga/ontology/lending>
+    a owl:Ontology ;
+    rdfs:label "Consumer and commercial lending module" ;
+    owl:versionInfo "1.0.0" ;
+    owl:imports <https://example.org/okga/ontology/core> ;
+    dct:creator "Mulu Ayele" .
+
+# ---------- classes ----------
+lend:Portfolio a owl:Class ;
+    rdfs:label "Lending portfolio" ;
+    rdfs:comment "A group of loan products managed and reported together, for example Residential Mortgage or Commercial Real Estate." .
+
+lend:LoanProduct a owl:Class ;
+    rdfs:label "Loan product" ;
+    rdfs:comment "A credit product offered within one portfolio, for example 30 Year Fixed Mortgage." .
+
+lend:LoanApplication a owl:Class ;
+    rdfs:label "Loan application" ;
+    rdfs:subClassOf prov:Entity ;
+    skos:closeMatch <https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoanApplications/LoanApplication> ;
+    rdfs:comment "A credit application and its underwriting decision." .
+
+lend:Loan a owl:Class ;
+    rdfs:label "Loan" ;
+    rdfs:subClassOf prov:Entity ;
+    skos:closeMatch <https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan> ;
+    rdfs:comment "A funded loan, from origination through servicing, collections and any charge-off." .
+
+lend:RiskGrade a owl:Class ;
+    rdfs:label "Risk grade" ;
+    rdfs:comment "An internal credit grade assigned from the probability of default." .
+
+lend:DelinquencyStatus a owl:Class ;
+    rdfs:label "Delinquency status" ;
+    rdfs:comment "A servicing status bucket, for example Performing, 30 Days Past Due or Charged Off." .
+
+# ---------- object properties ----------
+lend:productInPortfolio a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "product in portfolio" ; rdfs:domain lend:LoanProduct ; rdfs:range lend:Portfolio .
+
+lend:applicationForProduct a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "application for product" ; rdfs:domain lend:LoanApplication ; rdfs:range lend:LoanProduct .
+
+lend:loanOfProduct a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "loan of product" ; rdfs:domain lend:Loan ; rdfs:range lend:LoanProduct .
+
+lend:loanInPortfolio a owl:ObjectProperty ;
+    rdfs:label "loan in portfolio" ; rdfs:domain lend:Loan ; rdfs:range lend:Portfolio ;
+    rdfs:comment "Held directly on the loan because portfolio reporting is cut this way; it must agree with the portfolio of the loan's product." .
+
+lend:originatedFromApplication a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "originated from application" ; rdfs:domain lend:Loan ; rdfs:range lend:LoanApplication .
+
+lend:assignedRiskGrade a owl:ObjectProperty ;
+    rdfs:label "assigned risk grade" ; rdfs:domain lend:Loan ; rdfs:range lend:RiskGrade .
+
+lend:currentDelinquencyStatus a owl:ObjectProperty ;
+    rdfs:label "current delinquency status" ; rdfs:domain lend:Loan ; rdfs:range lend:DelinquencyStatus .
+
+lend:containsDataOnLoan a owl:ObjectProperty ;
+    rdfs:label "contains data on loan" ; rdfs:domain okg:DataProduct ; rdfs:range lend:Loan ;
+    rdfs:comment "Bridge between the enterprise metadata core and the domain module." .
+
+# ---------- datatype properties ----------
+lend:originationYear a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "origination year" ; rdfs:domain lend:Loan ; rdfs:range xsd:integer .
+
+lend:principalAmount a owl:DatatypeProperty ;
+    rdfs:label "principal amount" ; rdfs:domain lend:Loan ; rdfs:range xsd:integer .
+
+lend:termMonths a owl:DatatypeProperty ;
+    rdfs:label "term months" ; rdfs:domain lend:Loan ; rdfs:range xsd:integer .
+
+lend:applicationDecision a owl:DatatypeProperty ;
+    rdfs:label "application decision" ; rdfs:domain lend:LoanApplication ; rdfs:range xsd:string .
+
+lend:submittedYear a owl:DatatypeProperty ;
+    rdfs:label "submitted year" ; rdfs:domain lend:LoanApplication ; rdfs:range xsd:integer .
+
+lend:probabilityOfDefaultCeiling a owl:DatatypeProperty ;
+    rdfs:label "probability of default ceiling" ; rdfs:domain lend:RiskGrade ; rdfs:range xsd:decimal .
+
+lend:minimumDaysPastDue a owl:DatatypeProperty ;
+    rdfs:label "minimum days past due" ; rdfs:domain lend:DelinquencyStatus ; rdfs:range xsd:integer .

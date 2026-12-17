@@ -1,0 +1,1 @@
+Data product Origination Funnel (DP-01). Steward: Hannah Whitaker. Output table: ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL. Applications, approvals and funded loans by product and month. Covered loans: none.

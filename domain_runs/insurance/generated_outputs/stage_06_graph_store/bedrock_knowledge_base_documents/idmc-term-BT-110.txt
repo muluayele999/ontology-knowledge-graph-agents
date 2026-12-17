@@ -1,0 +1,1 @@
+IDMC business term Subscriber (Dental). Term: Subscriber. Definition: Employee or individual who holds the dental plan enrollment and under whom dependents are covered. Linked columns: DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.SUBSCRIBER_ID.

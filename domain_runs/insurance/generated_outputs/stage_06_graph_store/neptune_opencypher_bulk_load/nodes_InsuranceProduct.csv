@@ -1,0 +1,10 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/product/CA-FLEET,InsuranceProduct,https://data.example.org/okga/product/CA-FLEET,Commercial Auto Fleet
+https://data.example.org/okga/product/CP-BOP,InsuranceProduct,https://data.example.org/okga/product/CP-BOP,Businessowners Package
+https://data.example.org/okga/product/DEN-HMO,InsuranceProduct,https://data.example.org/okga/product/DEN-HMO,Dental HMO Group
+https://data.example.org/okga/product/DEN-PPO,InsuranceProduct,https://data.example.org/okga/product/DEN-PPO,Dental PPO Group
+https://data.example.org/okga/product/HO-3,InsuranceProduct,https://data.example.org/okga/product/HO-3,Homeowners HO-3
+https://data.example.org/okga/product/HO-6,InsuranceProduct,https://data.example.org/okga/product/HO-6,Condominium HO-6
+https://data.example.org/okga/product/PA-PREF,InsuranceProduct,https://data.example.org/okga/product/PA-PREF,Personal Auto Preferred
+https://data.example.org/okga/product/PA-STD,InsuranceProduct,https://data.example.org/okga/product/PA-STD,Personal Auto Standard
+https://data.example.org/okga/product/WC-STD,InsuranceProduct,https://data.example.org/okga/product/WC-STD,Workers Compensation Standard

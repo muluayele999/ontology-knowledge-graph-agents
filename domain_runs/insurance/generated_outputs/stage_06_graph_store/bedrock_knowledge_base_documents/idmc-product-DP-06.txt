@@ -1,0 +1,1 @@
+Data product Provider Network Adequacy (DP-06). Steward: not assigned. Output table: DENTAL_DB.PRODUCT.PROVIDER_NETWORK_ADEQUACY. Dental providers and members by network, county and specialty. Covered claims: none.

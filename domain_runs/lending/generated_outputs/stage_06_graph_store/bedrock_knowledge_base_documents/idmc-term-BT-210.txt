@@ -1,0 +1,1 @@
+IDMC business term Credit Score (Origination). Term: Credit Score. Definition: Bureau score of the applicant at the time of application. Linked columns: ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE.

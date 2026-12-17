@@ -1,0 +1,1 @@
+IDMC business term Loan Number (Servicing). Term: Loan Number. Definition: Identifier the servicing system assigns to a funded loan. Linked columns: SERVICING_DB.CURATED.LOAN.LOAN_ID, ORIGINATION_DB.CURATED.LOAN.LOAN_ID, SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAN_NUMBER.

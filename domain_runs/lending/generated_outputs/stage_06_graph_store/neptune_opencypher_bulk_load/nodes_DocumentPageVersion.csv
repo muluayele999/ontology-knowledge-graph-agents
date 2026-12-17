@@ -1,0 +1,12 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/confluence/page/2001/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2001/version/1,Data product: Origination Funnel version 1
+https://data.example.org/okga/confluence/page/2002/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2002/version/1,Data product: Delinquency Roll Rate version 1
+https://data.example.org/okga/confluence/page/2003/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2003/version/1,Data product: Collections Worklist version 1
+https://data.example.org/okga/confluence/page/2004/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2004/version/1,Data product: Credit Loss Forecast version 1
+https://data.example.org/okga/confluence/page/2005/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/2005/version/1,Data product: Portfolio Risk Summary version 1
+https://data.example.org/okga/confluence/page/4001/version/2,DocumentPageVersion,https://data.example.org/okga/confluence/page/4001/version/2,Origination Glossary version 2
+https://data.example.org/okga/confluence/page/4001/version/3,DocumentPageVersion,https://data.example.org/okga/confluence/page/4001/version/3,Origination Glossary version 3
+https://data.example.org/okga/confluence/page/4002/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/4002/version/1,Servicing and Collections Glossary version 1
+https://data.example.org/okga/confluence/page/4003/version/2,DocumentPageVersion,https://data.example.org/okga/confluence/page/4003/version/2,Credit Risk Glossary version 2
+https://data.example.org/okga/confluence/page/4004/version/1,DocumentPageVersion,https://data.example.org/okga/confluence/page/4004/version/1,Finance and Allowance Glossary version 1
+https://data.example.org/okga/confluence/page/4999/version/3,DocumentPageVersion,https://data.example.org/okga/confluence/page/4999/version/3,Legacy Loan Data Mart Notes version 3

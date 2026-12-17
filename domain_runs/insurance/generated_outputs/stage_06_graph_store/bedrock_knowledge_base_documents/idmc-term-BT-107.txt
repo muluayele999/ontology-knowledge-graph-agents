@@ -1,0 +1,1 @@
+IDMC business term Loss Ratio (Finance). Term: Loss Ratio. Definition: Incurred losses divided by earned premium for the same period. Linked columns: FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.LOSS_RATIO.

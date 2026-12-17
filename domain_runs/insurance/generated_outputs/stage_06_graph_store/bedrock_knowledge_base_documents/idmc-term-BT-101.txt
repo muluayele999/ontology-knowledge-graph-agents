@@ -1,0 +1,1 @@
+IDMC business term Policy Number (Policy). Term: Policy Number. Definition: Identifier the policy administration system assigns to a policy contract. Linked columns: POLICY_DB.CURATED.POLICY.POLICY_ID, POLICY_DB.RAW.PAS_POLICY_EXTRACT.POLICY_NUMBER, claims_lakehouse.silver.claim_header.policy_id.

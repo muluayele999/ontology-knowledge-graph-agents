@@ -52,17 +52,17 @@ from aws_cdk import aws_neptune as neptune
 from aws_cdk import aws_s3 as s3
 from constructs import Construct
 
-AGENT_INSTRUCTION = (
-    "You answer questions about the company's data assets: data products and their stewards, table lineage, "
-    "the impact of changing a table, business glossary definitions, personal data columns, data quality rules, "
-    "and clinical studies by compound, phase and indication. Always call the answer_from_knowledge_graph tool with the "
-    "user's question. Reply using only the answer_text and evidence it returns, and name the source of each fact. "
-    "If the status is declined, say that the knowledge graph does not hold the answer. Never add facts of your own.")
+def agent_instruction(domain_scope_sentence: str) -> str:
+    return ("You answer questions about the company's data assets: data products and their stewards, table lineage, "
+            "the impact of changing a table, business glossary definitions, personal data columns, data quality rules, "
+            f"and {domain_scope_sentence}. Always call the answer_from_knowledge_graph tool with the "
+            "user's question. Reply using only the answer_text and evidence it returns, and name the source of each fact. "
+            "If the status is declined, say that the knowledge graph does not hold the answer. Never add facts of your own.")
 
 
 class KnowledgeGraphInfrastructureStack(Stack):
     def __init__(self, scope: Construct, construct_id: str, lambda_package_folder: Path, tool_schema_file: Path,
-                 **kwargs) -> None:
+                 domain_key: str = "pharma", domain_scope_sentence: str = "", **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
         foundation_model_id = self.node.try_get_context("foundation_model_id") or "us.anthropic.claude-haiku-4-5-20251001-v1:0"
         base_model_id = foundation_model_id.split(".", 1)[1] if foundation_model_id.split(".", 1)[0] in (
@@ -105,7 +105,7 @@ class KnowledgeGraphInfrastructureStack(Stack):
             timeout=Duration.seconds(60), memory_size=1024, vpc=vpc,
             vpc_subnets=ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE_ISOLATED),
             security_groups=[function_security_group],
-            environment={"OKGA_NEPTUNE_ENDPOINT": cluster.attr_endpoint, "OKGA_NEPTUNE_PORT": cluster.attr_port,
+            environment={"OKGA_DOMAIN": domain_key, "OKGA_NEPTUNE_ENDPOINT": cluster.attr_endpoint, "OKGA_NEPTUNE_PORT": cluster.attr_port,
                          "OKGA_NEPTUNE_REGION": self.region, "OKGA_NEPTUNE_LOADER_ROLE_ARN": loader_role.role_arn})
         function.add_to_role_policy(iam.PolicyStatement(
             actions=["neptune-db:connect", "neptune-db:ReadDataViaQuery", "neptune-db:StartLoaderJob",
@@ -119,7 +119,8 @@ class KnowledgeGraphInfrastructureStack(Stack):
             self, "KnowledgeGraphGateway", name="grounded-knowledge-graph-gateway", role_arn=gateway_role.role_arn,
             authorizer_type="AWS_IAM", protocol_type="MCP",
             description="MCP access to the grounded knowledge graph tool")
-        tool_schema = json.loads(tool_schema_file.read_text(encoding="utf-8"))
+        tool_schema = json.loads(tool_schema_file.read_text(encoding="utf-8").replace(
+            "{domain_scope}", domain_scope_sentence or "the entities of the deployed domain"))
         target = agentcore.CfnGatewayTarget(
             self, "KnowledgeGraphToolTarget", gateway_identifier=gateway.attr_gateway_identifier,
             name="knowledge-graph-tools", description="Grounded answers from the Neptune knowledge graph",
@@ -146,7 +147,7 @@ class KnowledgeGraphInfrastructureStack(Stack):
             model=agentcore.CfnHarness.HarnessModelConfigurationProperty(
                 bedrock_model_config=agentcore.CfnHarness.HarnessBedrockModelConfigProperty(
                     model_id=foundation_model_id, temperature=0, max_tokens=1500)),
-            system_prompt=[agentcore.CfnHarness.HarnessSystemContentBlockProperty(text=AGENT_INSTRUCTION)],
+            system_prompt=[agentcore.CfnHarness.HarnessSystemContentBlockProperty(text=agent_instruction(domain_scope_sentence))],
             tools=[agentcore.CfnHarness.HarnessToolProperty(
                 type="agentcore_gateway", name="knowledge_graph",
                 config=agentcore.CfnHarness.HarnessToolConfigurationProperty(

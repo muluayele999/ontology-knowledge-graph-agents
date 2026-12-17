@@ -1,0 +1,1 @@
+Data quality rule DQ-110 Claim header loaded within one day of report (timeliness) applies to claims_lakehouse.silver.claim_header.reported_date.

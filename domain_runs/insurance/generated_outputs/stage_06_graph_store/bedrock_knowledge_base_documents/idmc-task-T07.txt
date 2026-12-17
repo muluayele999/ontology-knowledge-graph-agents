@@ -1,0 +1,1 @@
+IDMC integration task T07 Conform case reserves reads claims_lakehouse.bronze.claim_center_extract and writes claims_lakehouse.silver.claim_reserve.

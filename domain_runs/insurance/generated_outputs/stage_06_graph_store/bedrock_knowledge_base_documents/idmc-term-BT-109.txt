@@ -1,0 +1,1 @@
+IDMC business term Case Reserve (Claims). Term: Case Reserve. Definition: Amount set aside by the adjuster for the expected future payments on one claim. Linked columns: claims_lakehouse.silver.claim_reserve.reserve_amount.

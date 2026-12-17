@@ -1,0 +1,180 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dprod": "https://ekgf.github.io/dprod/",
+    "id": "https://data.example.org/okga/",
+    "ins": "https://example.org/okga/ontology/insurance#",
+    "lend": "https://example.org/okga/ontology/lending#",
+    "okg": "https://example.org/okga/ontology/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "pharma": "https://example.org/okga/ontology/pharma#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://data.example.org/okga/person/rafael.ortega%40example-pharma.com",
+      "okg:emailAddress": "rafael.ortega@example-pharma.com",
+      "rdfs:label": "Rafael Ortega"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-02",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "okg:identifier": "DP-02",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/snowflake/table/CLINICAL_DB.PRODUCT.SUBJECT_VISIT_TIMELINE"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/rafael.ortega%40example-pharma.com"
+      },
+      "pharma:containsDataOnStudy": [
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1018"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1027"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1004"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1002"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1016"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1013"
+        }
+      ],
+      "rdfs:comment": "Visit level timeline for subjects in recruiting studies.",
+      "rdfs:label": "Subject Visit Timeline"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/meilin.chen%40example-pharma.com",
+      "okg:emailAddress": "meilin.chen@example-pharma.com",
+      "rdfs:label": "Mei Lin Chen"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-03",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "okg:identifier": "DP-03",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/snowflake/table/SAFETY_DB.PRODUCT.AE_SIGNAL_INPUT"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/meilin.chen%40example-pharma.com"
+      },
+      "pharma:containsDataOnStudy": [
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1021"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1012"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1007"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1026"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1014"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1028"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1010"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1017"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1019"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1024"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1003"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1005"
+        }
+      ],
+      "rdfs:comment": "Case counts by study, compound and adverse event term used as input to signal detection.",
+      "rdfs:label": "Adverse Event Signal Input"
+    },
+    {
+      "@id": "https://data.example.org/okga/person/dana.whitfield%40example-pharma.com",
+      "okg:emailAddress": "dana.whitfield@example-pharma.com",
+      "rdfs:label": "Dana Whitfield"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-04",
+      "@type": [
+        "dprod:DataProduct",
+        "okg:DataProduct"
+      ],
+      "okg:identifier": "DP-04",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/snowflake/table/RESEARCH_DB.PRODUCT.COMPOUND_POTENCY_PANEL"
+      },
+      "rdfs:comment": "Median IC50 by compound and assay from the potency screening programme.",
+      "rdfs:label": "Compound Potency Panel"
+    },
+    {
+      "@id": "https://data.example.org/okga/data-product/DP-01",
+      "@type": [
+        "okg:DataProduct",
+        "dprod:DataProduct"
+      ],
+      "okg:identifier": "DP-01",
+      "okg:outputPortTable": {
+        "@id": "https://data.example.org/okga/snowflake/table/CLINICAL_DB.PRODUCT.STUDY_ENROLLMENT_SUMMARY"
+      },
+      "okg:steward": {
+        "@id": "https://data.example.org/okga/person/dana.whitfield%40example-pharma.com"
+      },
+      "pharma:containsDataOnStudy": [
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1014"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1028"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1010"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1024"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1003"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1021"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1007"
+        },
+        {
+          "@id": "https://data.example.org/okga/study/STUDY-1017"
+        }
+      ],
+      "rdfs:comment": "Enrollment by study, phase, indication and country for phase 3 studies.",
+      "rdfs:label": "Study Enrollment Summary"
+    }
+  ]
+}

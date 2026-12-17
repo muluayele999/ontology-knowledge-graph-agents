@@ -1,0 +1,1 @@
+IDMC integration task T10 Record charge-offs reads SERVICING_DB.CURATED.LOAN, SERVICING_DB.CURATED.PAYMENT and writes RISK_DB.CURATED.CHARGE_OFF.

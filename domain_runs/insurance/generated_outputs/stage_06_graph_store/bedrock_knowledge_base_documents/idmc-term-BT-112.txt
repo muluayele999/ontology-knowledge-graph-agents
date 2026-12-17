@@ -1,0 +1,1 @@
+IDMC business term Procedure Code (Dental). Term: Procedure Code. Definition: Code that identifies the dental procedure performed on a claim line. Linked columns: claims_lakehouse.silver.dental_claim_line.procedure_code.

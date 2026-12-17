@@ -1,0 +1,1 @@
+IDMC integration task T13 Conform dental claim lines with eligibility and providers reads claims_lakehouse.bronze.dental_claim_line_extract, DENTAL_DB.CURATED.MEMBER_ELIGIBILITY, DENTAL_DB.CURATED.PROVIDER and writes claims_lakehouse.silver.dental_claim_line.

@@ -1,0 +1,5 @@
+canonical_label,definition,stated_by
+Date of Loss,Date on which the insured event occurred.,CONFLUENCE page 3001 version 4
+Date of Loss,"Date the claim was first reported to the insurer, used to assign claims to a report year.",CONFLUENCE page 3003 version 1
+Loss Ratio,Incurred losses plus loss adjustment expense divided by earned premium.,CONFLUENCE page 3003 version 1
+Loss Ratio,Incurred losses divided by earned premium for the same period.,IDMC

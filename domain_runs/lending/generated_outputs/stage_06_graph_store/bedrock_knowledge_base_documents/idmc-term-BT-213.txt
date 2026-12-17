@@ -1,0 +1,1 @@
+IDMC business term Collections Strategy (Collections). Term: Collections Strategy. Definition: Treatment path assigned to a delinquent loan by collections. Linked columns: SERVICING_DB.CURATED.COLLECTIONS_CASE.STRATEGY_CODE, SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.STRATEGY_CODE.

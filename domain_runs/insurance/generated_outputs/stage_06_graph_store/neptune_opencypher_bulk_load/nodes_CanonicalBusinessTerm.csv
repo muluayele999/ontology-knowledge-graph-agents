@@ -1,0 +1,17 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/canonical/case-reserve,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/case-reserve,Case Reserve
+https://data.example.org/okga/term/canonical/claim-number,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/claim-number,Claim Number
+https://data.example.org/okga/term/canonical/claimant,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/claimant,Claimant
+https://data.example.org/okga/term/canonical/date-of-loss,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/date-of-loss,Date of Loss
+https://data.example.org/okga/term/canonical/earned-premium,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/earned-premium,Earned Premium
+https://data.example.org/okga/term/canonical/incurred-loss,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/incurred-loss,Incurred Loss
+https://data.example.org/okga/term/canonical/loss-ratio,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/loss-ratio,Loss Ratio
+https://data.example.org/okga/term/canonical/member,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/member,Member
+https://data.example.org/okga/term/canonical/member-count,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/member-count,Member Count
+https://data.example.org/okga/term/canonical/named-insured,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/named-insured,Named Insured
+https://data.example.org/okga/term/canonical/policy-number,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/policy-number,Policy Number
+https://data.example.org/okga/term/canonical/policy-year,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/policy-year,Policy Year
+https://data.example.org/okga/term/canonical/procedure-code,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/procedure-code,Procedure Code
+https://data.example.org/okga/term/canonical/risk-score,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/risk-score,Risk Score
+https://data.example.org/okga/term/canonical/subscriber,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/subscriber,Subscriber
+https://data.example.org/okga/term/canonical/work-queue,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/work-queue,Work Queue

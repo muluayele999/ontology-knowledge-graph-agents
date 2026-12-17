@@ -1,0 +1,9 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/system/BENEFITS_ADMIN,InformationSystem,https://data.example.org/okga/system/BENEFITS_ADMIN,BENEFITS_ADMIN
+https://data.example.org/okga/system/CLAIM_SYSTEM,InformationSystem,https://data.example.org/okga/system/CLAIM_SYSTEM,CLAIM_SYSTEM
+https://data.example.org/okga/system/DATABRICKS,InformationSystem,https://data.example.org/okga/system/DATABRICKS,DATABRICKS
+https://data.example.org/okga/system/DENTAL_ADJUDICATION,InformationSystem,https://data.example.org/okga/system/DENTAL_ADJUDICATION,DENTAL_ADJUDICATION
+https://data.example.org/okga/system/POLICY_ADMIN,InformationSystem,https://data.example.org/okga/system/POLICY_ADMIN,POLICY_ADMIN
+https://data.example.org/okga/system/PROVIDER_DIRECTORY,InformationSystem,https://data.example.org/okga/system/PROVIDER_DIRECTORY,PROVIDER_DIRECTORY
+https://data.example.org/okga/system/SNOWFLAKE,InformationSystem,https://data.example.org/okga/system/SNOWFLAKE,SNOWFLAKE
+https://data.example.org/okga/system/UNDERWRITING_WORKBENCH,InformationSystem,https://data.example.org/okga/system/UNDERWRITING_WORKBENCH,UNDERWRITING_WORKBENCH

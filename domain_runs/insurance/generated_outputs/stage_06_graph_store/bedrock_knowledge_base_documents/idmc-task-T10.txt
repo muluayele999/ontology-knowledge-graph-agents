@@ -1,0 +1,1 @@
+IDMC integration task T10 Conform dental group policies reads DENTAL_DB.RAW.GROUP_POLICY_EXTRACT and writes DENTAL_DB.CURATED.POLICY.

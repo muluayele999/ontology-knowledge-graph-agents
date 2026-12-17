@@ -1,0 +1,1 @@
+IDMC integration task T08 Publish delinquency roll rate reads SERVICING_DB.CURATED.LOAN and writes SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE.

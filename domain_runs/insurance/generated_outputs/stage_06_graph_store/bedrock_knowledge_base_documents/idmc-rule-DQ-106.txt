@@ -1,0 +1,1 @@
+Data quality rule DQ-106 Claim identifier is unique (uniqueness) applies to claims_lakehouse.silver.claim_header.claim_id.

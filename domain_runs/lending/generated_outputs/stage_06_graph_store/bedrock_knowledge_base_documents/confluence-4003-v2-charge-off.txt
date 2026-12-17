@@ -1,0 +1,1 @@
+Glossary page Credit Risk Glossary version 2 (current). Term: Charge Off. Definition: Removal of a loan balance from the books as uncollectible. Synonyms: none. Steward: Priyanka Shah. Physical columns: RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT.

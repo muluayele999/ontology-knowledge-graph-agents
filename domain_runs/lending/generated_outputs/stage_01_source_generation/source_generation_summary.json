@@ -1,0 +1,14 @@
+{
+  "domain": "lending",
+  "applications": 82,
+  "loans": 53,
+  "tables": 17,
+  "databricks_tables": 0,
+  "columns": 90,
+  "mapping_tasks": 13,
+  "business_terms": 14,
+  "data_quality_rules": 10,
+  "data_products": 5,
+  "confluence_pages": 11,
+  "evaluation_questions": 47
+}

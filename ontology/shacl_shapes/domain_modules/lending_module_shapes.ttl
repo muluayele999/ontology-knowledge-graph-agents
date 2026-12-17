@@ -1,0 +1,56 @@
+# SHACL shapes for the consumer and commercial lending module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix lend:   <https://example.org/okga/ontology/lending#> .
+@prefix lendsh: <https://example.org/okga/shapes/lending#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+lendsh:lending_prefixes
+    sh:declare [ sh:prefix "lend" ; sh:namespace "https://example.org/okga/ontology/lending#"^^xsd:anyURI ] .
+
+lendsh:LoanShape a sh:NodeShape ;
+    sh:targetClass lend:Loan ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path lend:loanOfProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:LoanProduct ] ;
+    sh:property [ sh:path lend:loanInPortfolio ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:Portfolio ] ;
+    sh:property [ sh:path lend:originatedFromApplication ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:LoanApplication ] ;
+    sh:property [ sh:path lend:originationYear ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1990 ; sh:maxInclusive 2100 ;
+                  sh:message "Origination year must be a typed integer. A string literal here silently breaks year filters." ] ;
+    sh:property [ sh:path lend:principalAmount ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path lend:assignedRiskGrade ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:RiskGrade ] ;
+    sh:property [ sh:path lend:currentDelinquencyStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:DelinquencyStatus ] .
+
+lendsh:LoanPortfolioAgreesWithProductShape a sh:NodeShape ;
+    sh:targetClass lend:Loan ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The loan's portfolio differs from the portfolio of its loan product." ;
+        sh:prefixes lendsh:lending_prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this lend:loanInPortfolio ?loanPortfolio ;
+                      lend:loanOfProduct/lend:productInPortfolio ?productPortfolio .
+                FILTER (?loanPortfolio != ?productPortfolio)
+            }
+        """ ] .
+
+lendsh:FundedLoanNeedsApprovedApplicationShape a sh:NodeShape ;
+    sh:targetClass lend:Loan ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A funded loan must come from an application whose decision is Approved." ;
+        sh:prefixes lendsh:lending_prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this lend:originatedFromApplication ?application .
+                FILTER NOT EXISTS { ?application lend:applicationDecision "Approved" . }
+            }
+        """ ] .
+
+lendsh:LoanApplicationShape a sh:NodeShape ;
+    sh:targetClass lend:LoanApplication ;
+    sh:property [ sh:path lend:applicationForProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lend:LoanProduct ] ;
+    sh:property [ sh:path lend:applicationDecision ; sh:minCount 1 ; sh:in ( "Approved" "Declined" "Withdrawn" ) ] .

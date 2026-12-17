@@ -1,0 +1,1 @@
+Loan LN-300032 from application APP-500048: product Used Auto Loan (AUTO-USED), portfolio Auto Loans. Originated in 2026. Principal 26000. Risk grade B. Delinquency status 60 Days Past Due.

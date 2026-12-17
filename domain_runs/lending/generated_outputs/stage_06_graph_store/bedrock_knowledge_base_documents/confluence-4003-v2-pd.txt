@@ -1,0 +1,1 @@
+Glossary page Credit Risk Glossary version 2 (current). Term: PD. Definition: Estimated likelihood that the loan defaults within twelve months. Synonyms: Probability of Default. Steward: Priyanka Shah. Physical columns: RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT.

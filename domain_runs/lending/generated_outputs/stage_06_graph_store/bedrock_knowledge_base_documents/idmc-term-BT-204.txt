@@ -1,0 +1,1 @@
+IDMC business term Principal Amount (Origination). Term: Principal Amount. Definition: Amount of credit advanced to the borrower at origination. Linked columns: ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT.

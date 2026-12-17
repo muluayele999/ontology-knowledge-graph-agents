@@ -1,0 +1,1 @@
+Glossary page Credit Risk Glossary version 2 (current). Term: Risk Grade. Definition: Internal credit grade from A to E assigned from the probability of default. Synonyms: Credit Grade. Steward: Priyanka Shah. Physical columns: RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.RISK_GRADE.

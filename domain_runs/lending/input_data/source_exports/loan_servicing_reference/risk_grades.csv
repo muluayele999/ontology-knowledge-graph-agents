@@ -1,0 +1,6 @@
+RISK_GRADE,RISK_GRADE_NAME,PD_CEILING
+A,Grade A,0.005
+B,Grade B,0.015
+C,Grade C,0.040
+D,Grade D,0.100
+E,Grade E,1.000

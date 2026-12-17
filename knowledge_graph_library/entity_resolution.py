@@ -16,15 +16,15 @@ Placement of methods
         harmonized definition for conflicting terms, and the draft goes to the review queue file.
 
 EXPECTED INPUTS
-    generated_outputs/stage_03_mapping/parsed_confluence/glossary_rows.json
-    input_data/source_exports/idmc/idmc_catalog_export.json
-    input_data/steward_inputs/steward_adjudication_log.csv
-    input_data/steward_inputs/ground_truth_term_equivalence.json (scoring only)
+    domain_runs/<domain>/generated_outputs/stage_03_mapping/parsed_confluence/glossary_rows.json
+    domain_runs/<domain>/input_data/source_exports/idmc/idmc_catalog_export.json
+    domain_runs/<domain>/input_data/steward_inputs/steward_adjudication_log.csv
+    domain_runs/<domain>/input_data/steward_inputs/ground_truth_term_equivalence.json (scoring only)
 
 EXPECTED OUTPUTS
     Canonical term graph (rdflib Dataset graph entity_resolution)
     term_crosswalk.csv, steward_review_queue.csv, conflicting_definitions.csv,
-    entity_resolution_metrics.json under generated_outputs/stage_04_entity_resolution/
+    entity_resolution_metrics.json under domain_runs/<domain>/generated_outputs/stage_04_entity_resolution/
 
 HOW TO RUN
     Called by pipeline_stages/stage_04_resolve_business_terms.py.

@@ -1,0 +1,17 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/term/canonical/application-identifier,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/application-identifier,Application Identifier
+https://data.example.org/okga/term/canonical/borrower,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/borrower,Borrower
+https://data.example.org/okga/term/canonical/charge-off,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/charge-off,Charge-Off
+https://data.example.org/okga/term/canonical/collections-strategy,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/collections-strategy,Collections Strategy
+https://data.example.org/okga/term/canonical/credit-score,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/credit-score,Credit Score
+https://data.example.org/okga/term/canonical/days-past-due,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/days-past-due,Days Past Due
+https://data.example.org/okga/term/canonical/expected-credit-loss,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/expected-credit-loss,Expected Credit Loss
+https://data.example.org/okga/term/canonical/exposure-amount,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/exposure-amount,Exposure Amount
+https://data.example.org/okga/term/canonical/loan-count,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/loan-count,Loan Count
+https://data.example.org/okga/term/canonical/loan-number,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/loan-number,Loan Number
+https://data.example.org/okga/term/canonical/origination-date,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/origination-date,Origination Date
+https://data.example.org/okga/term/canonical/outstanding-principal-balance,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/outstanding-principal-balance,Outstanding Principal Balance
+https://data.example.org/okga/term/canonical/principal-amount,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/principal-amount,Principal Amount
+https://data.example.org/okga/term/canonical/probability-of-default,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/probability-of-default,Probability of Default
+https://data.example.org/okga/term/canonical/promise-to-pay,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/promise-to-pay,Promise to Pay
+https://data.example.org/okga/term/canonical/risk-grade,CanonicalBusinessTerm,https://data.example.org/okga/term/canonical/risk-grade,Risk Grade

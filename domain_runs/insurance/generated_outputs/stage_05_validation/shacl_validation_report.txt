@@ -1,0 +1,67 @@
+Validation Report
+Conforms: False
+Results (5):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class okg:Person ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("A data product must have exactly one named steward.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path okg:steward ]
+	Focus Node: <https://data.example.org/okga/data-product/DP-06>
+	Result Path: okg:steward
+	Message: A data product must have exactly one named steward.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: okgsh:ConflictingDefinitionShape
+	Focus Node: <https://data.example.org/okga/term/canonical/date-of-loss>
+	Value Node: <https://data.example.org/okga/term/canonical/date-of-loss>
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Canonical term has more than one distinct current definition across sources. Route to the steward.") ; sh:prefixes okgsh:core_prefixes ; sh:select Literal("
+            SELECT $this WHERE {
+                {
+                    SELECT $this (COUNT(DISTINCT LCASE(STR(?text))) AS ?distinctDefinitions) WHERE {
+                        $this skos:exactMatch ?sourceTerm .
+                        ?sourceTerm okg:hasDefinitionStatement ?statement .
+                        ?statement okg:definitionText ?text .
+                        OPTIONAL { ?statement okg:statedIn ?page . ?page okg:pageStatus ?status . }
+                        FILTER (!BOUND(?status) || ?status = "current")
+                    } GROUP BY $this
+                }
+                FILTER (?distinctDefinitions > 1)
+            }
+        ") ]
+	Message: Canonical term has more than one distinct current definition across sources. Route to the steward.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: okgsh:ConflictingDefinitionShape
+	Focus Node: <https://data.example.org/okga/term/canonical/loss-ratio>
+	Value Node: <https://data.example.org/okga/term/canonical/loss-ratio>
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Canonical term has more than one distinct current definition across sources. Route to the steward.") ; sh:prefixes okgsh:core_prefixes ; sh:select Literal("
+            SELECT $this WHERE {
+                {
+                    SELECT $this (COUNT(DISTINCT LCASE(STR(?text))) AS ?distinctDefinitions) WHERE {
+                        $this skos:exactMatch ?sourceTerm .
+                        ?sourceTerm okg:hasDefinitionStatement ?statement .
+                        ?statement okg:definitionText ?text .
+                        OPTIONAL { ?statement okg:statedIn ?page . ?page okg:pageStatus ?status . }
+                        FILTER (!BOUND(?status) || ?status = "current")
+                    } GROUP BY $this
+                }
+                FILTER (?distinctDefinitions > 1)
+            }
+        ") ]
+	Message: Canonical term has more than one distinct current definition across sources. Route to the steward.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: okgsh:TableLineageCycleShape
+	Focus Node: <https://data.example.org/okga/warehouse/table/claims_lakehouse.bronze.claim_center_extract>
+	Value Node: <https://data.example.org/okga/warehouse/table/claims_lakehouse.bronze.claim_center_extract>
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Table lineage contains a cycle through this table.") ; sh:prefixes okgsh:core_prefixes ; sh:select Literal("
+            SELECT $this WHERE { $this okg:feeds+ $this . }
+        ") ]
+	Message: Table lineage contains a cycle through this table.
+Validation Result in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: okgsh:TableLineageCycleShape
+	Focus Node: <https://data.example.org/okga/warehouse/table/claims_lakehouse.silver.claim_reserve>
+	Value Node: <https://data.example.org/okga/warehouse/table/claims_lakehouse.silver.claim_reserve>
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Table lineage contains a cycle through this table.") ; sh:prefixes okgsh:core_prefixes ; sh:select Literal("
+            SELECT $this WHERE { $this okg:feeds+ $this . }
+        ") ]
+	Message: Table lineage contains a cycle through this table.

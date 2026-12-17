@@ -1,0 +1,1 @@
+Glossary page Servicing and Collections Glossary version 1 (current). Term: Collections Strategy. Definition: Treatment path assigned to a delinquent loan by collections. Synonyms: Treatment Path. Steward: Lucia Moreno. Physical columns: SERVICING_DB.CURATED.COLLECTIONS_CASE.STRATEGY_CODE.

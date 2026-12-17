@@ -1,0 +1,1 @@
+IDMC business term Origination Date (Origination). Term: Origination Date. Definition: Date the promissory note was signed by the borrower. Linked columns: ORIGINATION_DB.CURATED.LOAN.ORIGINATION_DATE.

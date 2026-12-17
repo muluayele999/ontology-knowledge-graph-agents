@@ -1,0 +1,19 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/idmc/task/T01,IntegrationTask,https://data.example.org/okga/idmc/task/T01,Conform policies
+https://data.example.org/okga/idmc/task/T02,IntegrationTask,https://data.example.org/okga/idmc/task/T02,Conform policy coverages
+https://data.example.org/okga/idmc/task/T03,IntegrationTask,https://data.example.org/okga/idmc/task/T03,Conform underwriting decisions
+https://data.example.org/okga/idmc/task/T04,IntegrationTask,https://data.example.org/okga/idmc/task/T04,Publish book of business
+https://data.example.org/okga/idmc/task/T05,IntegrationTask,https://data.example.org/okga/idmc/task/T05,Conform claim headers from the claim system and the policy table
+https://data.example.org/okga/idmc/task/T06,IntegrationTask,https://data.example.org/okga/idmc/task/T06,Conform claim payments
+https://data.example.org/okga/idmc/task/T07,IntegrationTask,https://data.example.org/okga/idmc/task/T07,Conform case reserves
+https://data.example.org/okga/idmc/task/T08,IntegrationTask,https://data.example.org/okga/idmc/task/T08,Publish claims experience
+https://data.example.org/okga/idmc/task/T09,IntegrationTask,https://data.example.org/okga/idmc/task/T09,Route open claims to triage work queues
+https://data.example.org/okga/idmc/task/T10,IntegrationTask,https://data.example.org/okga/idmc/task/T10,Conform dental group policies
+https://data.example.org/okga/idmc/task/T11,IntegrationTask,https://data.example.org/okga/idmc/task/T11,Conform dental member eligibility
+https://data.example.org/okga/idmc/task/T12,IntegrationTask,https://data.example.org/okga/idmc/task/T12,Conform dental providers
+https://data.example.org/okga/idmc/task/T13,IntegrationTask,https://data.example.org/okga/idmc/task/T13,Conform dental claim lines with eligibility and providers
+https://data.example.org/okga/idmc/task/T14,IntegrationTask,https://data.example.org/okga/idmc/task/T14,Publish dental utilization
+https://data.example.org/okga/idmc/task/T15,IntegrationTask,https://data.example.org/okga/idmc/task/T15,Publish provider network adequacy
+https://data.example.org/okga/idmc/task/T16,IntegrationTask,https://data.example.org/okga/idmc/task/T16,Compute earned premium
+https://data.example.org/okga/idmc/task/T17,IntegrationTask,https://data.example.org/okga/idmc/task/T17,Reserve true-up writeback
+https://data.example.org/okga/idmc/task/T18,IntegrationTask,https://data.example.org/okga/idmc/task/T18,Publish loss ratio by product

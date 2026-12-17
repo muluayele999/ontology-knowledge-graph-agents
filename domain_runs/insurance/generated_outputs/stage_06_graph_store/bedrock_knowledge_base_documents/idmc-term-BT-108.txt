@@ -1,0 +1,1 @@
+IDMC business term Earned Premium (Finance). Term: Earned Premium. Definition: Portion of written premium that corresponds to the expired part of the policy term. Linked columns: FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT, FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.EARNED_PREMIUM_AMOUNT.

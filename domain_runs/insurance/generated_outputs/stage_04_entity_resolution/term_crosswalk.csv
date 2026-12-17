@@ -1,0 +1,33 @@
+canonical_label,canonical_iri,source_term_key,source_label,source,resolution_method,is_current
+Case Reserve,https://data.example.org/okga/term/canonical/case-reserve,confluence:3001:Case Reserve,Case Reserve,CONFLUENCE page 3001 version 4,rule_exact_label,True
+Case Reserve,https://data.example.org/okga/term/canonical/case-reserve,confluence:3001v3:Case Reserve,Case Reserve,CONFLUENCE page 3001 version 3,rule_exact_label,False
+Case Reserve,https://data.example.org/okga/term/canonical/case-reserve,idmc:BT-109,Case Reserve,IDMC,rule_exact_label,True
+Claim Number,https://data.example.org/okga/term/canonical/claim-number,confluence:3001:Claim ID,Claim ID,CONFLUENCE page 3001 version 4,rule_exact_label,True
+Claim Number,https://data.example.org/okga/term/canonical/claim-number,confluence:3001v3:Claim ID,Claim ID,CONFLUENCE page 3001 version 3,rule_exact_label,False
+Claim Number,https://data.example.org/okga/term/canonical/claim-number,idmc:BT-104,Claim Number,IDMC,rule_synonym,True
+Claimant,https://data.example.org/okga/term/canonical/claimant,confluence:3001:Claimant,Claimant,CONFLUENCE page 3001 version 4,singleton,True
+Date of Loss,https://data.example.org/okga/term/canonical/date-of-loss,confluence:3001:Loss Date,Loss Date,CONFLUENCE page 3001 version 4,rule_synonym,True
+Date of Loss,https://data.example.org/okga/term/canonical/date-of-loss,confluence:3003:Date of Loss,Date of Loss,CONFLUENCE page 3003 version 1,rule_exact_label,True
+Date of Loss,https://data.example.org/okga/term/canonical/date-of-loss,idmc:BT-105,Date of Loss,IDMC,rule_exact_label,True
+Work Queue,https://data.example.org/okga/term/canonical/work-queue,confluence:3001:Work Queue,Work Queue,CONFLUENCE page 3001 version 4,rule_exact_label,True
+Work Queue,https://data.example.org/okga/term/canonical/work-queue,idmc:BT-113,Work Queue,IDMC,rule_exact_label,True
+Named Insured,https://data.example.org/okga/term/canonical/named-insured,confluence:3002:Named Insured,Named Insured,CONFLUENCE page 3002 version 2,rule_exact_label,True
+Named Insured,https://data.example.org/okga/term/canonical/named-insured,idmc:BT-102,Named Insured,IDMC,rule_exact_label,True
+Policy Number,https://data.example.org/okga/term/canonical/policy-number,confluence:3002:Policy ID,Policy ID,CONFLUENCE page 3002 version 2,rule_synonym,True
+Policy Number,https://data.example.org/okga/term/canonical/policy-number,idmc:BT-101,Policy Number,IDMC,rule_synonym,True
+Policy Year,https://data.example.org/okga/term/canonical/policy-year,confluence:3002:Policy Year,Policy Year,CONFLUENCE page 3002 version 2,rule_exact_label,True
+Policy Year,https://data.example.org/okga/term/canonical/policy-year,idmc:BT-103,Policy Year,IDMC,rule_exact_label,True
+Risk Score,https://data.example.org/okga/term/canonical/risk-score,confluence:3002:Risk Score,Risk Score,CONFLUENCE page 3002 version 2,singleton,True
+Earned Premium,https://data.example.org/okga/term/canonical/earned-premium,confluence:3003:Earned Premium,Earned Premium,CONFLUENCE page 3003 version 1,rule_exact_label,True
+Earned Premium,https://data.example.org/okga/term/canonical/earned-premium,idmc:BT-108,Earned Premium,IDMC,rule_exact_label,True
+Incurred Loss,https://data.example.org/okga/term/canonical/incurred-loss,confluence:3003:Incurred Losses,Incurred Losses,CONFLUENCE page 3003 version 1,steward_decision,True
+Incurred Loss,https://data.example.org/okga/term/canonical/incurred-loss,idmc:BT-106,Incurred Loss,IDMC,steward_decision,True
+Loss Ratio,https://data.example.org/okga/term/canonical/loss-ratio,confluence:3003:Loss Ratio,Loss Ratio,CONFLUENCE page 3003 version 1,rule_exact_label,True
+Loss Ratio,https://data.example.org/okga/term/canonical/loss-ratio,idmc:BT-107,Loss Ratio,IDMC,rule_exact_label,True
+Procedure Code,https://data.example.org/okga/term/canonical/procedure-code,confluence:3004:CDT Procedure Code,CDT Procedure Code,CONFLUENCE page 3004 version 1,rule_synonym,True
+Procedure Code,https://data.example.org/okga/term/canonical/procedure-code,idmc:BT-112,Procedure Code,IDMC,rule_synonym,True
+Member,https://data.example.org/okga/term/canonical/member,confluence:3004:Member,Member,CONFLUENCE page 3004 version 1,rule_exact_label,True
+Member,https://data.example.org/okga/term/canonical/member,idmc:BT-111,Member,IDMC,rule_exact_label,True
+Subscriber,https://data.example.org/okga/term/canonical/subscriber,confluence:3004:Subscriber,Subscriber,CONFLUENCE page 3004 version 1,rule_exact_label,True
+Subscriber,https://data.example.org/okga/term/canonical/subscriber,idmc:BT-110,Subscriber,IDMC,rule_exact_label,True
+Member Count,https://data.example.org/okga/term/canonical/member-count,idmc:BT-114,Member Count,IDMC,singleton,True

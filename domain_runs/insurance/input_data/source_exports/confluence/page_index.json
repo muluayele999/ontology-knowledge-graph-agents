@@ -1,0 +1,179 @@
+{
+  "space_key": "DATAGOV",
+  "users": [
+    {
+      "account_id": "acc-101",
+      "display_name": "Grace Holloway",
+      "email": "grace.holloway@example-insurer.com"
+    },
+    {
+      "account_id": "acc-102",
+      "display_name": "Marcus Delgado",
+      "email": "marcus.delgado@example-insurer.com"
+    },
+    {
+      "account_id": "acc-103",
+      "display_name": "Nadia Rahman",
+      "email": "nadia.rahman@example-insurer.com"
+    },
+    {
+      "account_id": "acc-104",
+      "display_name": "Tomas Iversen",
+      "email": "tomas.iversen@example-insurer.com"
+    },
+    {
+      "account_id": "acc-105",
+      "display_name": "Keisha Brooks",
+      "email": "keisha.brooks@example-insurer.com"
+    },
+    {
+      "account_id": "acc-106",
+      "display_name": "Owen Fitzgerald",
+      "email": "owen.fitzgerald@example-insurer.com"
+    },
+    {
+      "account_id": "acc-107",
+      "display_name": "Selam Gebru",
+      "email": "selam.gebru@example-insurer.com"
+    },
+    {
+      "account_id": "acc-108",
+      "display_name": "Ravi Menon",
+      "email": "ravi.menon@example-insurer.com"
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "3001",
+      "version": 4,
+      "status": "current",
+      "title": "Claims Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Claims",
+      "last_modified": "2026-11-12T15:20:00Z",
+      "file_name": "page_3001_v4.xml"
+    },
+    {
+      "page_id": "3001",
+      "version": 3,
+      "status": "historical",
+      "title": "Claims Data Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Claims",
+      "last_modified": "2024-08-02T10:05:00Z",
+      "file_name": "page_3001_v3.xml"
+    },
+    {
+      "page_id": "3002",
+      "version": 2,
+      "status": "current",
+      "title": "Policy and Underwriting Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Policy",
+      "last_modified": "2026-10-03T09:40:00Z",
+      "file_name": "page_3002_v2.xml"
+    },
+    {
+      "page_id": "3003",
+      "version": 1,
+      "status": "current",
+      "title": "Finance and Actuarial Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Finance",
+      "last_modified": "2026-09-22T13:15:00Z",
+      "file_name": "page_3003_v1.xml"
+    },
+    {
+      "page_id": "3004",
+      "version": 1,
+      "status": "current",
+      "title": "Dental Benefits Glossary",
+      "space_key": "DATAGOV",
+      "page_type": "glossary",
+      "glossary_domain": "Dental",
+      "last_modified": "2026-11-28T11:00:00Z",
+      "file_name": "page_3004_v1.xml"
+    },
+    {
+      "page_id": "2001",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Book of Business",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2001_v1.xml"
+    },
+    {
+      "page_id": "2002",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Claims Experience",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2002_v1.xml"
+    },
+    {
+      "page_id": "2003",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Claim Triage Queue",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2003_v1.xml"
+    },
+    {
+      "page_id": "2004",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Dental Utilization",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2004_v1.xml"
+    },
+    {
+      "page_id": "2005",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Loss Ratio by Product",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2005_v1.xml"
+    },
+    {
+      "page_id": "2006",
+      "version": 1,
+      "status": "current",
+      "title": "Data product: Provider Network Adequacy",
+      "space_key": "DATAGOV",
+      "page_type": "data_product",
+      "glossary_domain": "",
+      "last_modified": "2026-11-20T10:00:00Z",
+      "file_name": "page_2006_v1.xml"
+    },
+    {
+      "page_id": "3999",
+      "version": 5,
+      "status": "archived",
+      "title": "Legacy Claims Warehouse Notes",
+      "space_key": "DATAGOV",
+      "page_type": "notes",
+      "glossary_domain": "",
+      "last_modified": "2021-04-15T12:00:00Z",
+      "file_name": "page_3999_v5.xml"
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+{
+  "export_metadata": {
+    "product": "Informatica Intelligent Data Management Cloud",
+    "export_type": "catalog_and_lineage",
+    "exported_at": "2026-12-14T06:00:00Z",
+    "organization": "example-bank"
+  },
+  "users": [
+    {
+      "email": "hannah.whitaker@example-bank.com",
+      "full_name": "Hannah Whitaker",
+      "department": "Origination Data"
+    },
+    {
+      "email": "daniel.osei@example-bank.com",
+      "full_name": "Daniel Osei",
+      "department": "Servicing Data"
+    },
+    {
+      "email": "priyanka.shah@example-bank.com",
+      "full_name": "Priyanka Shah",
+      "department": "Credit Risk Analytics"
+    },
+    {
+      "email": "michael.brennan@example-bank.com",
+      "full_name": "Michael Brennan",
+      "department": "Finance and Allowance"
+    },
+    {
+      "email": "lucia.moreno@example-bank.com",
+      "full_name": "Lucia Moreno",
+      "department": "Collections Operations"
+    },
+    {
+      "email": "ethan.park@example-bank.com",
+      "full_name": "Ethan Park",
+      "department": "Enterprise Data Architecture"
+    }
+  ],
+  "connections": [
+    {
+      "connection_name": "SNOWFLAKE_PROD",
+      "system": "SNOWFLAKE",
+      "description": "Enterprise Snowflake account"
+    },
+    {
+      "connection_name": "LOS_PROD",
+      "system": "LOAN_ORIGINATION",
+      "description": "Loan origination system"
+    },
+    {
+      "connection_name": "CORE_SERVICING_PROD",
+      "system": "CORE_SERVICING",
+      "description": "Core loan servicing platform"
+    },
+    {
+      "connection_name": "BUREAU_GATEWAY",
+      "system": "CREDIT_BUREAU",
+      "description": "Credit bureau gateway"
+    }
+  ],
+  "ingestion_jobs": [
+    {
+      "job_id": "J01",
+      "source_system": "LOAN_ORIGINATION",
+      "target_object": "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT"
+    },
+    {
+      "job_id": "J02",
+      "source_system": "LOAN_ORIGINATION",
+      "target_object": "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT"
+    },
+    {
+      "job_id": "J03",
+      "source_system": "CORE_SERVICING",
+      "target_object": "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT"
+    },
+    {
+      "job_id": "J04",
+      "source_system": "CORE_SERVICING",
+      "target_object": "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    },
+    {
+      "job_id": "J05",
+      "source_system": "CREDIT_BUREAU",
+      "target_object": "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+    }
+  ],
+  "mapping_tasks": [
+    {
+      "task_id": "T01",
+      "name": "Conform applications with bureau scores",
+      "source_objects": [
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+        "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+      ],
+      "target_object": "ORIGINATION_DB.CURATED.APPLICATION",
+      "column_mappings": [
+        {
+          "source_column": "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT.APPLICATION_ID",
+          "target_column": "ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID",
+          "expression": "TRIM(APPLICATION_ID)"
+        },
+        {
+          "source_column": "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT.BUREAU_SCORE",
+          "target_column": "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE",
+          "expression": "BUREAU_SCORE"
+        },
+        {
+          "source_column": "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT.APPLICANT_NAME",
+          "target_column": "ORIGINATION_DB.CURATED.APPLICATION.APPLICANT_NAME",
+          "expression": "INITCAP(APPLICANT_NAME)"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "name": "Conform originated loans",
+      "source_objects": [
+        "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+        "ORIGINATION_DB.CURATED.APPLICATION"
+      ],
+      "target_object": "ORIGINATION_DB.CURATED.LOAN",
+      "column_mappings": [
+        {
+          "source_column": "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT.LOAN_NUMBER",
+          "target_column": "ORIGINATION_DB.CURATED.LOAN.LOAN_ID",
+          "expression": "LOAN_NUMBER"
+        },
+        {
+          "source_column": "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT.NOTE_DATE",
+          "target_column": "ORIGINATION_DB.CURATED.LOAN.ORIGINATION_DATE",
+          "expression": "NOTE_DATE"
+        },
+        {
+          "source_column": "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT.PRINCIPAL_AMOUNT",
+          "target_column": "ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT",
+          "expression": "PRINCIPAL_AMOUNT"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "name": "Publish origination funnel",
+      "source_objects": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "ORIGINATION_DB.CURATED.LOAN"
+      ],
+      "target_object": "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL",
+      "column_mappings": [
+        {
+          "source_column": "ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID",
+          "target_column": "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL.APPLICATION_COUNT",
+          "expression": "COUNT(*)"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "name": "Conform serviced loans",
+      "source_objects": [
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+        "ORIGINATION_DB.CURATED.LOAN"
+      ],
+      "target_object": "SERVICING_DB.CURATED.LOAN",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAN_NUMBER",
+          "target_column": "SERVICING_DB.CURATED.LOAN.LOAN_ID",
+          "expression": "LOAN_NUMBER"
+        },
+        {
+          "source_column": "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.DAYS_DELINQUENT",
+          "target_column": "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE",
+          "expression": "DAYS_DELINQUENT"
+        },
+        {
+          "source_column": "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.BORROWER_NAME",
+          "target_column": "SERVICING_DB.CURATED.LOAN.BORROWER_NAME",
+          "expression": "BORROWER_NAME"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "name": "Conform payments",
+      "source_objects": [
+        "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+      ],
+      "target_object": "SERVICING_DB.CURATED.PAYMENT",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT.PAYMENT_AMOUNT",
+          "target_column": "SERVICING_DB.CURATED.PAYMENT.PAYMENT_AMOUNT",
+          "expression": "PAYMENT_AMOUNT"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "name": "Open collections cases for delinquent loans",
+      "source_objects": [
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT"
+      ],
+      "target_object": "SERVICING_DB.CURATED.COLLECTIONS_CASE",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.LOAN_ID",
+          "target_column": "SERVICING_DB.CURATED.COLLECTIONS_CASE.LOAN_ID",
+          "expression": "LOAN_ID"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "name": "Publish collections worklist",
+      "source_objects": [
+        "SERVICING_DB.CURATED.COLLECTIONS_CASE",
+        "SERVICING_DB.CURATED.LOAN"
+      ],
+      "target_object": "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.BORROWER_NAME",
+          "target_column": "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME",
+          "expression": "BORROWER_NAME"
+        },
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE",
+          "target_column": "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.DAYS_PAST_DUE",
+          "expression": "DAYS_PAST_DUE"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "name": "Publish delinquency roll rate",
+      "source_objects": [
+        "SERVICING_DB.CURATED.LOAN"
+      ],
+      "target_object": "SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.DELINQUENCY_STATUS_CODE",
+          "target_column": "SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE.TO_STATUS",
+          "expression": "DELINQUENCY_STATUS_CODE"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "name": "Assign risk grades",
+      "source_objects": [
+        "ORIGINATION_DB.CURATED.APPLICATION",
+        "SERVICING_DB.CURATED.LOAN"
+      ],
+      "target_object": "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+      "column_mappings": [
+        {
+          "source_column": "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE",
+          "target_column": "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT",
+          "expression": "PD_MODEL(CREDIT_SCORE, DAYS_PAST_DUE)"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "name": "Record charge-offs",
+      "source_objects": [
+        "SERVICING_DB.CURATED.LOAN",
+        "SERVICING_DB.CURATED.PAYMENT"
+      ],
+      "target_object": "RISK_DB.CURATED.CHARGE_OFF",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE",
+          "target_column": "RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT",
+          "expression": "CURRENT_BALANCE"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "name": "Forecast credit losses",
+      "source_objects": [
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+        "RISK_DB.CURATED.CHARGE_OFF",
+        "SERVICING_DB.CURATED.LOAN"
+      ],
+      "target_object": "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST",
+      "column_mappings": [
+        {
+          "source_column": "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT",
+          "target_column": "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT",
+          "expression": "PD * LGD * EXPOSURE"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "name": "Publish portfolio risk summary",
+      "source_objects": [
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+        "SERVICING_DB.CURATED.LOAN"
+      ],
+      "target_object": "RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY",
+      "column_mappings": [
+        {
+          "source_column": "SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE",
+          "target_column": "RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY.BALANCE",
+          "expression": "SUM(CURRENT_BALANCE)"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "name": "Charge-off reversal writeback",
+      "source_objects": [
+        "RISK_DB.CURATED.CHARGE_OFF"
+      ],
+      "target_object": "SERVICING_DB.CURATED.LOAN",
+      "column_mappings": [
+        {
+          "source_column": "RISK_DB.CURATED.CHARGE_OFF.RECOVERY_AMOUNT",
+          "target_column": "SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE",
+          "expression": "CURRENT_BALANCE - RECOVERY_AMOUNT"
+        }
+      ]
+    }
+  ],
+  "business_terms": [
+    {
+      "term_id": "BT-201",
+      "name": "Loan Number",
+      "domain": "Servicing",
+      "definition": "Identifier the servicing system assigns to a funded loan.",
+      "linked_columns": [
+        "SERVICING_DB.CURATED.LOAN.LOAN_ID",
+        "ORIGINATION_DB.CURATED.LOAN.LOAN_ID",
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAN_NUMBER"
+      ]
+    },
+    {
+      "term_id": "BT-202",
+      "name": "Origination Date",
+      "domain": "Origination",
+      "definition": "Date the promissory note was signed by the borrower.",
+      "linked_columns": [
+        "ORIGINATION_DB.CURATED.LOAN.ORIGINATION_DATE"
+      ]
+    },
+    {
+      "term_id": "BT-203",
+      "name": "Days Past Due",
+      "domain": "Servicing",
+      "definition": "Number of days since the oldest unpaid scheduled payment was due.",
+      "linked_columns": [
+        "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE",
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.DAYS_PAST_DUE"
+      ]
+    },
+    {
+      "term_id": "BT-204",
+      "name": "Principal Amount",
+      "domain": "Origination",
+      "definition": "Amount of credit advanced to the borrower at origination.",
+      "linked_columns": [
+        "ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT"
+      ]
+    },
+    {
+      "term_id": "BT-205",
+      "name": "Outstanding Principal Balance",
+      "domain": "Servicing",
+      "definition": "Unpaid principal on the loan as of the latest servicing cycle.",
+      "linked_columns": [
+        "SERVICING_DB.CURATED.LOAN.CURRENT_BALANCE"
+      ]
+    },
+    {
+      "term_id": "BT-206",
+      "name": "Risk Grade",
+      "domain": "Credit Risk",
+      "definition": "Internal credit grade from A to E assigned from the probability of default.",
+      "linked_columns": [
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.RISK_GRADE",
+        "RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY.RISK_GRADE"
+      ]
+    },
+    {
+      "term_id": "BT-207",
+      "name": "Probability of Default",
+      "domain": "Credit Risk",
+      "definition": "Estimated likelihood that the loan defaults within twelve months.",
+      "linked_columns": [
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT"
+      ]
+    },
+    {
+      "term_id": "BT-208",
+      "name": "Charge-Off",
+      "domain": "Credit Risk",
+      "definition": "Removal of a loan balance from the books as uncollectible.",
+      "linked_columns": [
+        "RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT"
+      ]
+    },
+    {
+      "term_id": "BT-209",
+      "name": "Borrower",
+      "domain": "Servicing",
+      "definition": "Person or business obligated to repay the loan.",
+      "linked_columns": [
+        "SERVICING_DB.CURATED.LOAN.BORROWER_NAME",
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME"
+      ]
+    },
+    {
+      "term_id": "BT-210",
+      "name": "Credit Score",
+      "domain": "Origination",
+      "definition": "Bureau score of the applicant at the time of application.",
+      "linked_columns": [
+        "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE"
+      ]
+    },
+    {
+      "term_id": "BT-211",
+      "name": "Application Identifier",
+      "domain": "Origination",
+      "definition": "Identifier the origination system assigns to a credit application.",
+      "linked_columns": [
+        "ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID",
+        "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT.APPLICATION_ID"
+      ]
+    },
+    {
+      "term_id": "BT-212",
+      "name": "Expected Credit Loss",
+      "domain": "Finance",
+      "definition": "Lifetime expected loss on a portfolio segment under the expected credit loss method.",
+      "linked_columns": [
+        "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST.EXPECTED_LOSS_AMOUNT"
+      ]
+    },
+    {
+      "term_id": "BT-213",
+      "name": "Collections Strategy",
+      "domain": "Collections",
+      "definition": "Treatment path assigned to a delinquent loan by collections.",
+      "linked_columns": [
+        "SERVICING_DB.CURATED.COLLECTIONS_CASE.STRATEGY_CODE",
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.STRATEGY_CODE"
+      ]
+    },
+    {
+      "term_id": "BT-214",
+      "name": "Loan Count",
+      "domain": "Credit Risk",
+      "definition": "Number of loans in a portfolio segment.",
+      "linked_columns": [
+        "RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY.LOAN_COUNT",
+        "SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE.LOAN_COUNT"
+      ]
+    }
+  ],
+  "data_quality_rules": [
+    {
+      "rule_id": "DQ-201",
+      "name": "Loan identifier is never null",
+      "dimension": "completeness",
+      "expression": "LOAN_ID IS NOT NULL",
+      "applies_to": [
+        "SERVICING_DB.CURATED.LOAN.LOAN_ID"
+      ]
+    },
+    {
+      "rule_id": "DQ-202",
+      "name": "Days past due is non negative",
+      "dimension": "validity",
+      "expression": "DAYS_PAST_DUE >= 0",
+      "applies_to": [
+        "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE"
+      ]
+    },
+    {
+      "rule_id": "DQ-203",
+      "name": "Delinquency status agrees with days past due",
+      "dimension": "consistency",
+      "expression": "DELINQUENCY_STATUS_CODE = BUCKET(DAYS_PAST_DUE)",
+      "applies_to": [
+        "SERVICING_DB.CURATED.LOAN.DELINQUENCY_STATUS_CODE",
+        "SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE"
+      ]
+    },
+    {
+      "rule_id": "DQ-204",
+      "name": "Principal amount is positive",
+      "dimension": "validity",
+      "expression": "PRINCIPAL_AMOUNT > 0",
+      "applies_to": [
+        "ORIGINATION_DB.CURATED.LOAN.PRINCIPAL_AMOUNT"
+      ]
+    },
+    {
+      "rule_id": "DQ-205",
+      "name": "Origination year within plausible range",
+      "dimension": "validity",
+      "expression": "ORIGINATION_YEAR BETWEEN 1990 AND 2100",
+      "applies_to": [
+        "ORIGINATION_DB.CURATED.LOAN.ORIGINATION_YEAR"
+      ]
+    },
+    {
+      "rule_id": "DQ-206",
+      "name": "Credit score between 300 and 850",
+      "dimension": "validity",
+      "expression": "CREDIT_SCORE BETWEEN 300 AND 850",
+      "applies_to": [
+        "ORIGINATION_DB.CURATED.APPLICATION.CREDIT_SCORE"
+      ]
+    },
+    {
+      "rule_id": "DQ-207",
+      "name": "Application identifier is unique",
+      "dimension": "uniqueness",
+      "expression": "COUNT(*) = COUNT(DISTINCT APPLICATION_ID)",
+      "applies_to": [
+        "ORIGINATION_DB.CURATED.APPLICATION.APPLICATION_ID"
+      ]
+    },
+    {
+      "rule_id": "DQ-208",
+      "name": "Probability of default between 0 and 1",
+      "dimension": "validity",
+      "expression": "PROBABILITY_OF_DEFAULT BETWEEN 0 AND 1",
+      "applies_to": [
+        "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT.PROBABILITY_OF_DEFAULT"
+      ]
+    },
+    {
+      "rule_id": "DQ-209",
+      "name": "Recovery does not exceed charge-off",
+      "dimension": "accuracy",
+      "expression": "RECOVERY_AMOUNT <= CHARGE_OFF_AMOUNT",
+      "applies_to": [
+        "RISK_DB.CURATED.CHARGE_OFF.RECOVERY_AMOUNT",
+        "RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT"
+      ]
+    },
+    {
+      "rule_id": "DQ-210",
+      "name": "Servicing extract loaded by 6 a.m.",
+      "dimension": "timeliness",
+      "expression": "LOAD_TS <= DATE_TRUNC('day', LOAD_TS) + INTERVAL '6 hours'",
+      "applies_to": [
+        "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAD_TS"
+      ]
+    }
+  ],
+  "data_products": [
+    {
+      "data_product_id": "DP-01",
+      "name": "Origination Funnel",
+      "steward_email": "hannah.whitaker@example-bank.com",
+      "output_tables": [
+        "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL"
+      ],
+      "covered_loan_ids": [],
+      "description": "Applications, approvals and funded loans by product and month."
+    },
+    {
+      "data_product_id": "DP-02",
+      "name": "Delinquency Roll Rate",
+      "steward_email": "daniel.osei@example-bank.com",
+      "output_tables": [
+        "SERVICING_DB.PRODUCT.DELINQUENCY_ROLL_RATE"
+      ],
+      "covered_loan_ids": [
+        "LN-300001",
+        "LN-300002",
+        "LN-300003",
+        "LN-300004",
+        "LN-300005",
+        "LN-300006",
+        "LN-300007",
+        "LN-300008",
+        "LN-300009",
+        "LN-300010",
+        "LN-300011",
+        "LN-300012",
+        "LN-300013",
+        "LN-300014",
+        "LN-300015",
+        "LN-300016",
+        "LN-300017",
+        "LN-300018",
+        "LN-300019",
+        "LN-300020",
+        "LN-300021",
+        "LN-300022",
+        "LN-300023",
+        "LN-300024",
+        "LN-300025",
+        "LN-300026",
+        "LN-300027",
+        "LN-300028",
+        "LN-300029",
+        "LN-300030",
+        "LN-300031",
+        "LN-300032",
+        "LN-300033",
+        "LN-300034",
+        "LN-300035",
+        "LN-300036",
+        "LN-300037",
+        "LN-300038",
+        "LN-300039",
+        "LN-300040",
+        "LN-300041",
+        "LN-300042",
+        "LN-300043",
+        "LN-300044",
+        "LN-300045",
+        "LN-300046",
+        "LN-300047",
+        "LN-300048",
+        "LN-300049",
+        "LN-300050",
+        "LN-300051",
+        "LN-300052",
+        "LN-300053"
+      ],
+      "description": "Monthly movement of loans between delinquency statuses by portfolio."
+    },
+    {
+      "data_product_id": "DP-03",
+      "name": "Collections Worklist",
+      "steward_email": "lucia.moreno@example-bank.com",
+      "output_tables": [
+        "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST"
+      ],
+      "covered_loan_ids": [
+        "LN-300001",
+        "LN-300003",
+        "LN-300005",
+        "LN-300007",
+        "LN-300009",
+        "LN-300010",
+        "LN-300013",
+        "LN-300014",
+        "LN-300016",
+        "LN-300023",
+        "LN-300028",
+        "LN-300031",
+        "LN-300032",
+        "LN-300035",
+        "LN-300037",
+        "LN-300039",
+        "LN-300041",
+        "LN-300042",
+        "LN-300047",
+        "LN-300053"
+      ],
+      "description": "Open collections cases for delinquent loans with the assigned strategy."
+    },
+    {
+      "data_product_id": "DP-04",
+      "name": "Credit Loss Forecast",
+      "steward_email": "michael.brennan@example-bank.com",
+      "output_tables": [
+        "RISK_DB.PRODUCT.CREDIT_LOSS_FORECAST"
+      ],
+      "covered_loan_ids": [
+        "LN-300001",
+        "LN-300002",
+        "LN-300003",
+        "LN-300004",
+        "LN-300005",
+        "LN-300007",
+        "LN-300008",
+        "LN-300009",
+        "LN-300010",
+        "LN-300011",
+        "LN-300012",
+        "LN-300013",
+        "LN-300014",
+        "LN-300015",
+        "LN-300016",
+        "LN-300017",
+        "LN-300018",
+        "LN-300019",
+        "LN-300021",
+        "LN-300022",
+        "LN-300023",
+        "LN-300024",
+        "LN-300026",
+        "LN-300027",
+        "LN-300028",
+        "LN-300029",
+        "LN-300030",
+        "LN-300031",
+        "LN-300032",
+        "LN-300033",
+        "LN-300034",
+        "LN-300035",
+        "LN-300036",
+        "LN-300037",
+        "LN-300038",
+        "LN-300039",
+        "LN-300040",
+        "LN-300041",
+        "LN-300042",
+        "LN-300043",
+        "LN-300044",
+        "LN-300045",
+        "LN-300046",
+        "LN-300047",
+        "LN-300049",
+        "LN-300052",
+        "LN-300053"
+      ],
+      "description": "Lifetime expected credit loss and exposure by portfolio and risk grade."
+    },
+    {
+      "data_product_id": "DP-05",
+      "name": "Portfolio Risk Summary",
+      "steward_email": "",
+      "output_tables": [
+        "RISK_DB.PRODUCT.PORTFOLIO_RISK_SUMMARY"
+      ],
+      "covered_loan_ids": [
+        "LN-300001",
+        "LN-300002",
+        "LN-300003",
+        "LN-300004",
+        "LN-300005",
+        "LN-300006",
+        "LN-300007",
+        "LN-300008",
+        "LN-300009",
+        "LN-300010",
+        "LN-300011",
+        "LN-300012",
+        "LN-300013",
+        "LN-300014",
+        "LN-300015",
+        "LN-300016",
+        "LN-300017",
+        "LN-300018",
+        "LN-300019",
+        "LN-300020",
+        "LN-300021",
+        "LN-300022",
+        "LN-300023",
+        "LN-300024",
+        "LN-300025",
+        "LN-300026",
+        "LN-300027",
+        "LN-300028",
+        "LN-300029",
+        "LN-300030",
+        "LN-300031",
+        "LN-300032",
+        "LN-300033",
+        "LN-300034",
+        "LN-300035",
+        "LN-300036",
+        "LN-300037",
+        "LN-300038",
+        "LN-300039",
+        "LN-300040",
+        "LN-300041",
+        "LN-300042",
+        "LN-300043",
+        "LN-300044",
+        "LN-300045",
+        "LN-300046",
+        "LN-300047",
+        "LN-300048",
+        "LN-300049",
+        "LN-300050",
+        "LN-300051",
+        "LN-300052",
+        "LN-300053"
+      ],
+      "description": "Loan counts, balances and weighted probability of default by portfolio and risk grade."
+    }
+  ]
+}

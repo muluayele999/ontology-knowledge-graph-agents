@@ -1,0 +1,104 @@
+# Policy and claims reference extract to the insurance domain module
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Policy year, accident year, limits and triage priorities are mapped as xsd:integer.
+# Mapping them as plain strings silently breaks numeric filters (see troubleshooting case TC08).
+# Each routed claim carries both its work queue and the triage rule that routed it, so the
+# decision and its provenance load together.
+
+named_graph: policy_and_claims_reference
+source_system_name: POLICY_AND_CLAIMS
+
+mappings:
+  - mapping_name: lines_of_business
+    source: {file: input_data/source_exports/policy_and_claims_reference/lines_of_business.csv, format: csv}
+    rules:
+      - subject: "line-of-business/{LOB_CODE}"
+        classes: [ins:LineOfBusiness]
+        properties:
+          - {predicate: rdfs:label, literal: "{LOB_NAME}"}
+          - {predicate: okg:identifier, literal: "{LOB_CODE}"}
+
+  - mapping_name: products
+    source: {file: input_data/source_exports/policy_and_claims_reference/products.csv, format: csv}
+    rules:
+      - subject: "product/{PRODUCT_CODE}"
+        classes: [ins:InsuranceProduct]
+        properties:
+          - {predicate: rdfs:label, literal: "{PRODUCT_NAME}"}
+          - {predicate: skos:altLabel, literal: "{PRODUCT_CODE}"}
+          - {predicate: okg:identifier, literal: "{PRODUCT_CODE}"}
+          - {predicate: ins:productInLineOfBusiness, object: "line-of-business/{LOB_CODE}"}
+
+  - mapping_name: coverage_types
+    source: {file: input_data/source_exports/policy_and_claims_reference/coverage_types.csv, format: csv}
+    rules:
+      - subject: "coverage-type/{COVERAGE_TYPE_CODE}"
+        classes: [ins:CoverageType]
+        properties:
+          - {predicate: rdfs:label, literal: "{COVERAGE_TYPE_NAME}"}
+          - {predicate: okg:identifier, literal: "{COVERAGE_TYPE_CODE}"}
+          - {predicate: ins:coverageTypeInLineOfBusiness, object: "line-of-business/{LOB_CODE}"}
+
+  - mapping_name: policies
+    source: {file: input_data/source_exports/policy_and_claims_reference/policies.csv, format: csv}
+    rules:
+      - subject: "policy/{POLICY_ID}"
+        classes: [ins:Policy]
+        properties:
+          - {predicate: rdfs:label, literal: "{POLICY_ID}"}
+          - {predicate: okg:identifier, literal: "{POLICY_ID}"}
+          - {predicate: ins:policyOfProduct, object: "product/{PRODUCT_CODE}"}
+          - {predicate: ins:policyYear, literal: "{POLICY_YEAR}", datatype: xsd:integer}
+          - {predicate: ins:policyState, literal: "{STATE_CODE}"}
+          - {predicate: ins:policyStatus, literal: "{POLICY_STATUS}"}
+
+  - mapping_name: policy_coverages
+    source: {file: input_data/source_exports/policy_and_claims_reference/policy_coverages.csv, format: csv}
+    rules:
+      - subject: "policy-coverage/{POLICY_ID}/{COVERAGE_TYPE_CODE}"
+        classes: [ins:PolicyCoverage]
+        properties:
+          - {predicate: ins:coverageOfPolicy, object: "policy/{POLICY_ID}"}
+          - {predicate: ins:coverageOfType, object: "coverage-type/{COVERAGE_TYPE_CODE}"}
+          - {predicate: ins:limitAmount, literal: "{LIMIT_AMOUNT}", datatype: xsd:integer}
+          - {predicate: ins:deductibleAmount, literal: "{DEDUCTIBLE_AMOUNT}", datatype: xsd:integer}
+
+  - mapping_name: work_queues
+    source: {file: input_data/source_exports/policy_and_claims_reference/work_queues.csv, format: csv}
+    rules:
+      - subject: "work-queue/{WORK_QUEUE_CODE}"
+        classes: [ins:WorkQueue]
+        properties:
+          - {predicate: rdfs:label, literal: "{WORK_QUEUE_NAME}"}
+          - {predicate: okg:identifier, literal: "{WORK_QUEUE_CODE}"}
+
+  - mapping_name: triage_rules
+    source: {file: input_data/source_exports/policy_and_claims_reference/triage_rules.csv, format: csv}
+    rules:
+      - subject: "triage-rule/{TRIAGE_RULE_ID}"
+        classes: [ins:TriageRule]
+        properties:
+          - {predicate: rdfs:label, literal: "{RULE_NAME}"}
+          - {predicate: okg:identifier, literal: "{TRIAGE_RULE_ID}"}
+          - {predicate: ins:triageRuleTargetsQueue, object: "work-queue/{WORK_QUEUE_CODE}"}
+          - {predicate: ins:triageRulePriority, literal: "{PRIORITY}", datatype: xsd:integer}
+          - {predicate: ins:triageRuleExpression, literal: "{EXPRESSION}"}
+
+  - mapping_name: claims
+    source: {file: input_data/source_exports/policy_and_claims_reference/claims.csv, format: csv}
+    rules:
+      - subject: "claim/{CLAIM_ID}"
+        classes: [ins:Claim]
+        properties:
+          - {predicate: rdfs:label, literal: "{CLAIM_ID}"}
+          - {predicate: okg:identifier, literal: "{CLAIM_ID}"}
+          - {predicate: ins:claimAgainstPolicy, object: "policy/{POLICY_ID}"}
+          - {predicate: ins:claimUnderCoverageType, object: "coverage-type/{COVERAGE_TYPE_CODE}"}
+          - {predicate: ins:claimUnderLineOfBusiness, object: "line-of-business/{LOB_CODE}"}
+          - {predicate: ins:accidentYear, literal: "{ACCIDENT_YEAR}", datatype: xsd:integer}
+          - {predicate: ins:claimStatus, literal: "{CLAIM_STATUS}"}
+          - {predicate: ins:reportLagDays, literal: "{REPORT_LAG_DAYS}", datatype: xsd:integer}
+          - {predicate: ins:reserveBand, literal: "{RESERVE_BAND}"}
+          - {predicate: ins:routedToWorkQueue, object: "work-queue/{WORK_QUEUE_CODE}"}
+          - {predicate: ins:routedByTriageRule, object: "triage-rule/{TRIAGE_RULE_ID}"}

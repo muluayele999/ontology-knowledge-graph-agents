@@ -1,0 +1,10 @@
+{
+  "domain": "lending",
+  "core_triples": 198,
+  "domain_module_triples": 94,
+  "declared_terms": 77,
+  "terms_used_by_mappings": 65,
+  "terms_used_by_templates": 22,
+  "unused_classes": [],
+  "problems": []
+}

@@ -27,31 +27,28 @@ Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, A
 
 from __future__ import annotations
 
-from knowledge_graph_library.competency_query_templates import COMPETENCY_TEMPLATES, CompetencyTemplate
-from knowledge_graph_library.deterministic_question_classifier import (classify_question_by_rules,
-                                                                       extract_phase_number)
+from knowledge_graph_library.competency_query_templates import CompetencyTemplate, competency_templates_for
+from knowledge_graph_library.deterministic_question_classifier import classify_question_by_rules
 from knowledge_graph_library.evidence_bundle import (build_evidence, evidence_for_language_model,
                                                      source_systems_by_graph)
 from knowledge_graph_library.graph_label_index import GraphLabelIndex
 from knowledge_graph_library.groundedness_checker import check_groundedness
 from knowledge_graph_library.namespaces import expand_prefixed_name
 
-ANSWER_PHRASES = {
+GENERIC_ANSWER_PHRASES = {
     "CQ01": ("Steward of {target}: {answers}.", "The knowledge graph records no steward for {target}."),
     "CQ02": ("Tables upstream of {target}: {answers}.", "No upstream tables are recorded for {target}."),
     "CQ03": ("Data products affected by a change to {target}: {answers}.", "No data product sits downstream of {target}."),
     "CQ05": ("Personal data columns exposed by {target}: {answers}.", "No column of {target} carries the personal data tag."),
     "CQ06": ("Columns implementing {target}: {answers}.", "No physical column is linked to {target}."),
-    "CQ07": ("Phase {phase} studies of {target}: {answers}.", "No phase {phase} study of {target} is recorded."),
     "CQ08": ("Data quality rules on {target}: {answers}.", "No data quality rule is attached to a column of {target}."),
-    "CQ09": ("Data products carrying data on {target} studies: {answers}.", "No data product carries data on {target} studies."),
     "CQ10": ("Terms with conflicting current definitions: {answers}.", "No term has conflicting current definitions."),
 }
 
 
-def template_catalog() -> list[dict]:
+def template_catalog(pack) -> list[dict]:
     return [{"template_id": t.template_id, "title": t.title, "slots": t.slot_classes}
-            for t in COMPETENCY_TEMPLATES.values()]
+            for t in competency_templates_for(pack).values()]
 
 
 def _value(binding: dict | None) -> str:
@@ -63,9 +60,12 @@ def _normalize(text: str) -> str:
 
 
 class GroundedAnswerAgent:
-    def __init__(self, store, language_model, maximum_evidence_quads: int = 400):
+    def __init__(self, store, language_model, pack, maximum_evidence_quads: int = 400):
         self.store = store
         self.language_model = language_model
+        self.pack = pack
+        self.templates = competency_templates_for(pack)
+        self.answer_phrases = dict(GENERIC_ANSWER_PHRASES, **pack.domain_answer_phrases)
         self.maximum_evidence_quads = maximum_evidence_quads
         self.label_index = GraphLabelIndex(store)
         self.graph_sources = source_systems_by_graph(store)
@@ -74,15 +74,15 @@ class GroundedAnswerAgent:
     def route(self, question: str) -> dict:
         routing = {"router": self.language_model.provider_name}
         try:
-            decision = self.language_model.classify_question(question, template_catalog())
+            decision = self.language_model.classify_question(question, template_catalog(self.pack))
         except Exception as error:  # a provider outage falls back to rules and is recorded
-            decision = {"template_id": classify_question_by_rules(question), "slot_mentions": {}}
+            decision = {"template_id": classify_question_by_rules(question, self.pack.routing_rules), "slot_mentions": {}}
             routing["router"] = "rules_after_provider_error"
             routing["provider_error"] = str(error)[:300]
         template_id = decision.get("template_id")
-        if template_id is not None and template_id not in COMPETENCY_TEMPLATES:
+        if template_id is not None and template_id not in self.templates:
             routing["rejected_template_id"] = template_id
-            template_id = classify_question_by_rules(question)
+            template_id = classify_question_by_rules(question, self.pack.routing_rules)
             routing["router"] = "rules_after_invalid_template"
         routing["template_id"] = template_id
         routing["slot_mentions"] = decision.get("slot_mentions", {})
@@ -92,10 +92,10 @@ class GroundedAnswerAgent:
         slot_values, slot_labels = {}, {}
         for slot, classes in template.slot_classes.items():
             if classes == ["xsd:integer"]:
-                phase = extract_phase_number(slot_mentions.get(slot, "") or question)
-                if phase is None:
+                number = self.pack.number_slot.extract(slot_mentions.get(slot, "") or question)
+                if number is None:
                     return {}, {}, f"no {slot} number found in the question"
-                slot_values[slot], slot_labels[slot] = phase, str(phase)
+                slot_values[slot], slot_labels[slot] = number, str(number)
                 continue
             candidates = []
             if slot_mentions.get(slot):
@@ -132,13 +132,14 @@ class GroundedAnswerAgent:
                          and q["predicate"] == expand_prefixed_name(predicate)] if "/" not in predicate and predicate[-1] not in "+*" else []
                 claims.append({"subject": subject_value, "predicate": predicate, "object": object_value,
                                "evidence_ids": cited})
-        target = "; ".join(v for k, v in slot_labels.items() if k != "phase")
+        number_slots = {k for k, v in template.slot_classes.items() if v == ["xsd:integer"]}
+        target = "; ".join(v for k, v in slot_labels.items() if k not in number_slots)
         if template.template_id == "CQ04":
             text = self._render_definitions(rows, target)
         else:
-            found, empty = ANSWER_PHRASES[template.template_id]
+            found, empty = self.answer_phrases[template.template_id]
             text = (found if labels else empty).format(target=target, answers="; ".join(sorted(labels)),
-                                                       phase=slot_labels.get("phase", ""))
+                                                       **{k: slot_labels.get(k, "") for k in number_slots})
         return {"answer_text": text, "answer_labels": sorted(labels), "claims": claims}
 
     def _render_definitions(self, rows: list[dict], target: str) -> str:
@@ -167,7 +168,7 @@ class GroundedAnswerAgent:
                 "I cannot answer this from the knowledge graph. No competency query covers this question."),
                 answer_labels=[], claims=[], evidence=[], groundedness={"verdict": "not_applicable"})
             return transcript
-        template = COMPETENCY_TEMPLATES[template_id]
+        template = self.templates[template_id]
         slot_values, slot_labels, problem = self.link_slots(template, question, routing["slot_mentions"])
         if problem:
             transcript.update(status="declined", answer_text=f"I cannot answer this from the knowledge graph: {problem}.",

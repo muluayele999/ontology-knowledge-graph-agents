@@ -1,0 +1,12 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/warehouse/schema/DENTAL_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/DENTAL_DB.CURATED,DENTAL_DB.CURATED
+https://data.example.org/okga/warehouse/schema/DENTAL_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/DENTAL_DB.PRODUCT,DENTAL_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/DENTAL_DB.RAW,DatabaseSchema,https://data.example.org/okga/warehouse/schema/DENTAL_DB.RAW,DENTAL_DB.RAW
+https://data.example.org/okga/warehouse/schema/FINANCE_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/FINANCE_DB.CURATED,FINANCE_DB.CURATED
+https://data.example.org/okga/warehouse/schema/FINANCE_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/FINANCE_DB.PRODUCT,FINANCE_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/POLICY_DB.CURATED,DatabaseSchema,https://data.example.org/okga/warehouse/schema/POLICY_DB.CURATED,POLICY_DB.CURATED
+https://data.example.org/okga/warehouse/schema/POLICY_DB.PRODUCT,DatabaseSchema,https://data.example.org/okga/warehouse/schema/POLICY_DB.PRODUCT,POLICY_DB.PRODUCT
+https://data.example.org/okga/warehouse/schema/POLICY_DB.RAW,DatabaseSchema,https://data.example.org/okga/warehouse/schema/POLICY_DB.RAW,POLICY_DB.RAW
+https://data.example.org/okga/warehouse/schema/claims_lakehouse.bronze,DatabaseSchema,https://data.example.org/okga/warehouse/schema/claims_lakehouse.bronze,claims_lakehouse.bronze
+https://data.example.org/okga/warehouse/schema/claims_lakehouse.gold,DatabaseSchema,https://data.example.org/okga/warehouse/schema/claims_lakehouse.gold,claims_lakehouse.gold
+https://data.example.org/okga/warehouse/schema/claims_lakehouse.silver,DatabaseSchema,https://data.example.org/okga/warehouse/schema/claims_lakehouse.silver,claims_lakehouse.silver

@@ -1,0 +1,1 @@
+Loan LN-300022 from application APP-500032: product New Auto Loan (AUTO-NEW), portfolio Auto Loans. Originated in 2024. Principal 41000. Risk grade D. Delinquency status Performing.

@@ -1,0 +1,306 @@
+[
+  {
+    "source_term_key": "confluence:3001:Claim ID",
+    "term_slug": "claim-id",
+    "page_id": "3001",
+    "page_version": 4,
+    "page_status": "current",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Claim ID",
+    "definition": "Identifier the claim system assigns to a reported claim.",
+    "synonyms": [
+      "Claim Number"
+    ],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.silver.claim_header.claim_id"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3001:Loss Date",
+    "term_slug": "loss-date",
+    "page_id": "3001",
+    "page_version": 4,
+    "page_status": "current",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Loss Date",
+    "definition": "Date on which the insured event occurred.",
+    "synonyms": [
+      "Date of Loss",
+      "Accident Date"
+    ],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.silver.claim_header.loss_date"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3001:Case Reserve",
+    "term_slug": "case-reserve",
+    "page_id": "3001",
+    "page_version": 4,
+    "page_status": "current",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Case Reserve",
+    "definition": "Amount set aside by the adjuster for the expected future payments on one claim.",
+    "synonyms": [
+      "Reserve"
+    ],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.silver.claim_reserve.reserve_amount"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3001:Work Queue",
+    "term_slug": "work-queue",
+    "page_id": "3001",
+    "page_version": 4,
+    "page_status": "current",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Work Queue",
+    "definition": "Claims handling queue to which a triage rule routes an open claim.",
+    "synonyms": [
+      "Triage Queue"
+    ],
+    "steward_email": "ravi.menon@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.gold.claim_triage_queue.work_queue_code"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3001:Claimant",
+    "term_slug": "claimant",
+    "page_id": "3001",
+    "page_version": 4,
+    "page_status": "current",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Claimant",
+    "definition": "Person who presents a claim for payment under a policy.",
+    "synonyms": [],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.silver.claim_header.claimant_name"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3001v3:Claim ID",
+    "term_slug": "claim-id",
+    "page_id": "3001",
+    "page_version": 3,
+    "page_status": "historical",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Claim ID",
+    "definition": "Identifier of a claim in the legacy claim system.",
+    "synonyms": [],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:3001v3:Case Reserve",
+    "term_slug": "case-reserve",
+    "page_id": "3001",
+    "page_version": 3,
+    "page_status": "historical",
+    "page_title": "Claims Data Glossary",
+    "glossary_domain": "Claims",
+    "term": "Case Reserve",
+    "definition": "Total reserve on a claim including expense reserves.",
+    "synonyms": [],
+    "steward_email": "grace.holloway@example-insurer.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:3002:Policy ID",
+    "term_slug": "policy-id",
+    "page_id": "3002",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Policy and Underwriting Glossary",
+    "glossary_domain": "Policy",
+    "term": "Policy ID",
+    "definition": "Identifier the policy administration system assigns to a policy contract.",
+    "synonyms": [
+      "Policy Number"
+    ],
+    "steward_email": "marcus.delgado@example-insurer.com",
+    "physical_columns": [
+      "POLICY_DB.CURATED.POLICY.POLICY_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3002:Named Insured",
+    "term_slug": "named-insured",
+    "page_id": "3002",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Policy and Underwriting Glossary",
+    "glossary_domain": "Policy",
+    "term": "Named Insured",
+    "definition": "Person or organization named in the policy declarations as the insured.",
+    "synonyms": [
+      "Policyholder",
+      "Insured Name"
+    ],
+    "steward_email": "marcus.delgado@example-insurer.com",
+    "physical_columns": [
+      "POLICY_DB.CURATED.POLICY.NAMED_INSURED_NAME"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3002:Policy Year",
+    "term_slug": "policy-year",
+    "page_id": "3002",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Policy and Underwriting Glossary",
+    "glossary_domain": "Policy",
+    "term": "Policy Year",
+    "definition": "Calendar year in which the policy term begins.",
+    "synonyms": [
+      "Underwriting Year"
+    ],
+    "steward_email": "marcus.delgado@example-insurer.com",
+    "physical_columns": [
+      "POLICY_DB.CURATED.POLICY.POLICY_YEAR"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3002:Risk Score",
+    "term_slug": "risk-score",
+    "page_id": "3002",
+    "page_version": 2,
+    "page_status": "current",
+    "page_title": "Policy and Underwriting Glossary",
+    "glossary_domain": "Policy",
+    "term": "Risk Score",
+    "definition": "Underwriting score from 0 to 100 that summarizes the risk of a submission.",
+    "synonyms": [],
+    "steward_email": "tomas.iversen@example-insurer.com",
+    "physical_columns": [
+      "POLICY_DB.CURATED.UNDERWRITING_DECISION.RISK_SCORE"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3003:Loss Ratio",
+    "term_slug": "loss-ratio",
+    "page_id": "3003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Actuarial Glossary",
+    "glossary_domain": "Finance",
+    "term": "Loss Ratio",
+    "definition": "Incurred losses plus loss adjustment expense divided by earned premium.",
+    "synonyms": [],
+    "steward_email": "nadia.rahman@example-insurer.com",
+    "physical_columns": [
+      "FINANCE_DB.PRODUCT.LOSS_RATIO_BY_PRODUCT.LOSS_RATIO"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3003:Date of Loss",
+    "term_slug": "date-of-loss",
+    "page_id": "3003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Actuarial Glossary",
+    "glossary_domain": "Finance",
+    "term": "Date of Loss",
+    "definition": "Date the claim was first reported to the insurer, used to assign claims to a report year.",
+    "synonyms": [],
+    "steward_email": "nadia.rahman@example-insurer.com",
+    "physical_columns": []
+  },
+  {
+    "source_term_key": "confluence:3003:Earned Premium",
+    "term_slug": "earned-premium",
+    "page_id": "3003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Actuarial Glossary",
+    "glossary_domain": "Finance",
+    "term": "Earned Premium",
+    "definition": "Portion of written premium that corresponds to the expired part of the policy term.",
+    "synonyms": [],
+    "steward_email": "owen.fitzgerald@example-insurer.com",
+    "physical_columns": [
+      "FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3003:Incurred Losses",
+    "term_slug": "incurred-losses",
+    "page_id": "3003",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Finance and Actuarial Glossary",
+    "glossary_domain": "Finance",
+    "term": "Incurred Losses",
+    "definition": "Paid losses plus case reserves for claims, as of an evaluation date.",
+    "synonyms": [],
+    "steward_email": "nadia.rahman@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.gold.claims_experience.incurred_amount"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3004:Subscriber",
+    "term_slug": "subscriber",
+    "page_id": "3004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Dental Benefits Glossary",
+    "glossary_domain": "Dental",
+    "term": "Subscriber",
+    "definition": "Employee or individual who holds the dental plan enrollment and under whom dependents are covered.",
+    "synonyms": [
+      "Primary Enrollee"
+    ],
+    "steward_email": "selam.gebru@example-insurer.com",
+    "physical_columns": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.SUBSCRIBER_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3004:Member",
+    "term_slug": "member",
+    "page_id": "3004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Dental Benefits Glossary",
+    "glossary_domain": "Dental",
+    "term": "Member",
+    "definition": "Any person covered under a dental plan, including the subscriber and enrolled dependents.",
+    "synonyms": [
+      "Covered Person"
+    ],
+    "steward_email": "selam.gebru@example-insurer.com",
+    "physical_columns": [
+      "DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_ID"
+    ]
+  },
+  {
+    "source_term_key": "confluence:3004:CDT Procedure Code",
+    "term_slug": "cdt-procedure-code",
+    "page_id": "3004",
+    "page_version": 1,
+    "page_status": "current",
+    "page_title": "Dental Benefits Glossary",
+    "glossary_domain": "Dental",
+    "term": "CDT Procedure Code",
+    "definition": "Code that identifies the dental procedure performed on a claim line.",
+    "synonyms": [
+      "Procedure Code"
+    ],
+    "steward_email": "selam.gebru@example-insurer.com",
+    "physical_columns": [
+      "claims_lakehouse.silver.dental_claim_line.procedure_code"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Data quality rule DQ-202 Days past due is non negative (validity) applies to SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE.

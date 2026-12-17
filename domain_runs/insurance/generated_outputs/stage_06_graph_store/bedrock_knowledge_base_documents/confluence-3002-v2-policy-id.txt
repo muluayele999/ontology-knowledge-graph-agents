@@ -1,0 +1,1 @@
+Glossary page Policy and Underwriting Glossary version 2 (current). Term: Policy ID. Definition: Identifier the policy administration system assigns to a policy contract. Synonyms: Policy Number. Steward: Marcus Delgado. Physical columns: POLICY_DB.CURATED.POLICY.POLICY_ID.

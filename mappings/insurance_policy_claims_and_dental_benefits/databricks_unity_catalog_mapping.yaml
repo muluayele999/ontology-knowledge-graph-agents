@@ -1,0 +1,71 @@
+# Databricks Unity Catalog information_schema exports to the core ontology
+# Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+#
+# Same IRI policy as the Snowflake mapping: warehouse/<kind>/<fully qualified name>, so
+# lineage that crosses from Databricks to Snowflake lands on one node per table. Unity
+# Catalog's information_schema carries no row counts, so okg:rowCount is not emitted.
+# Column tags come from information_schema.column_tags.
+
+named_graph: databricks_unity_catalog
+source_system_name: DATABRICKS_CLAIMS
+
+mappings:
+  - mapping_name: tables_schemas_catalogs
+    source:
+      file: input_data/source_exports/databricks_unity_catalog/information_schema_tables.csv
+      format: csv
+    rules:
+      - subject: "system/DATABRICKS"
+        classes: [okg:InformationSystem]
+        properties:
+          - {predicate: rdfs:label, literal: "DATABRICKS"}
+      - subject: "warehouse/database/{table_catalog}"
+        classes: [okg:Database]
+        properties:
+          - {predicate: rdfs:label, literal: "{table_catalog}"}
+          - {predicate: okg:hostedIn, object: "system/DATABRICKS"}
+      - subject: "warehouse/schema/{table_catalog}.{table_schema}"
+        classes: [okg:DatabaseSchema]
+        properties:
+          - {predicate: rdfs:label, literal: "{table_catalog}.{table_schema}"}
+          - {predicate: okg:inDatabase, object: "warehouse/database/{table_catalog}"}
+      - subject: "warehouse/table/{table_catalog}.{table_schema}.{table_name}"
+        classes: [okg:DatabaseTable]
+        properties:
+          - {predicate: rdfs:label, literal: "{table_catalog}.{table_schema}.{table_name}"}
+          - {predicate: okg:fullyQualifiedName, literal: "{table_catalog}.{table_schema}.{table_name}"}
+          - {predicate: okg:identifier, literal: "{table_name}"}
+          - {predicate: okg:inSchema, object: "warehouse/schema/{table_catalog}.{table_schema}"}
+          - {predicate: rdfs:comment, literal: "{comment}"}
+
+  - mapping_name: columns
+    source:
+      file: input_data/source_exports/databricks_unity_catalog/information_schema_columns.csv
+      format: csv
+    rules:
+      - subject: "warehouse/column/{table_catalog}.{table_schema}.{table_name}.{column_name}"
+        classes: [okg:TableColumn]
+        properties:
+          - {predicate: rdfs:label, literal: "{table_catalog}.{table_schema}.{table_name}.{column_name}"}
+          - {predicate: okg:identifier, literal: "{column_name}"}
+          - {predicate: okg:dataType, literal: "{data_type}"}
+          - {predicate: okg:ordinalPosition, literal: "{ordinal_position}", datatype: xsd:integer}
+          - {predicate: okg:isNullable, literal: "{is_nullable}", datatype: xsd:boolean}
+          - {predicate: rdfs:comment, literal: "{comment}"}
+      - subject: "warehouse/table/{table_catalog}.{table_schema}.{table_name}"
+        properties:
+          - {predicate: okg:hasColumn, object: "warehouse/column/{table_catalog}.{table_schema}.{table_name}.{column_name}"}
+
+  - mapping_name: column_tags
+    source:
+      file: input_data/source_exports/databricks_unity_catalog/column_tags.csv
+      format: csv
+    rules:
+      - subject: "warehouse/tag/{tag_name}/{tag_value}"
+        classes: [okg:ClassificationTag]
+        properties:
+          - {predicate: rdfs:label, literal: "{tag_name}={tag_value}"}
+          - {predicate: skos:prefLabel, literal: "{tag_name}={tag_value}"}
+      - subject: "warehouse/column/{catalog_name}.{schema_name}.{table_name}.{column_name}"
+        properties:
+          - {predicate: okg:hasClassificationTag, object: "warehouse/tag/{tag_name}/{tag_value}"}

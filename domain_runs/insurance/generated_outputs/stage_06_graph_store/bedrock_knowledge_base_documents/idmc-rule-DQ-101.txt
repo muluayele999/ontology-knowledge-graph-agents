@@ -1,0 +1,1 @@
+Data quality rule DQ-101 Policy identifier is never null (completeness) applies to POLICY_DB.CURATED.POLICY.POLICY_ID.

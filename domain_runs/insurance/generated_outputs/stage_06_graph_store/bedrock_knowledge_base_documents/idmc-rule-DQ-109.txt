@@ -1,0 +1,1 @@
+Data quality rule DQ-109 Earned premium is non negative (accuracy) applies to FINANCE_DB.CURATED.EARNED_PREMIUM.EARNED_PREMIUM_AMOUNT.

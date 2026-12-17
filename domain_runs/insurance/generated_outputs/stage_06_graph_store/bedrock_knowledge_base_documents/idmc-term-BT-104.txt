@@ -1,0 +1,1 @@
+IDMC business term Claim Number (Claims). Term: Claim Number. Definition: Identifier the claim system assigns to a reported claim. Linked columns: claims_lakehouse.silver.claim_header.claim_id, claims_lakehouse.bronze.claim_center_extract.claim_number, claims_lakehouse.gold.claim_triage_queue.claim_id.

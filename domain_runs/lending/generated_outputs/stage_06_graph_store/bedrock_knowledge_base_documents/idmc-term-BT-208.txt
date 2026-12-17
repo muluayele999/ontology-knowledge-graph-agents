@@ -1,0 +1,1 @@
+IDMC business term Charge-Off (Credit Risk). Term: Charge-Off. Definition: Removal of a loan balance from the books as uncollectible. Linked columns: RISK_DB.CURATED.CHARGE_OFF.CHARGE_OFF_AMOUNT.

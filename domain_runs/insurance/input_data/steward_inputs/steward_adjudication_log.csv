@@ -1,0 +1,3 @@
+LABEL_A,LABEL_B,DECISION,DECIDED_BY,RATIONALE
+Incurred Losses,Incurred Loss,accept,P03,Same measure. The actuarial page uses the plural form.
+Member,Member Count,reject,P07,A covered person and a count of covered people are different concepts.

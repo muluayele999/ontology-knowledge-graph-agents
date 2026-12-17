@@ -1,0 +1,20 @@
+{
+  "predicted_merge_pairs": 21,
+  "ground_truth_merge_pairs": 21,
+  "correct_merge_pairs": 21,
+  "pairwise_precision": 1.0,
+  "pairwise_recall": 1.0,
+  "missed_pairs": [],
+  "wrong_pairs": [],
+  "canonical_terms": 16,
+  "review_queue_items": 3,
+  "review_queue_by_decision": {
+    "accept": 1,
+    "reject": 1,
+    "pending": 1
+  },
+  "terms_with_conflicting_current_definitions": [
+    "Days Past Due",
+    "Origination Date"
+  ]
+}

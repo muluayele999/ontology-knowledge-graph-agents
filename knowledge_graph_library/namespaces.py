@@ -24,6 +24,8 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 
 CORE = Namespace("https://example.org/okga/ontology/core#")
 PHARMA = Namespace("https://example.org/okga/ontology/pharma#")
+INSURANCE = Namespace("https://example.org/okga/ontology/insurance#")
+LENDING = Namespace("https://example.org/okga/ontology/lending#")
 DPROD = Namespace("https://ekgf.github.io/dprod/")
 INSTANCE_BASE = "https://data.example.org/okga/"
 INSTANCE = Namespace(INSTANCE_BASE)
@@ -31,10 +33,14 @@ GRAPH_BASE = INSTANCE_BASE + "graph/"
 
 CORE_ONTOLOGY_IRI = "https://example.org/okga/ontology/core"
 PHARMA_ONTOLOGY_IRI = "https://example.org/okga/ontology/pharma"
+INSURANCE_ONTOLOGY_IRI = "https://example.org/okga/ontology/insurance"
+LENDING_ONTOLOGY_IRI = "https://example.org/okga/ontology/lending"
 
 PREFIX_BINDINGS = {
     "okg": CORE,
     "pharma": PHARMA,
+    "ins": INSURANCE,
+    "lend": LENDING,
     "id": INSTANCE,
     "rdf": RDF,
     "rdfs": RDFS,
@@ -46,6 +52,8 @@ PREFIX_BINDINGS = {
     "dct": DCTERMS,
     "dprod": DPROD,
 }
+
+PROJECT_TERM_PATTERN = r"\b(?:okg|pharma|ins|lend):[A-Za-z]+\b"
 
 SPARQL_PREFIX_BLOCK = "\n".join(
     f"PREFIX {prefix}: <{str(namespace)}>" for prefix, namespace in PREFIX_BINDINGS.items()

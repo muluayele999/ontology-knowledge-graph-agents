@@ -3,7 +3,7 @@ declarative_mapping_engine.py
 
 Executes YAML mapping specifications (in the spirit of R2RML and RML) that turn CSV and
 JSON source exports into RDF quads in one named graph per source system. The mapping
-logic lives in mappings/*.yaml. This module only interprets it, so a change to how a
+logic lives in mappings/<domain>/*.yaml. This module only interprets it, so a change to how a
 source is represented is a reviewed YAML change and not a code change.
 
 Template language used inside the YAML files
@@ -17,7 +17,8 @@ A rendered value that is empty causes that triple to be skipped, so optional sou
 fields never produce blank or placeholder nodes.
 
 EXPECTED INPUTS
-    mappings/*.yaml and the source files they reference (paths relative to the repository root)
+    mappings/<domain>/*.yaml and the source files they reference (paths relative to the
+    domain workspace, domain_runs/<domain>/, which the stage passes in as the root)
 
 EXPECTED OUTPUTS
     rdflib Dataset with one graph per mapping file, plus a provenance graph that records
@@ -124,8 +125,8 @@ def _iterate_json(payload, iterator: str) -> list[dict]:
     return records
 
 
-def load_records(repository_root: Path, source: dict) -> list[dict]:
-    path = repository_root / source["file"]
+def load_records(source_root_folder: Path, source: dict) -> list[dict]:
+    path = source_root_folder / source["file"]
     if source.get("format", "csv") == "csv":
         with open(path, newline="", encoding="utf-8") as handle:
             return list(csv.DictReader(handle))
@@ -155,8 +156,8 @@ def _make_literal(value: str, datatype: str | None, language: str | None) -> Lit
 
 
 class DeclarativeMappingEngine:
-    def __init__(self, repository_root: Path):
-        self.repository_root = repository_root
+    def __init__(self, source_root_folder: Path):
+        self.source_root_folder = source_root_folder
 
     def run_mapping_file(self, mapping_file: Path, dataset: Dataset) -> dict:
         with open(mapping_file, encoding="utf-8") as handle:
@@ -170,7 +171,7 @@ class DeclarativeMappingEngine:
         records_seen = 0
         source_files = []
         for mapping in specification["mappings"]:
-            records = load_records(self.repository_root, mapping["source"])
+            records = load_records(self.source_root_folder, mapping["source"])
             records_seen += len(records)
             source_files.append(mapping["source"]["file"])
             for record in records:

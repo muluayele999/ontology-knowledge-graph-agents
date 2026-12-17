@@ -1,0 +1,87 @@
+{
+  "overall": {
+    "questions": 47,
+    "exact_match_rate": 1.0,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0
+  },
+  "by_competency_question": {
+    "CQ01": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ02": {
+      "questions": 5,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ03": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ04": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ05": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ06": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ07": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ08": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ09": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ10": {
+      "questions": 2,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ11": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    },
+    "CQ12": {
+      "questions": 4,
+      "exact_match_rate": 1.0,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0
+    }
+  },
+  "groundedness_pass_rate": 1.0,
+  "language_model_answers_rejected": 0,
+  "domain": "lending",
+  "provider": "deterministic",
+  "graph_store_backend": "oxigraph"
+}

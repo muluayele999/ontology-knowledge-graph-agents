@@ -1,0 +1,7 @@
+~id,~label,iri:String,name:String
+https://data.example.org/okga/person/daniel.osei%40example-bank.com,Person,https://data.example.org/okga/person/daniel.osei%40example-bank.com,Daniel Osei
+https://data.example.org/okga/person/ethan.park%40example-bank.com,Person,https://data.example.org/okga/person/ethan.park%40example-bank.com,Ethan Park
+https://data.example.org/okga/person/hannah.whitaker%40example-bank.com,Person,https://data.example.org/okga/person/hannah.whitaker%40example-bank.com,Hannah Whitaker
+https://data.example.org/okga/person/lucia.moreno%40example-bank.com,Person,https://data.example.org/okga/person/lucia.moreno%40example-bank.com,Lucia Moreno
+https://data.example.org/okga/person/michael.brennan%40example-bank.com,Person,https://data.example.org/okga/person/michael.brennan%40example-bank.com,Michael Brennan
+https://data.example.org/okga/person/priyanka.shah%40example-bank.com,Person,https://data.example.org/okga/person/priyanka.shah%40example-bank.com,Priyanka Shah

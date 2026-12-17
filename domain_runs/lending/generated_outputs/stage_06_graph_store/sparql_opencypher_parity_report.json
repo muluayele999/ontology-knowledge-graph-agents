@@ -1,0 +1,516 @@
+[
+  {
+    "question_id": "Q001",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Hannah Whitaker"
+    ],
+    "opencypher_answers": [
+      "Hannah Whitaker"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q002",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Lucia Moreno"
+    ],
+    "opencypher_answers": [
+      "Lucia Moreno"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q003",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [
+      "Michael Brennan"
+    ],
+    "opencypher_answers": [
+      "Michael Brennan"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q004",
+    "template_id": "CQ01",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:steward]->(s:Person) RETURN DISTINCT s.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q005",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.CURATED.RISK_GRADE_ASSIGNMENT",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q006",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.COLLECTIONS_CASE",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.COLLECTIONS_CASE",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q007",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(o:DatabaseTable) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q008",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q009",
+    "template_id": "CQ02",
+    "opencypher": "MATCH (o:DatabaseTable {iri: $iri}) MATCH (u:DatabaseTable)-[:feeds*1..12]->(o) RETURN DISTINCT u.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.CURATED.APPLICATION",
+      "ORIGINATION_DB.CURATED.LOAN",
+      "ORIGINATION_DB.RAW.LOS_APPLICATION_EXTRACT",
+      "ORIGINATION_DB.RAW.LOS_DISBURSEMENT_EXTRACT",
+      "RISK_DB.CURATED.CHARGE_OFF",
+      "RISK_DB.RAW.CREDIT_BUREAU_EXTRACT",
+      "SERVICING_DB.CURATED.LOAN",
+      "SERVICING_DB.CURATED.PAYMENT",
+      "SERVICING_DB.RAW.CORE_SERVICING_EXTRACT",
+      "SERVICING_DB.RAW.PAYMENT_TRANSACTION_EXTRACT"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q010",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Origination Funnel",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Origination Funnel",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q011",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q012",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q013",
+    "template_id": "CQ03",
+    "opencypher": "MATCH (t:DatabaseTable {iri: $iri})-[:feeds*0..12]->(o:DatabaseTable)<-[:outputPortTable]-(p:DataProduct) RETURN DISTINCT p.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Origination Funnel",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Origination Funnel",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q018",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL.LOAN_OFFICER_NAME"
+    ],
+    "opencypher_answers": [
+      "ORIGINATION_DB.PRODUCT.ORIGINATION_FUNNEL.LOAN_OFFICER_NAME"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q019",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [
+      "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_EMAIL",
+      "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME"
+    ],
+    "opencypher_answers": [
+      "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_EMAIL",
+      "SERVICING_DB.PRODUCT.COLLECTIONS_WORKLIST.BORROWER_NAME"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q020",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q021",
+    "template_id": "CQ05",
+    "opencypher": "MATCH (p:DataProduct {iri: $iri})-[:outputPortTable]->(t:DatabaseTable)-[:hasColumn]->(c:TableColumn)-[:hasClassificationTag]->(g:ClassificationTag) WHERE g.name = 'DATA_CLASSIFICATION=PERSONAL_DATA' RETURN DISTINCT c.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q026",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (l:Loan)-[:loanOfProduct]->(p:LoanProduct {iri: $iri}) WHERE l.originationYear = $origination_year RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300003",
+      "LN-300004",
+      "LN-300005"
+    ],
+    "opencypher_answers": [
+      "LN-300003",
+      "LN-300004",
+      "LN-300005"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q027",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (l:Loan)-[:loanOfProduct]->(p:LoanProduct {iri: $iri}) WHERE l.originationYear = $origination_year RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300027",
+      "LN-300028",
+      "LN-300029"
+    ],
+    "opencypher_answers": [
+      "LN-300027",
+      "LN-300028",
+      "LN-300029"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q028",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (l:Loan)-[:loanOfProduct]->(p:LoanProduct {iri: $iri}) WHERE l.originationYear = $origination_year RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300038",
+      "LN-300039"
+    ],
+    "opencypher_answers": [
+      "LN-300038",
+      "LN-300039"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q029",
+    "template_id": "CQ07",
+    "opencypher": "MATCH (l:Loan)-[:loanOfProduct]->(p:LoanProduct {iri: $iri}) WHERE l.originationYear = $origination_year RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q034",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (d:DataProduct)-[:containsDataOnLoan]->(l:Loan)-[:loanInPortfolio]->(p:Portfolio {iri: $iri}) RETURN DISTINCT d.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q035",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (d:DataProduct)-[:containsDataOnLoan]->(l:Loan)-[:loanInPortfolio]->(p:Portfolio {iri: $iri}) RETURN DISTINCT d.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q036",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (d:DataProduct)-[:containsDataOnLoan]->(l:Loan)-[:loanInPortfolio]->(p:Portfolio {iri: $iri}) RETURN DISTINCT d.name AS answer",
+    "sparql_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "opencypher_answers": [
+      "Collections Worklist",
+      "Credit Loss Forecast",
+      "Delinquency Roll Rate",
+      "Portfolio Risk Summary"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q037",
+    "template_id": "CQ09",
+    "opencypher": "MATCH (d:DataProduct)-[:containsDataOnLoan]->(l:Loan)-[:loanInPortfolio]->(p:Portfolio {iri: $iri}) RETURN DISTINCT d.name AS answer",
+    "sparql_answers": [],
+    "opencypher_answers": [],
+    "match": true
+  },
+  {
+    "question_id": "Q038",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (l:Loan)-[:currentDelinquencyStatus]->(s:DelinquencyStatus {iri: $iri}) RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300007",
+      "LN-300009",
+      "LN-300013",
+      "LN-300039",
+      "LN-300042"
+    ],
+    "opencypher_answers": [
+      "LN-300007",
+      "LN-300009",
+      "LN-300013",
+      "LN-300039",
+      "LN-300042"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q039",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (l:Loan)-[:currentDelinquencyStatus]->(s:DelinquencyStatus {iri: $iri}) RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300006",
+      "LN-300020",
+      "LN-300025",
+      "LN-300048",
+      "LN-300050",
+      "LN-300051"
+    ],
+    "opencypher_answers": [
+      "LN-300006",
+      "LN-300020",
+      "LN-300025",
+      "LN-300048",
+      "LN-300050",
+      "LN-300051"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q040",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (l:Loan)-[:currentDelinquencyStatus]->(s:DelinquencyStatus {iri: $iri}) RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300001",
+      "LN-300003",
+      "LN-300014",
+      "LN-300016",
+      "LN-300031",
+      "LN-300035",
+      "LN-300041",
+      "LN-300047",
+      "LN-300053"
+    ],
+    "opencypher_answers": [
+      "LN-300001",
+      "LN-300003",
+      "LN-300014",
+      "LN-300016",
+      "LN-300031",
+      "LN-300035",
+      "LN-300041",
+      "LN-300047",
+      "LN-300053"
+    ],
+    "match": true
+  },
+  {
+    "question_id": "Q041",
+    "template_id": "CQ12",
+    "opencypher": "MATCH (l:Loan)-[:currentDelinquencyStatus]->(s:DelinquencyStatus {iri: $iri}) RETURN DISTINCT l.name AS answer",
+    "sparql_answers": [
+      "LN-300005",
+      "LN-300010",
+      "LN-300023",
+      "LN-300028",
+      "LN-300032",
+      "LN-300037"
+    ],
+    "opencypher_answers": [
+      "LN-300005",
+      "LN-300010",
+      "LN-300023",
+      "LN-300028",
+      "LN-300032",
+      "LN-300037"
+    ],
+    "match": true
+  }
+]

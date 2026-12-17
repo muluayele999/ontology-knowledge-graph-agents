@@ -1,0 +1,9 @@
+PRODUCT_CODE,PRODUCT_NAME,PORTFOLIO_CODE,TERM_MONTHS
+MTG-30,30 Year Fixed Mortgage,RES,360
+MTG-ARM,Adjustable Rate Mortgage,RES,360
+AUTO-NEW,New Auto Loan,AUTO,72
+AUTO-USED,Used Auto Loan,AUTO,60
+CRE-TERM,Commercial Real Estate Term Loan,CRE,120
+SBL-TERM,Small Business Term Loan,SBL,84
+SBL-LOC,Small Business Line of Credit,SBL,36
+STU-REFI,Student Loan Refinance,STU,120

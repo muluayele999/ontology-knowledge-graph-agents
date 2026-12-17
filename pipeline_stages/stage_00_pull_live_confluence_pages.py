@@ -13,12 +13,12 @@ EXPECTED INPUTS
     OKGA_CONFLUENCE_USER_EMAIL and OKGA_CONFLUENCE_API_TOKEN in the environment
 
 EXPECTED OUTPUTS
-    input_data/source_exports/confluence_live/page_index.json
-    input_data/source_exports/confluence_live/pages/*.xml
+    domain_runs/<domain>/input_data/source_exports/confluence_live/page_index.json
+    domain_runs/<domain>/input_data/source_exports/confluence_live/pages/*.xml
 
 HOW TO RUN
     From the repository home:
-        python pipeline_stages/stage_00_pull_live_confluence_pages.py
+        python pipeline_stages/stage_00_pull_live_confluence_pages.py --domain insurance
 
 Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
 """
@@ -29,15 +29,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from knowledge_graph_library.confluence_rest_connector import ConfluenceRestConnector, pull_space_to_export_folder
-from knowledge_graph_library.paths_and_settings import RepositoryPaths, load_pipeline_settings
+from knowledge_graph_library.paths_and_settings import open_domain_run
 
 
 def main() -> None:
-    paths = RepositoryPaths()
-    settings = load_pipeline_settings(paths)
+    paths, settings, pack = open_domain_run()
     connector = ConfluenceRestConnector.from_settings(settings)
     counts = pull_space_to_export_folder(connector, settings["confluence_live"]["space_key"], paths.confluence_live_exports)
-    print("Stage 0 complete: live Confluence pages pulled")
+    print(f"Stage 0 complete ({pack.key}): live Confluence pages pulled")
     print(f"  page versions             {counts['page_versions']}")
     print(f"  steward accounts          {counts['users']}")
     print(f"  written to                {paths.confluence_live_exports.relative_to(paths.root)}")

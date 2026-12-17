@@ -1,0 +1,1 @@
+Data quality rule DQ-210 Servicing extract loaded by 6 a.m. (timeliness) applies to SERVICING_DB.RAW.CORE_SERVICING_EXTRACT.LOAD_TS.

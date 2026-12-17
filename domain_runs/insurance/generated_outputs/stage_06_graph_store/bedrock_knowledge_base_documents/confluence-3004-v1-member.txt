@@ -1,0 +1,1 @@
+Glossary page Dental Benefits Glossary version 1 (current). Term: Member. Definition: Any person covered under a dental plan, including the subscriber and enrolled dependents. Synonyms: Covered Person. Steward: Selam Gebru. Physical columns: DENTAL_DB.CURATED.MEMBER_ELIGIBILITY.MEMBER_ID.

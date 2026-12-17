@@ -1,0 +1,1 @@
+Glossary page Servicing and Collections Glossary version 1 (current). Term: DPD. Definition: Number of days since the oldest unpaid scheduled payment was due. Synonyms: Days Past Due, Days Delinquent. Steward: Daniel Osei. Physical columns: SERVICING_DB.CURATED.LOAN.DAYS_PAST_DUE.
